@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как посчитать retention в SQL: запросы и формулы</title>
+<meta name="description" content="Как посчитать retention в SQL: формула retention rate, запросы Day-N, rolling и когортный на PostgreSQL, типичные ошибки и примеры из стартапов.">
+<link rel="canonical" href="https://getmarket.fit/blog/kak-poschitat-retention-sql/"><meta property="og:site_name" content="getmarket.fit">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Как посчитать retention в SQL: запросы и формулы">
+<meta property="og:description" content="Как посчитать retention в SQL: формула retention rate, запросы Day-N, rolling и когортный на PostgreSQL, типичные ошибки и примеры из стартапов.">
+<meta property="og:url" content="https://getmarket.fit/blog/kak-poschitat-retention-sql/"><meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-04">
+<meta property="article:modified_time" content="2026-12-04">
+<meta property="article:author" content="https://getmarket.fit/about/victor-golubev/">
+<link rel="alternate" type="text/markdown" href="/blog/kak-poschitat-retention-sql/index.md">
+<meta property="og:image" content="https://getmarket.fit/blog/img/kak-poschitat-retention-sql.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Удержание считай только после того, как определишь, что такое активность"><meta name="yandex-verification" content="3e13cbe8ddd20a41"><link rel="preload" href="/blog/static/fonts/geologica-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/blog/static/fonts/literata-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/static/blog.css?v=f5afbe6304">
+<link rel="alternate" type="application/rss+xml" title="Блог getmarket.fit" href="/blog/feed.xml"><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://getmarket.fit/#org",
+   "name": "getmarket.fit",
+   "url": "https://getmarket.fit/",
+   "description": "Продуктовый консалтинг для стартапов с первой выручкой: находим, где теряются пользователи и платежи, и собираем план действий.",
+   "logo": "https://getmarket.fit/blog/static/logo.png",
+   "sameAs": [
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://getmarket.fit/about/victor-golubev/#person",
+   "name": "Виктор Голубев",
+   "jobTitle": "Основатель getmarket.fit, продуктовый консультант",
+   "url": "https://getmarket.fit/about/victor-golubev/",
+   "worksFor": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/victor-golubev-7610a058/",
+    "https://t.me/vsgol",
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Блог",
+     "item": "https://getmarket.fit/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Удержание (retention)",
+     "item": "https://getmarket.fit/blog/tema/retention/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Как посчитать retention в SQL: запросы и формулы",
+     "item": "https://getmarket.fit/blog/kak-poschitat-retention-sql/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://getmarket.fit/blog/kak-poschitat-retention-sql/#article",
+   "mainEntityOfPage": "https://getmarket.fit/blog/kak-poschitat-retention-sql/",
+   "url": "https://getmarket.fit/blog/kak-poschitat-retention-sql/",
+   "headline": "Как посчитать retention в SQL: запросы и формулы",
+   "description": "Как посчитать retention в SQL: формула retention rate, запросы Day-N, rolling и когортный на PostgreSQL, типичные ошибки и примеры из стартапов.",
+   "abstract": "Retention rate считают так: число пользователей когорты, совершивших ценное действие в период N, делят на размер когорты и умножают на 100%. В SQL это CTE с первой датой активности через MIN, LEFT JOIN к событиям и COUNT(DISTINCT user_id). Отток равен 100% минус удержание. Незавершённые периоды из расчёта исключают.",
+   "inLanguage": "ru-RU",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04",
+   "author": {
+    "@id": "https://getmarket.fit/about/victor-golubev/#person"
+   },
+   "publisher": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "wordCount": 2641,
+   "image": "https://getmarket.fit/blog/img/kak-poschitat-retention-sql.png",
+   "keywords": "как посчитать retention sql"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Как посчитать retention rate по формуле?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Возьмите когорту пользователей с первым ценным действием в один период. Число тех из них, кто снова был активен в период N, разделите на размер когорты и умножьте на 100%."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Чем rolling retention отличается от Day-N retention?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Day-N засчитывает пользователя, только если он был активен ровно в день N. Rolling засчитывает активность в день N или в любой день позже, поэтому его значение всегда не ниже и подходит продуктам с нерегулярным использованием."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Как посчитать churn rate и связан ли он с retention?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Отток за период равен 100% минус удержание за тот же период при одинаковом определении когорты и активности. Если удержание на 30-й день 20%, отток к 30-му дню 80%."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Как считать retention в Excel или Google Таблицах без SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Выгрузите события с полями user_id, событие и дата. Добавьте колонку с первой датой пользователя через MINIFS и колонку со смещением в днях или неделях, затем постройте сводную таблицу с когортами в строках, смещением в столбцах и COUNTUNIQUE по user_id в значениях."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Какой retention считается хорошим?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Универсальной нормы нет, она зависит от ритма продукта, сегмента и определения активности. Сравнивайте новые когорты с прошлыми, а при выборке в пару десятков клиентов оценивайте каждого пользователя вручную."
+     }
+    }
+   ]
+  }
+ ]
+}</script><script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114067698,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DCLWKHR7FQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DCLWKHR7FQ');</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/"><span class="logo-get">get</span>marketfit</a>
+    <div class="nav">
+      <nav class="nav-links" aria-label="Разделы">
+        <a href="/blog/">Блог</a>
+        <details class="dd"><summary>Инструменты</summary>
+          <div class="menu"><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a><a href="/instrumenty/kalkulyator-yunit-ekonomiki/">Калькулятор юнит-экономики</a></div>
+        </details>
+      </nav>
+      <a class="btn btn-sm" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Экспресс-диагностика</a>
+      <details class="burger"><summary aria-label="Меню"><span></span></summary>
+        <div class="menu"><a class="menu-cta" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Экспресс-диагностика</a><a href="/blog/">Блог</a><div class="sep"></div><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a><a href="/instrumenty/kalkulyator-yunit-ekonomiki/">Калькулятор юнит-экономики</a></div>
+      </details>
+    </div>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Хлебные крошки">
+<a href="/blog/">Блог</a><span aria-hidden="true"> / </span><a href="/blog/tema/retention/">Удержание (retention)</a><span aria-hidden="true"> / </span><span aria-current="page">Как посчитать retention в SQL: запросы и формулы</span></nav>
+
+  <article class="post">
+    <header class="post-head">
+      <div class="kicker">Ответ · <a href="/blog/tema/retention/">Удержание (retention)</a></div>
+      <h1>Как посчитать retention в SQL: запросы и формулы</h1>
+      <div class="byline">
+        <a href="/about/victor-golubev/" rel="author">Виктор Голубев</a>
+        <span>· Опубликовано <time datetime="2026-12-04">4 декабря 2026</time></span>
+        <span>· 15 мин чтения</span>
+      </div>
+    </header>
+    <section class="tldr" aria-label="Коротко">
+      <div class="tldr-label">Коротко</div>
+      <p>Retention rate считают так: число пользователей когорты, совершивших ценное действие в период N, делят на размер когорты и умножают на 100%. В SQL это CTE с первой датой активности через MIN, LEFT JOIN к событиям и COUNT(DISTINCT user_id). Отток равен 100% минус удержание. Незавершённые периоды из расчёта исключают.</p>
+    </section>
+<figure class="post-chart"><img src="/blog/img/kak-poschitat-retention-sql.png" alt="Удержание считай только после того, как определишь, что такое активность" width="1200" height="630" loading="eager"></figure>    <details class="toc" open>
+      <summary>Содержание</summary>
+      <ol><li><a href="#kak-poschitat-retention-formula-i-chto-nuzhno-iz-dannyh">Как посчитать retention: формула и что нужно из данных?</a></li><li><a href="#chto-schitat-aktivnym-polzovatelem-do-napisaniya-zaprosa">Что считать активным пользователем до написания запроса?</a></li><li><a href="#kak-poschitat-day-n-retention-v-sql-den-1-7-30">Как посчитать Day-N retention в SQL (день 1, 7, 30)?</a></li><li><a href="#kak-poschitat-rolling-retention-i-chem-on-otlichaetsya-ot-da">Как посчитать rolling retention и чем он отличается от Day-N?</a></li><li><a href="#kak-postroit-kogortnuyu-tablitsu-retention-po-nedelyam-i-mes">Как построить когортную таблицу retention по неделям и месяцам?</a></li><li><a href="#kakie-oshibki-chasche-vsego-lomayut-raschet-retention">Какие ошибки чаще всего ломают расчёт retention?</a></li><li><a href="#kak-ponyat-chto-tsifra-horoshaya-i-ne-obmanut-sebya-na-maloy">Как понять, что цифра хорошая, и не обмануть себя на малой выборке?</a></li><li><a href="#kogda-retention-schitat-rano-a-kogda-on-glavnaya-problema">Когда retention считать рано, а когда он главная проблема?</a></li><li><a href="#kak-schitat-retention-bez-sql-i-vneshney-analitiki">Как считать retention без SQL и внешней аналитики?</a></li><li><a href="#faq">Частые вопросы</a></li></ol>
+    </details>
+    <div class="prose">
+      <h2 id="kak-poschitat-retention-formula-i-chto-nuzhno-iz-dannyh">Как посчитать retention: формула и что нужно из данных?</h2>
+<p>Удержание (retention) - это доля пользователей когорты, которые снова сделали ценное действие в период N. Формула: активные из когорты в период N ÷ размер когорты × 100%, а отток (churn) за тот же период равен 100% минус удержание.</p>
+<p>Когорта - это группа людей, у которых первое ценное действие пришлось на один день, неделю или месяц. Знаменатель не меняется: это размер когорты на старте. В числитель попадают только эти же люди, проявившие активность в нужный период.</p>
+<p>Для расчёта хватит одной таблицы событий:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Что хранит</th>
+<th>Зачем нужно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>user_id</td>
+<td>идентификатор пользователя</td>
+<td>считать людей, а не события</td>
+</tr>
+<tr>
+<td>event_name</td>
+<td>тип действия</td>
+<td>отделить ценные действия от простых заходов</td>
+</tr>
+<tr>
+<td>event_time</td>
+<td>время события с часовым поясом</td>
+<td>определить когорту и день возврата</td>
+</tr>
+</tbody>
+</table></div>
+<p>Таблица пользователей с датой регистрации пригодится, но когорту лучше строить от первого ценного действия. Почему, разберём в следующем разделе.</p>
+<p>В материалах про удержание встречается и другая формула: (клиентов на конец периода - новые за период) / клиентов на начало периода. StrataScratch приводит её как классическую, отток там равен 1 - RR. Она хорошо подходит для подписок и отчётов по выручке. Для продуктовой аналитики она грубее: смешивает свежих и старых пользователей и не показывает, что происходит с конкретным поколением. Общий разбор метрики и ориентиров есть в статье <a href="/blog/retention/">Retention: формулы, нормы и как улучшить</a>.</p>
+<h2 id="chto-schitat-aktivnym-polzovatelem-do-napisaniya-zaprosa">Что считать активным пользователем до написания запроса?</h2>
+<p>Активностью считайте ценное действие, ради которого человек пришёл в продукт: завершённый урок, созданный проект, построенный отчёт. Регистрация, заход в приложение или открытие письма для этого не годятся.</p>
+<p>До запроса нужно определить два события. Событие активации задаёт старт когорты. События возврата решают, кого засчитывать как удержанного. Часто это одно и то же действие или короткий список из двух-трёх.</p>
+<p>Если когорта стартует с регистрации, в знаменатель попадают люди, которые заглянули и ушли. Удержание выходит низким, и непонятно, что чинить: первый опыт или ценность продукта. Как довести человека до первого ценного действия, подробно разобрано в статье про <a href="/blog/onboarding-polzovatelej/">онбординг пользователей</a>.</p>
+<p>Зафиксируйте письменно три решения:</p>
+<ol>
+<li><strong>Событие активации.</strong> Одно конкретное событие в базе, с точным именем.</li>
+<li><strong>События возврата.</strong> Список действий, которые считаются активностью. Заход на главную в него не входит.</li>
+<li><strong>Окно и часовой пояс.</strong> Календарные сутки или 24 часа от первого действия, и в каком поясе проходит граница суток.</li>
+</ol>
+<div class="admonition practice">
+<p class="admonition-title">Из практики getmarket.fit</p>
+<p>Мобильное образовательное приложение, порядка тысячи регистраций в месяц. Основатель называл активацией регистрацию и оценивал успех по их количеству, а удержание команда считала от пройденного первого урока. Цифры из разных отчётов не сходились, и строить гипотезы было не на чем. Когда разложили воронку целиком, оказалось: первый урок начинают около 70% зарегистрированных, завершают около 60%, на следующий день возвращаются около 30%, через неделю около 7%. Договорились считать активацией завершённый первый урок, собрали воронку от регистрации до возврата на день и неделю, и только после этого перешли к гипотезам про напоминания.</p>
+</div>
+<h2 id="kak-poschitat-day-n-retention-v-sql-den-1-7-30">Как посчитать Day-N retention в SQL (день 1, 7, 30)?</h2>
+<p>Найдите первую дату ценного действия каждого пользователя через MIN, присоедините активность ровно через N дней через LEFT JOIN и разделите число вернувшихся на размер когорты. Когорты, у которых день N ещё не наступил, из расчёта уберите.</p>
+<p>Запрос на PostgreSQL считает строгое удержание дня N (Day-N) сразу для дней 1, 7 и 30:</p>
+<pre><code class="language-sql">WITH first_activity AS (
+  SELECT user_id,
+         MIN((event_time AT TIME ZONE 'Europe/Moscow')::date) AS first_date
+  FROM events
+  WHERE event_name = 'lesson_completed'
+  GROUP BY user_id
+),
+returns AS (
+  SELECT DISTINCT user_id,
+         (event_time AT TIME ZONE 'Europe/Moscow')::date AS activity_date
+  FROM events
+  WHERE event_name IN ('lesson_completed', 'project_created')
+),
+days AS (
+  SELECT unnest(ARRAY[1, 7, 30]) AS n
+)
+SELECT
+  d.n                                        AS day_n,
+  COUNT(DISTINCT f.user_id)                  AS cohort_size,
+  COUNT(DISTINCT r.user_id)                  AS retained,
+  ROUND(100.0 * COUNT(DISTINCT r.user_id)
+        / NULLIF(COUNT(DISTINCT f.user_id), 0), 1) AS retention_pct
+FROM first_activity f
+CROSS JOIN days d
+LEFT JOIN returns r
+  ON r.user_id = f.user_id
+ AND r.activity_date = f.first_date + d.n
+WHERE f.first_date + d.n &lt; CURRENT_DATE
+GROUP BY d.n
+ORDER BY d.n;
+</code></pre>
+<p>Что здесь важно:</p>
+<ul>
+<li><strong>LEFT JOIN</strong> оставляет в выборке всех из когорты. У невернувшихся r.user_id равен NULL: в числитель они не попадают, а в знаменатель попадают.</li>
+<li><strong>COUNT(DISTINCT)</strong> считает людей. Если человек сделал пять действий на седьмой день, он всё равно один удержанный.</li>
+<li><strong>NULLIF</strong> защищает от деления на ноль, когда фильтр оставил пустую когорту.</li>
+<li><strong>Фильтр по дате</strong> отрезает пользователей, у которых окно ещё не закрылось. Без него вчерашние пользователи попадают в знаменатель дня 30 с гарантированным нулём, и удержание проседает на ровном месте. StrataScratch называет это цензурированием справа (right censoring).</li>
+</ul>
+<p>Если нужна разбивка по дням старта, добавьте f.first_date в SELECT и GROUP BY.</p>
+<div class="admonition practice">
+<p class="admonition-title">Из практики getmarket.fit</p>
+<p>Мобильное приложение для самопомощи с органическим трафиком. Основатель видел главную проблему в удержании и слабой конверсии в оплату и не понимал, стоит ли растить аудиторию. Кривая выглядела так: около 30-40% на первый день, около 17% на четвёртый, 5-7% на тридцатый, при доходе порядка десяти центов на пользователя. Форма кривой типичная: резкий отвал в первые дни и пологий хвост. Главный вывод касался экономики: при выручке в центы на человека рост трафика ничего не решает, сначала нужно поднять хвост и оплату. Команда переделала онбординг и экран оплаты и начала сравнивать несколько сценариев с платной частью.</p>
+</div>
+<h2 id="kak-poschitat-rolling-retention-i-chem-on-otlichaetsya-ot-da">Как посчитать rolling retention и чем он отличается от Day-N?</h2>
+<p>Строгое удержание засчитывает пользователя, только если он был активен ровно в день N. Накопительное (rolling) засчитывает активность в день N или в любой день позже, и в запросе меняется одно условие: = на &gt;=.</p>
+<pre><code class="language-sql">LEFT JOIN returns r
+  ON r.user_id = f.user_id
+ AND r.activity_date &gt;= f.first_date + d.n
+</code></pre>
+<p>Разница бывает большой. Пусть из трёх пользователей когорты один вернулся на следующий день, а другой только через неделю. Строгое удержание дня 1 даст 33%, накопительное 67%.</p>
+<p>Строгий вариант честнее показывает привычку, поэтому он подходит продуктам с ежедневным ритмом. Накопительный реалистичнее там, где люди заходят пачками. Я видел потребительский ИИ-сервис, где платящие за день запускали два-три десятка заданий, а потом неделю не появлялись. Строгий седьмой день у таких людей почти всегда равен нулю, хотя они никуда не ушли.</p>
+<p>Две оговорки. Накопительное удержание всегда выше строгого, поэтому сравнивать можно только цифры с одинаковым определением. И у свежих когорт оно занижено, ведь у них было меньше дней на возврат. Сравнивайте когорты одного возраста или ограничьте окно сверху, например с дня N по день N+30.</p>
+<h2 id="kak-postroit-kogortnuyu-tablitsu-retention-po-nedelyam-i-mes">Как построить когортную таблицу retention по неделям и месяцам?</h2>
+<p>Сгруппируйте пользователей по неделе или месяцу первого ценного действия через DATE_TRUNC, посчитайте для каждой активности смещение в периодах от старта когорты и разделите число уникальных активных на размер когорты. Получится треугольник: строка - когорта, столбец - номер периода.</p>
+<pre><code class="language-sql">WITH first_activity AS (
+  SELECT user_id,
+         DATE_TRUNC('week', MIN(event_time))::date AS cohort_week
+  FROM events
+  WHERE event_name = 'lesson_completed'
+  GROUP BY user_id
+),
+activity AS (
+  SELECT DISTINCT user_id,
+         DATE_TRUNC('week', event_time)::date AS activity_week
+  FROM events
+  WHERE event_name IN ('lesson_completed', 'project_created')
+    AND event_time &lt; DATE_TRUNC('week', CURRENT_DATE)
+),
+cohort_size AS (
+  SELECT cohort_week, COUNT(*) AS size
+  FROM first_activity
+  GROUP BY cohort_week
+)
+SELECT
+  f.cohort_week,
+  s.size,
+  (a.activity_week - f.cohort_week) / 7      AS week_offset,
+  COUNT(DISTINCT a.user_id)                  AS active_users,
+  ROUND(100.0 * COUNT(DISTINCT a.user_id) / s.size, 1) AS retention_pct
+FROM first_activity f
+JOIN cohort_size s USING (cohort_week)
+JOIN activity a
+  ON a.user_id = f.user_id
+ AND a.activity_week &gt;= f.cohort_week
+GROUP BY f.cohort_week, s.size, week_offset
+ORDER BY f.cohort_week, week_offset;
+</code></pre>
+<p>Здесь обычный JOIN к активности допустим, потому что знаменатель берётся из отдельного CTE с размером когорты. Если нужны явные нулевые ячейки, постройте сетку когорт и смещений через generate_series и присоедините к ней результат через LEFT JOIN. Условие на текущую неделю убирает незавершённый период, который иначе выглядел бы провалом.</p>
+<h3 id="kak-pravilno-schitat-raznitsu-v-mesyatsah">Как правильно считать разницу в месяцах</h3>
+<p>Для месячных когорт замените ‘week’ на ‘month’, а смещение считайте через сквозной номер месяца:</p>
+<pre><code class="language-sql">(EXTRACT(YEAR FROM a.activity_month) * 12 + EXTRACT(MONTH FROM a.activity_month))
+- (EXTRACT(YEAR FROM f.cohort_month) * 12 + EXTRACT(MONTH FROM f.cohort_month))
+  AS month_offset
+</code></pre>
+<p>Вариант через EXTRACT(MONTH FROM AGE(&hellip;)) удобен, но возвращает только месячную часть интервала. Для когорты старше года 14-й месяц превращается во 2-й, и таблица тихо искажается.</p>
+<h3 id="kak-vyvesti-i-perenesti-na-drugie-bazy">Как вывести и перенести на другие базы</h3>
+<p>Треугольник удобно смотреть сводной таблицей в Metabase или в Google Таблицах с условным форматированием: тепловая карта сразу показывает, какие когорты держатся лучше. Как читать такую таблицу, разобрано в статье про <a href="/blog/kogortnyj-analiz/">когортный анализ</a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Операция</th>
+<th>PostgreSQL</th>
+<th>ClickHouse</th>
+<th>BigQuery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Начало недели</td>
+<td>DATE_TRUNC(‘week’, ts)</td>
+<td>toMonday(ts)</td>
+<td>DATE_TRUNC(d, ISOWEEK)</td>
+</tr>
+<tr>
+<td>Разница в днях</td>
+<td>d2 - d1</td>
+<td>dateDiff(‘day’, d1, d2)</td>
+<td>DATE_DIFF(d2, d1, DAY)</td>
+</tr>
+<tr>
+<td>Разница в месяцах</td>
+<td>год*12 + месяц</td>
+<td>dateDiff(‘month’, d1, d2)</td>
+<td>DATE_DIFF(d2, d1, MONTH)</td>
+</tr>
+<tr>
+<td>Уникальные пользователи</td>
+<td>COUNT(DISTINCT user_id)</td>
+<td>uniqExact(user_id)</td>
+<td>COUNT(DISTINCT user_id)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="kakie-oshibki-chasche-vsego-lomayut-raschet-retention">Какие ошибки чаще всего ломают расчёт retention?</h2>
+<p>Чаще всего расчёт ломают пять вещей: потерянные неудержанные, события вместо людей, незакрытые периоды, смешанные определения когорт и путаница между активными пользователями и живыми подписками. Почти всё ловится ручной проверкой на 3-5 пользователях.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ошибка</th>
+<th>Как проявляется</th>
+<th>Как исправить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INNER JOIN, когда знаменатель считается в том же запросе</td>
+<td>удержание около 100%</td>
+<td>LEFT JOIN или отдельный CTE с размером когорты</td>
+</tr>
+<tr>
+<td>COUNT(*) вместо COUNT(DISTINCT user_id)</td>
+<td>цифры завышены, иногда больше 100%</td>
+<td>считать уникальных пользователей</td>
+</tr>
+<tr>
+<td>Незакрытые периоды</td>
+<td>свежие когорты резко проваливаются</td>
+<td>фильтр по дате окончания окна</td>
+</tr>
+<tr>
+<td>Когорта по регистрации в одном отчёте и по первой оплате в другом</td>
+<td>цифры расходятся между дашбордами</td>
+<td>одно определение, подписанное в отчёте</td>
+</tr>
+<tr>
+<td>Время в UTC</td>
+<td>вечерние события уезжают в другой день</td>
+<td>AT TIME ZONE для своего пояса</td>
+</tr>
+<tr>
+<td>Разные границы недели</td>
+<td>инструменты дают разные недели</td>
+<td>ISO-неделя с понедельника везде</td>
+</tr>
+</tbody>
+</table></div>
+<p>Отдельная ловушка касается удержания платящих. Подписка в базе может числиться активной, хотя денег по ней давно нет.</p>
+<div class="admonition practice">
+<p class="admonition-title">Из практики getmarket.fit</p>
+<p>Веб-сервис для небольших команд. Около сотни пользователей привязали карту, а реально платили примерно вдвое меньше: по части карт списания перестали проходить, система пыталась пару недель и останавливалась. Формально эти люди не отписались, и основатель считал их выручкой, которую можно вернуть. Я объяснил, что многие используют виртуальные карты с нулевым балансом как раз для того, чтобы платёж не прошёл. Если человек пользуется продуктом, он сам починит оплату. В удержание платящих стали включать только подписки с успешным списанием в периоде, а силы направили на конверсию в оплату.</p>
+</div>
+<h3 id="kak-proverit-zapros-za-pyat-minut">Как проверить запрос за пять минут</h3>
+<p>Создайте в локальной или тестовой базе таблицу на несколько пользователей, где результат известен заранее:</p>
+<pre><code class="language-sql">CREATE TEMP TABLE events AS
+SELECT * FROM (VALUES
+  (1, 'lesson_completed', TIMESTAMPTZ '2026-11-02 10:00+03'),
+  (1, 'lesson_completed', TIMESTAMPTZ '2026-11-03 09:00+03'),
+  (2, 'lesson_completed', TIMESTAMPTZ '2026-11-02 12:00+03'),
+  (3, 'lesson_completed', TIMESTAMPTZ '2026-11-02 23:30+03'),
+  (3, 'lesson_completed', TIMESTAMPTZ '2026-11-09 23:30+03')
+) AS t(user_id, event_name, event_time);
+</code></pre>
+<p>Ожидаемый ответ: когорта 2 ноября из трёх человек, строгое удержание дня 1 и дня 7 по 33%, накопительное дня 1 67%. Если цифры другие, ищите ошибку в JOIN или в часовом поясе. Пользователь 3 удобен для проверки: в UTC его события попадают на другой день.</p>
+<h2 id="kak-ponyat-chto-tsifra-horoshaya-i-ne-obmanut-sebya-na-maloy">Как понять, что цифра хорошая, и не обмануть себя на малой выборке?</h2>
+<p>Универсальной нормы удержания нет: она зависит от ритма продукта, сегмента и того, что вы считаете активностью. Сравнивайте новые когорты с прошлыми и со своей гипотезой, а при паре десятков клиентов смотрите на каждого пользователя качественно.</p>
+<p>На 10-15 клиентах проценты прыгают от одного человека. У одного B2B-сервиса было около 11 компаний за два месяца, две-три ушли после пробного месяца. Основатель хотел дождаться ещё полусотни, чтобы считать статистику. Считать её действительно рано, но ждать не нужно: достаточно проверить, дошла ли каждая компания до первого полезного результата.</p>
+<p>Крупный клиент тоже искажает картину. В HR-сервисе с дюжиной клиентов один из них вырос с 500 до 750 пользователей. Это хороший сигнал, что продукт решает реальную боль, но одна сделка перевешивает все средние, поэтому выводы о стабильном удержании делать рано.</p>
+<div class="admonition practice">
+<p class="admonition-title">Из практики getmarket.fit</p>
+<p>Контентная платформа для авторов и читателей, около полугода после запуска, порядка 3 тыс. регистраций. Основатель считал главной задачей удержание, а слабую монетизацию объяснял малым числом пользователей. Мы посмотрели на цифры: активны около 2 тыс. из 3 тыс., потеря порядка 30%. Для раннего продукта это неплохо, тревожиться стоило бы при 10% активных. Основатель перестал тратить силы на удержание и направил изменения в сервисе на монетизацию существующей базы.</p>
+</div>
+<p>Что делать с цифрой после расчёта:</p>
+<ol>
+<li>Сравнить с прошлыми когортами при том же определении активности.</li>
+<li>Найти, где основной отвал. Провал на первом дне указывает на активацию, медленное таяние хвоста - на ценность и повод вернуться.</li>
+<li>Разбить когорты по каналу и типу клиента.</li>
+<li>Поговорить с пятью ушедшими.</li>
+<li>Сформулировать одну гипотезу и решить, на какой когорте её проверите.</li>
+</ol>
+<p>Приёмы для каждого из этих случаев собраны в статье про <a href="/blog/uderzhanie-polzovatelej/">удержание пользователей</a>.</p>
+<h2 id="kogda-retention-schitat-rano-a-kogda-on-glavnaya-problema">Когда retention считать рано, а когда он главная проблема?</h2>
+<p>Если почти никто не платит, удержание второго месяца считать рано: сначала нужна рабочая конверсия в оплату. Если регистраций сотни, а возвращается меньше 1%, удержание и есть главная проблема, только чинить её нужно на этапе активации.</p>
+<p>Основатель ИИ-сервиса для школьников собирался следить за удержанием второго месяца, когда оплат почти не было. Я назвал это проблемой завтрашнего дня. Пока нет перехода в платящие, удержание платящих считать не на ком.</p>
+<p>Обратный случай - B2B-сервис для технических команд: около 600 регистраций за пять месяцев без рекламы, удержание заметно меньше 1%. Основатель объяснял уход внешними причинами и планировал холодный аутрич. Но люди сами приходили и регистрировались, значит, трафик целевой. Воронка текла между регистрацией и первым действием: лендинг обещал результат за пару минут, а создать свой проект было заметно сложнее. Добавлять трафик в такую воронку бесполезно.</p>
+<p>Ещё один вопрос - период. Частота возврата задаётся природой продукта, и для разовых задач её приходится создавать самому.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Тип продукта</th>
+<th>Естественный ритм</th>
+<th>Период удержания</th>
+<th>Что добавить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Привычка: язык, трекеры</td>
+<td>ежедневно</td>
+<td>день 1, 7, 30</td>
+<td>напоминания с первого дня</td>
+</tr>
+<tr>
+<td>Рабочий инструмент</td>
+<td>несколько раз в неделю</td>
+<td>недельные когорты</td>
+<td>отчёты и уведомления по событиям</td>
+</tr>
+<tr>
+<td>Нерегулярные всплески</td>
+<td>пачками раз в неделю-две</td>
+<td>накопительное по неделям</td>
+<td>повод вернуться между всплесками</td>
+</tr>
+<tr>
+<td>Разовая задача: проверка, чистка, анализ</td>
+<td>раз в месяц-год</td>
+<td>доля повторных покупок</td>
+<td>напоминания, повторная услуга со скидкой</td>
+</tr>
+</tbody>
+</table></div>
+<p>Для сервисов с возвратом раз в год я обычно советую придумать промежуточное касание, например мини-проверку через три месяца, и параллельно убедиться, что экономика сходится на первой покупке. Какие метрики важнее на каждом этапе, разобрано в статье <a href="/blog/metriki-startapa/">Метрики стартапа</a>.</p>
+<h2 id="kak-schitat-retention-bez-sql-i-vneshney-analitiki">Как считать retention без SQL и внешней аналитики?</h2>
+<p>На стадии MVP хватит логов событий в собственной базе и выгрузки в Google Таблицы: из столбцов user_id, событие и дата сводная таблица строит ту же когортную матрицу. Главное условие - знать, кто именно вернулся, поэтому контакт нужно получать раньше.</p>
+<div class="admonition practice">
+<p class="admonition-title">Из практики getmarket.fit</p>
+<p>Веб-редактор для небольших команд работал без регистрации, почту просили только при сохранении или отправке результата. Основатель считал свободный вход ценностью продукта. Воронка была выстроена хорошо, но не измерялась: из полутора тысяч посетителей в редактор заходила примерно половина, а доля возвращающихся оставалась неизвестной. Тех, кто нарисовал схему и скачал её, нельзя было ни посчитать, ни вернуть. Решили писать в базу шаги визит, открытие редактора, первая схема, оставил почту, оплатил, вернулся, а почту просить при продолжении работы.</p>
+</div>
+<p>Как собрать когорты в таблице:</p>
+<ol>
+<li>Выгрузите события ценного действия: user_id, дата.</li>
+<li>Добавьте колонку с первой датой пользователя через MINIFS по user_id.</li>
+<li>Добавьте колонку смещения: разница дат в днях или, для недель, эта разница, делённая на 7 и округлённая вниз.</li>
+<li>Постройте сводную таблицу: первая дата или неделя в строках, смещение в столбцах, COUNTUNIQUE по user_id в значениях.</li>
+<li>Разделите каждую ячейку на значение нулевого столбца.</li>
+</ol>
+<p>В Excel подсчёт уникальных в сводной доступен, если добавить данные в модель данных. Если продукт не знает пользователей по почте, но умеет показывать сообщения внутри интерфейса, используйте этот канал: короткий вопрос вернувшимся о том, зачем они пришли, иногда даёт больше, чем таблица.</p>
+<p>Для расчёта удержания в SQL хватает трёх шагов: первая дата ценного действия через MIN, LEFT JOIN к активности и деление на размер когорты с отсечением незакрытых периодов. Самое трудное лежит до запроса и после него: честно определить активность, выбрать период под ритм продукта и понять, стоит ли сейчас вообще заниматься удержанием. Если оплат нет или пользователи не доходят до первого результата, цифра удержания лишь подскажет, что чинить нужно раньше в воронке.</p>
+    </div>
+    <section class="faq" id="faq">
+      <h2>Частые вопросы</h2>
+      <div class="faq-item"><h3>Как посчитать retention rate по формуле?</h3><p>Возьмите когорту пользователей с первым ценным действием в один период. Число тех из них, кто снова был активен в период N, разделите на размер когорты и умножьте на 100%.</p></div>
+      <div class="faq-item"><h3>Чем rolling retention отличается от Day-N retention?</h3><p>Day-N засчитывает пользователя, только если он был активен ровно в день N. Rolling засчитывает активность в день N или в любой день позже, поэтому его значение всегда не ниже и подходит продуктам с нерегулярным использованием.</p></div>
+      <div class="faq-item"><h3>Как посчитать churn rate и связан ли он с retention?</h3><p>Отток за период равен 100% минус удержание за тот же период при одинаковом определении когорты и активности. Если удержание на 30-й день 20%, отток к 30-му дню 80%.</p></div>
+      <div class="faq-item"><h3>Как считать retention в Excel или Google Таблицах без SQL?</h3><p>Выгрузите события с полями user_id, событие и дата. Добавьте колонку с первой датой пользователя через MINIFS и колонку со смещением в днях или неделях, затем постройте сводную таблицу с когортами в строках, смещением в столбцах и COUNTUNIQUE по user_id в значениях.</p></div>
+      <div class="faq-item"><h3>Какой retention считается хорошим?</h3><p>Универсальной нормы нет, она зависит от ритма продукта, сегмента и определения активности. Сравнивайте новые когорты с прошлыми, а при выборке в пару десятков клиентов оценивайте каждого пользователя вручную.</p></div>
+    </section>
+    <aside class="cta">
+  <div>
+    <div class="cta-title">Не растёт и непонятно почему?</div>
+    <p>Бесплатно, 30 минут: обсуждаем ваши метрики, находим узкое место и сразу даём пару идей, что можно изменить. Решение о продолжении всегда ваше.</p>
+  </div>
+  <a class="btn" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Записаться на экспресс-диагностику</a>
+</aside>
+
+    <section class="author-box">
+      <div class="author-name"><a href="/about/victor-golubev/" rel="author">Виктор Голубев</a></div>
+      <div class="author-role">Основатель getmarket.fit, продуктовый консультант</div>
+      <p>Помогаю стартапам с первыми пользователями понять, что мешает следующему этапу роста: позиционирование, конверсия, удержание или монетизация. За два года работал с 50+ стартапами: SaaS, маркетплейсы, подписочные сервисы, EdTech и ИИ-продукты.</p>
+    </section>
+  </article>
+  <section class="related">
+    <h2>Читать дальше</h2>
+    <div class="grid"><article class="card">
+  <div class="kicker">Гайд · Удержание (retention)</div>
+  <h3><a href="/blog/retention/">Retention: что это, формулы, нормы и как улучшить</a></h3>
+  <p>Retention (удержание) - доля клиентов или пользователей, которые остались с продуктом за период. Базовая формула: (клиенты на конец - новые за период) / клиенты на начало × 100. Удержание и отток при одном определении в сумме дают 100%. Мерить удержание имеет смысл, когда есть активация и оплаты. До этого низкий retention почти всегда говорит о проблеме первого опыта.</p>
+</article>
+<article class="card">
+  <div class="kicker">Ответ · Удержание (retention)</div>
+  <h3><a href="/blog/kogortnyj-analiz/">Когортный анализ: что это, как построить и читать retention</a></h3>
+  <p>Когортный анализ - это способ следить за группами пользователей, которые пришли в одно время или сделали одно действие, и смотреть, сколько из них остаётся через день, неделю, месяц. Он показывает то, что прячет среднее по базе: новые пользователи могут уходить быстрее старых. Считать когорту лучше от первого ценного действия, а не от регистрации.</p>
+</article>
+<article class="card">
+  <div class="kicker">Гайд · Удержание (retention)</div>
+  <h3><a href="/blog/uderzhanie-polzovatelej/">Удержание пользователей: что это, метрики и как считать</a></h3>
+  <p>Удержание пользователей - это доля людей, которые продолжают пользоваться продуктом через заданный период после первого ценного действия. Его считают через Day-N retention (D1, D7, D30) и отток, а в подписке через CRR, GRR и NRR. На раннем этапе сначала чинят активацию и оплату, и только потом удержание.</p>
+</article>
+<article class="card">
+  <div class="kicker">Гайд · Product-market fit</div>
+  <h3><a href="/blog/metriki-startapa/">Метрики стартапа: какие считать на MVP и первой выручке</a></h3>
+  <p>Метрики стартапа зависят от стадии. На MVP считайте интервью с подтверждённой болью и число людей, дошедших до результата. На первых пользователях смотрите активацию и удержание когорт. На первой выручке считайте конверсии воронки, маржу с учётом бесплатных пользователей и окупаемость CAC. Держите 4-5 метрик с чёткими определениями и порогами решения.</p>
+</article>
+</div>
+  </section>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>© 2026 getmarket.fit — продуктовый консалтинг для стартапов</div>
+    <nav aria-label="Ссылки в подвале">
+      <a href="/">Главная</a> · <a href="/blog/">Блог</a> · <a href="/about/produktovyj-konsultant/">Услуги</a> · <a href="/instrumenty/kalkulyator-yunit-ekonomiki/">Калькулятор юнит-экономики</a> · <a href="/about/victor-golubev/">Об авторе</a> · <a href="/blog/feed.xml">RSS</a> · <a href="/about/privacy/">Конфиденциальность</a>
+    </nav>
+  </div>
+</footer><script>
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var g=a.getAttribute('data-goal')||(a.href.indexOf('https://mcp.getmarket.fit/')===0?'mcp':null);if(!g)return;
+ym(114067698,'reachGoal',g);gtag('event',g,{page_path:location.pathname});});
+var sent=false;window.addEventListener('scroll',function(){if(sent)return;var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>0.75){sent=true;
+ym(114067698,'reachGoal','read75');gtag('event','read75');}},{passive:true});
+</script>
+<script>(function(){var L='victor-golubev-oo5q5w/diagnostika',U='https://cal.com/'+L,on=false;function load(){if(on)return;on=true;(function(C,A,I){var p=function(a,ar){a.q.push(ar)},d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal,ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===I){var api=function(){p(api,arguments)},ns=ar[1];api.q=api.q||[];if(typeof ns==="string"){cal.ns[ns]=cal.ns[ns]||api;p(cal.ns[ns],ar);p(cal,["initNamespace",ns])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");Cal("init","diag",{origin:"https://app.cal.com"});Cal.ns.diag("ui",{theme:"light",hideEventTypeDetails:false,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#415AFE","cal-brand-emphasis":"#2C41E8","cal-brand-text":"#FFFFFF","cal-text-emphasis":"#111214"}}});Cal.ns.diag("on",{action:"bookingSuccessfulV2",callback:function(){try{ym(114067698,'reachGoal','cal_booking')}catch(e){}}})}window.gmfBook=function(){load();Cal.ns.diag('modal',{calLink:L,config:{layout:'month_view'}})};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.href&&a.href.indexOf(U)===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();window.gmfBook()}});window.addEventListener('load',function(){setTimeout(load,1500)});})();</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.nav details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.nav details[open]').forEach(function(d){d.removeAttribute('open')})});</script>
+</body>
+</html>
