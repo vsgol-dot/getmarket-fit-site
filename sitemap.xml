@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://getmarket.fit/</loc></url>
-  <url><loc>https://getmarket.fit/blog/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://getmarket.fit/blog/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://getmarket.fit/blog/tema/retention/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://getmarket.fit/blog/tema/activation/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://getmarket.fit/blog/tema/monetization/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://getmarket.fit/blog/tema/conversion/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://getmarket.fit/blog/tema/launch/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://getmarket.fit/blog/tema/launch/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://getmarket.fit/blog/tema/pmf/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://getmarket.fit/about/victor-golubev/</loc></url>
   <url><loc>https://getmarket.fit/about/keis-demo-b2b/</loc><lastmod>2026-11-25</lastmod></url>
@@ -15,13 +15,25 @@
   <url><loc>https://getmarket.fit/about/keis-turisticheskie-marshruty/</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://getmarket.fit/about/privacy/</loc><lastmod>2026-11-07</lastmod></url>
   <url><loc>https://getmarket.fit/about/produktovyj-konsultant/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://getmarket.fit/instrumenty/kalkulyator-yunit-ekonomiki/</loc><lastmod>2026-11-04</lastmod></url>
+  <url><loc>https://getmarket.fit/instrumenty/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://getmarket.fit/instrumenty/kalkulyator-yunit-ekonomiki/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://getmarket.fit/instrumenty/kalkulyator-tochki-bezubytochnosti/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://getmarket.fit/instrumenty/audit-lendinga/</loc><lastmod>2026-11-04</lastmod></url>
+  <url><loc>https://getmarket.fit/instrumenty/shablon-finansovoj-modeli/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://getmarket.fit/instrumenty/shablon-yunit-ekonomiki/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://getmarket.fit/normy/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://getmarket.fit/normy/churn-rate/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://getmarket.fit/normy/konversiya-internet-magazina/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://getmarket.fit/normy/konversiya-prilozheniya/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://getmarket.fit/normy/konversiya-sajta/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://getmarket.fit/normy/konversiya-v-oplatu/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://getmarket.fit/normy/retention-prilozhenij/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://getmarket.fit/en/</loc></url>
   <url><loc>https://getmarket.fit/en/cases/ai-photo-shoots/</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://getmarket.fit/en/cases/ai-recruiting/</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://getmarket.fit/en/cases/finops-demo/</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://getmarket.fit/en/cases/travel-routes/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://getmarket.fit/blog/provedenie-kastdev/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://getmarket.fit/blog/kak-poschitat-retention-sql/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://getmarket.fit/blog/kastdev-i-glubinnoe-intervyu-raznica/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://getmarket.fit/blog/kak-najti-product-market-fit/</loc><lastmod>2026-12-02</lastmod></url>

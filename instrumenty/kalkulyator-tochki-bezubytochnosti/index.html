@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор точки безубыточности онлайн: в штуках, клиентах и рублях</title>
+<meta name="description" content="Бесплатный калькулятор точки безубыточности: сколько продаж или платящих клиентов в месяц нужно, чтобы выйти в ноль, выручка в точке безубыточности и запас финансовой прочности. Формулы и пример.">
+<link rel="canonical" href="https://getmarket.fit/instrumenty/kalkulyator-tochki-bezubytochnosti/"><meta property="og:site_name" content="getmarket.fit">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Калькулятор точки безубыточности онлайн: в штуках, клиентах и рублях">
+<meta property="og:description" content="Бесплатный калькулятор точки безубыточности: сколько продаж или платящих клиентов в месяц нужно, чтобы выйти в ноль, выручка в точке безубыточности и запас финансовой прочности. Формулы и пример.">
+<meta property="og:url" content="https://getmarket.fit/instrumenty/kalkulyator-tochki-bezubytochnosti/"><meta name="twitter:card" content="summary">
+<meta name="yandex-verification" content="3e13cbe8ddd20a41"><link rel="preload" href="/blog/static/fonts/geologica-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/blog/static/fonts/literata-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/static/blog.css?v=abeadadbfe">
+<link rel="alternate" type="application/rss+xml" title="Блог getmarket.fit" href="/blog/feed.xml"><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://getmarket.fit/#org",
+   "name": "getmarket.fit",
+   "url": "https://getmarket.fit/",
+   "description": "Продуктовый консалтинг для стартапов с первой выручкой: находим, где теряются пользователи и платежи, и собираем план действий.",
+   "logo": "https://getmarket.fit/blog/static/logo.png",
+   "sameAs": [
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://getmarket.fit/about/victor-golubev/#person",
+   "name": "Виктор Голубев",
+   "jobTitle": "Основатель getmarket.fit, продуктовый консультант",
+   "url": "https://getmarket.fit/about/victor-golubev/",
+   "worksFor": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/victor-golubev-7610a058/",
+    "https://t.me/vsgol",
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://getmarket.fit/instrumenty/kalkulyator-tochki-bezubytochnosti/#app",
+   "name": "Калькулятор точки безубыточности",
+   "url": "https://getmarket.fit/instrumenty/kalkulyator-tochki-bezubytochnosti/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Any",
+   "inLanguage": "ru-RU",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "RUB"
+   },
+   "author": {
+    "@id": "https://getmarket.fit/about/victor-golubev/#person"
+   },
+   "publisher": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "dateModified": "2026-12-04"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Главная",
+     "item": "https://getmarket.fit/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Инструменты",
+     "item": "https://getmarket.fit/instrumenty/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Калькулятор точки безубыточности",
+     "item": "https://getmarket.fit/instrumenty/kalkulyator-tochki-bezubytochnosti/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Как рассчитать точку безубыточности?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Разделите постоянные расходы за месяц на маржинальный доход с одной продажи. Маржинальный доход - это цена минус всё, что тратится на каждую продажу: себестоимость, комиссия за платёж, налог с выручки. Результат - сколько продаж или платящих клиентов в месяц нужно, чтобы выйти в ноль."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Как посчитать точку безубыточности в деньгах?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Умножьте точку безубыточности в штуках на цену или разделите постоянные расходы на долю маржинального дохода в цене. Например, при расходах 300 000 ₽ и доле маржинального дохода 80% нужна выручка 375 000 ₽ в месяц."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Какие расходы считать постоянными?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Те, что не зависят от числа продаж в этом месяце: зарплаты команды, аренда, подписки на сервисы, бухгалтерия. Расходы на рекламу удобнее держать отдельно: калькулятор покажет, сколько продаж нужно с ними и без них."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Что такое запас финансовой прочности?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "На сколько процентов могут упасть продажи, прежде чем бизнес уйдёт в убыток: (текущие продажи - точка безубыточности) / текущие продажи. Отрицательный запас значит, что сейчас вы работаете в минус."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Как считать точку безубыточности для подписки?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Считайте в платящих клиентах в месяц: цена подписки минус затраты на клиента, комиссия и налог дают маржинальный доход с клиента. Учтите, что часть клиентов уходит каждый месяц, поэтому до точки безубыточности новых клиентов нужно привлечь больше, чем показывает расчёт."
+     }
+    }
+   ]
+  }
+ ]
+}</script><script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114067698,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DCLWKHR7FQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DCLWKHR7FQ');</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/"><span class="logo-get">get</span>marketfit</a>
+    <div class="nav">
+      <nav class="nav-links" aria-label="Разделы">
+        <a href="/blog/">Блог</a>
+        <details class="dd"><summary>Инструменты</summary>
+          <div class="menu"><a href="/instrumenty/kalkulyator-yunit-ekonomiki/">Калькулятор юнит-экономики</a><a href="/instrumenty/kalkulyator-tochki-bezubytochnosti/">Калькулятор безубыточности</a><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a><div class="sep"></div><a href="/normy/">Нормы метрик</a><a href="/instrumenty/">Все инструменты и шаблоны</a></div>
+        </details>
+      </nav>
+      <a class="btn btn-sm" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Экспресс-диагностика</a>
+      <details class="burger"><summary aria-label="Меню"><span></span></summary>
+        <div class="menu"><a class="menu-cta" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Экспресс-диагностика</a><a href="/blog/">Блог</a><div class="sep"></div><a href="/instrumenty/">Инструменты и шаблоны</a><a href="/normy/">Нормы метрик</a><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a></div>
+      </details>
+    </div>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Хлебные крошки">
+<a href="/">Главная</a><span aria-hidden="true"> / </span><a href="/instrumenty/">Инструменты</a><span aria-hidden="true"> / </span><span aria-current="page">Калькулятор точки безубыточности</span></nav>
+
+  <header class="page-head tool-head">
+    <div class="kicker">Инструмент</div>
+    <h1>Калькулятор точки безубыточности</h1>
+    <p class="lead">Точка безубыточности = постоянные расходы / (цена - затраты на одну продажу). Введите расходы и цену - калькулятор покажет, сколько продаж или платящих клиентов в месяц нужно, чтобы выйти в ноль.</p>
+  </header>
+
+  <div class="tool">
+    <form class="tool-form" id="be" autocomplete="off" onsubmit="return false">
+      <fieldset class="step">
+        <legend><span class="step-n">1</span>Расходы в месяц</legend>
+        <div class="calc-fields">
+          <label class="field"><span>Постоянные расходы, ₽</span>
+            <input name="fixed" inputmode="decimal" value="300000">
+            <small>Зарплаты, аренда, сервисы, бухгалтерия - всё, что не зависит от числа продаж</small></label>
+          <label class="field"><span>Реклама и привлечение, ₽</span>
+            <input name="ads" inputmode="decimal" value="100000">
+            <small>Если не знаете или не тратите - оставьте 0</small></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend><span class="step-n">2</span>Одна продажа</legend>
+        <div class="calc-fields">
+          <label class="field"><span>Цена, ₽</span>
+            <input name="price" inputmode="decimal" value="1990">
+            <small>Средний чек или подписка за месяц. Для подписки продажа = платящий клиент в месяце</small></label>
+          <label class="field"><span>Затраты на одну продажу, ₽</span>
+            <input name="unit" inputmode="decimal" value="150">
+            <small>Себестоимость товара, серверы и запросы к ИИ на клиента, доставка, упаковка</small></label>
+          <label class="field"><span>Комиссия за приём платежей, %</span>
+            <input name="fee" inputmode="decimal" value="3">
+            <small>Эквайринг, комиссия магазина приложений (15-30%) или площадки</small></label>
+          <label class="field"><span>Налог с выручки, %</span>
+            <input name="tax" inputmode="decimal" value="6">
+            <small>УСН «доходы» - 6%, самозанятый - 4% или 6%. На ОСН или УСН «доходы минус расходы» ставьте 0</small></label>
+        </div>
+        <p class="step-sum" id="s-unit"></p>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend><span class="step-n">3</span>Сейчас</legend>
+        <div class="calc-fields">
+          <label class="field"><span>Продаж или платящих клиентов в месяц</span>
+            <input name="now" inputmode="decimal" value="150">
+            <small>Необязательно: нужно для запаса прочности и прибыли</small></label>
+        </div>
+      </fieldset>
+    </form>
+
+    <section class="tool-out" id="result" aria-live="polite" aria-label="Результат расчёта">
+      <div class="stat-label">Точка безубыточности</div>
+      <div class="out-big" id="o-be">-</div>
+      <div class="out-bar" aria-hidden="true"><span id="o-bar"></span></div>
+      <dl class="out-list">
+        <div><dt>Выручка в точке безубыточности</dt><dd id="o-rev">-</dd></div>
+        <div><dt>Без расходов на рекламу</dt><dd id="o-be0">-</dd></div>
+        <div><dt>Маржинальный доход с продажи</dt><dd id="o-cm">-</dd></div>
+        <div><dt>Запас прочности</dt><dd id="o-safety">-</dd></div>
+        <div><dt>Прибыль сейчас в месяц</dt><dd id="o-profit">-</dd></div>
+      </dl>
+      <p class="out-verdict" id="o-verdict"></p>
+      <div class="out-consult" id="o-consult" hidden>
+        <p id="o-consult-text"></p>
+        <a class="btn" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Записаться на экспресс-диагностику</a>
+      </div>
+    </section>
+  </div>
+  <a class="tool-mini" id="mini" href="#result"><span>Точка безубыточности <b id="m-be">-</b></span><span>Сейчас <b id="m-now">-</b></span></a>
+
+  <div class="tool-text prose">
+    <h2 id="formula">Формула точки безубыточности</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Показатель</th><th>Формула</th></tr></thead>
+      <tbody>
+        <tr><td>Маржинальный доход с продажи</td><td>цена × (1 - комиссия - налог) - затраты на одну продажу</td></tr>
+        <tr><td>Точка безубыточности, продаж в месяц</td><td>(постоянные расходы + реклама) / маржинальный доход с продажи</td></tr>
+        <tr><td>Точка безубыточности, ₽ выручки</td><td>точка безубыточности в продажах × цена</td></tr>
+        <tr><td>Запас финансовой прочности</td><td>(продажи сейчас - точка безубыточности) / продажи сейчас</td></tr>
+        <tr><td>Прибыль в месяц</td><td>продажи сейчас × маржинальный доход - постоянные расходы - реклама</td></tr>
+      </tbody>
+    </table></div>
+    <p>Калькулятор округляет точку безубыточности вверх: полторы продажи сделать нельзя. Налог считается с выручки, поэтому для УСН «доходы минус расходы» и ОСН результат приблизительный: там налог платят с прибыли, и в точке безубыточности он равен нулю.</p>
+
+    <h2 id="primer">Пример расчёта</h2>
+    <p>Онлайн-сервис по подписке за 1 990 ₽ в месяц. Команда, сервисы и бухгалтерия обходятся в 300 000 ₽ в месяц, на рекламу уходит ещё 100 000 ₽. Серверы и запросы к ИИ стоят 150 ₽ на клиента, эквайринг 3%, налог 6%. Сейчас платят 150 клиентов.</p>
+    <ul>
+      <li>Маржинальный доход с клиента: 1 990 × 0,91 - 150 ≈ 1 661 ₽ в месяц.</li>
+      <li>Точка безубыточности: 400 000 / 1 661 ≈ 241 платящий клиент в месяц, это около 480 000 ₽ выручки.</li>
+      <li>Без рекламы хватило бы 181 клиента.</li>
+      <li>Сейчас 150 клиентов: сервис теряет около 151 000 ₽ в месяц, до нуля не хватает 91 клиента.</li>
+    </ul>
+    <p>Для подписки есть ловушка: клиенты уходят каждый месяц. Если отток 8% в месяц, при 241 платящем каждый месяц уходят около 19 человек. Чтобы просто удержаться в точке безубыточности, их нужно заменять новыми, и реклама на это тоже входит в расходы. Поэтому вместе с безубыточностью смотрите юнит-экономику: окупается ли каждый привлечённый клиент.</p>
+
+    <h2 id="kak-snizit">Как сдвинуть точку безубыточности</h2>
+    <ul>
+      <li><strong>Поднять цену.</strong> Самый сильный рычаг: +10% к цене при маржинальном доходе 80% цены снижает нужное число продаж примерно на 10%, если клиенты не уйдут из-за цены.</li>
+      <li><strong>Снизить затраты на продажу.</strong> Для ИИ-сервисов это часто стоимость запросов к моделям: дешёвая модель на простых задачах, кэш, лимиты на бесплатном тарифе.</li>
+      <li><strong>Удержание вместо привлечения.</strong> В подписке каждый оставшийся клиент - это продажа без затрат на рекламу. Снижение оттока двигает безубыточность так же, как рост продаж.</li>
+      <li><strong>Пересмотреть постоянные расходы.</strong> Обычно последний рычаг: урезанная команда медленнее улучшает продукт.</li>
+    </ul>
+
+    <h2 id="oshibki">Частые ошибки</h2>
+    <ul>
+      <li><strong>Забыть комиссии и налог.</strong> 3% эквайринга и 6% налога - это 9% цены, на них приходится заметная часть маржинального дохода.</li>
+      <li><strong>Считать рекламу постоянным расходом и забыть о ней.</strong> Без привлечения продажи падают, поэтому точку безубыточности стоит смотреть и с рекламой, и без неё.</li>
+      <li><strong>Брать выручку за месяц, когда клиенты платят за год.</strong> Годовую оплату делите на 12, иначе точка безубыточности получится слишком оптимистичной.</li>
+    </ul>
+
+    <section class="faq" id="faq">
+      <h2>Частые вопросы</h2>
+      <div class="faq-item"><h3>Как рассчитать точку безубыточности?</h3><p>Разделите постоянные расходы за месяц на маржинальный доход с одной продажи. Маржинальный доход - это цена минус всё, что тратится на каждую продажу: себестоимость, комиссия за платёж, налог с выручки. Результат - сколько продаж или платящих клиентов в месяц нужно, чтобы выйти в ноль.</p></div>
+      <div class="faq-item"><h3>Как посчитать точку безубыточности в деньгах?</h3><p>Умножьте точку безубыточности в штуках на цену или разделите постоянные расходы на долю маржинального дохода в цене. Например, при расходах 300 000 ₽ и доле маржинального дохода 80% нужна выручка 375 000 ₽ в месяц.</p></div>
+      <div class="faq-item"><h3>Какие расходы считать постоянными?</h3><p>Те, что не зависят от числа продаж в этом месяце: зарплаты команды, аренда, подписки на сервисы, бухгалтерия. Расходы на рекламу удобнее держать отдельно: калькулятор покажет, сколько продаж нужно с ними и без них.</p></div>
+      <div class="faq-item"><h3>Что такое запас финансовой прочности?</h3><p>На сколько процентов могут упасть продажи, прежде чем бизнес уйдёт в убыток: (текущие продажи - точка безубыточности) / текущие продажи. Отрицательный запас значит, что сейчас вы работаете в минус.</p></div>
+      <div class="faq-item"><h3>Как считать точку безубыточности для подписки?</h3><p>Считайте в платящих клиентах в месяц: цена подписки минус затраты на клиента, комиссия и налог дают маржинальный доход с клиента. Учтите, что часть клиентов уходит каждый месяц, поэтому до точки безубыточности новых клиентов нужно привлечь больше, чем показывает расчёт.</p></div>
+    </section>
+    <h2 id="eshche">Что ещё посмотреть</h2>
+    <ul>
+      <li><a href="/instrumenty/kalkulyator-yunit-ekonomiki/">Калькулятор юнит-экономики</a>: окупается ли привлечение одного клиента</li>
+      <li><a href="/normy/">Нормы метрик</a>: конверсия, конверсия в оплату и удержание по отраслям</li>
+    </ul>
+    <aside class="cta">
+  <div>
+    <div class="cta-title">Не растёт и непонятно почему?</div>
+    <p>Бесплатно, 30 минут: обсуждаем ваши метрики, находим узкое место и сразу даём пару идей, что можно изменить. Решение о продолжении всегда ваше.</p>
+  </div>
+  <a class="btn" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Записаться на экспресс-диагностику</a>
+</aside>
+
+  </div>
+</div>
+<script>
+(function(){
+  var f=document.getElementById('be'),E=f.elements;
+  function num(n){var v=E[n].value.replace(/\s/g,'').replace(',','.');return v===''?NaN:parseFloat(v);}
+  function rub(x){return (x<0?'-':'')+Math.round(Math.abs(x)).toLocaleString('ru-RU')+' ₽';}
+  function int(x){return Math.round(x).toLocaleString('ru-RU');}
+  function pct(x){return (x*100).toLocaleString('ru-RU',{maximumFractionDigits:0})+'%';}
+  function $(id){return document.getElementById(id);}
+  function set(id,t){$(id).textContent=t;}
+  function sales(n){n=Math.round(n);var a=n%100,b=n%10;return int(n)+' '+(b==1&&a!=11?'продажа':(b>=2&&b<=4&&(a<10||a>=20)?'продажи':'продаж'));}
+  var goal=false;
+  function calc(e){
+    var fixed=num('fixed'),ads=num('ads')||0,price=num('price'),unit=num('unit')||0,fee=(num('fee')||0)/100,tax=(num('tax')||0)/100,now=num('now');
+    var cm=price*(1-fee-tax)-unit;
+    ['o-be','o-rev','o-be0','o-cm','o-safety','o-profit','m-be','m-now'].forEach(function(i){set(i,'-');});
+    $('o-consult').hidden=true;$('o-bar').style.width='0';
+    if(!(price>0)){set('s-unit','Укажите цену.');set('o-verdict','Заполните поля - результат появится здесь.');return;}
+    if(cm<=0){set('s-unit','Затраты, комиссия и налог съедают всю цену: каждая продажа приносит убыток '+rub(-cm)+'.');
+      set('o-verdict','Безубыточности нет: чем больше продаж, тем больше убыток. Сначала поднимите цену или снизьте затраты на продажу.');return;}
+    set('s-unit','С каждой продажи остаётся '+rub(cm)+', это '+pct(cm/price)+' цены.');
+    if(!(fixed>=0)){set('o-verdict','Укажите постоянные расходы.');return;}
+    var be=Math.ceil((fixed+ads)/cm-1e-9),be0=Math.ceil(fixed/cm-1e-9);
+    set('o-be',sales(be)+' в месяц');set('m-be',int(be));
+    set('o-rev',rub(be*price)+' в месяц');set('o-be0',ads>0?sales(be0):'реклама не указана');set('o-cm',rub(cm));
+    var v;
+    if(now>=0){
+      var profit=now*cm-fixed-ads;set('m-now',int(now));
+      set('o-profit',rub(profit));
+      $('o-bar').style.width=Math.min(100,be>0?now/be*100:100)+'%';
+      if(now>0){var s=(now-be)/now;set('o-safety',pct(s));}
+      if(now>=be){$('o-bar').className='is-good';v='Бизнес в плюсе: продажи могут упасть на '+pct((now-be)/now)+', прежде чем начнётся убыток.';}
+      else{$('o-bar').className='is-bad';v='До безубыточности не хватает '+sales(be-now)+' в месяц, сейчас убыток '+rub(-profit)+' в месяц.';
+        if(ads>0&&now>=be0)v+=' Без рекламы вы бы уже были в плюсе: проверьте, окупается ли привлечение.';}
+    }else v='Нужно '+sales(be)+' в месяц, чтобы выйти в ноль.';
+    set('o-verdict',v);
+    set('o-consult-text',now>=0&&now<be?'Разберём на бесплатной экспресс-диагностике, что быстрее приведёт к безубыточности: цена, конверсия в оплату или удержание.'
+      :'На бесплатной экспресс-диагностике посмотрим, что сейчас ограничивает рост: конверсия, удержание или каналы.');
+    $('o-consult').hidden=false;
+    if(!goal&&e){goal=true;
+try{ym(114067698,'reachGoal','calc');}catch(_){}try{gtag('event','calc',{page_path:location.pathname});}catch(_){}}
+  }
+  f.addEventListener('input',calc);calc();
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){$('mini').classList.toggle('is-hidden',es[0].isIntersecting||es[0].boundingClientRect.top<0);}).observe($('result'));
+})();
+</script>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>© 2026 getmarket.fit — продуктовый консалтинг для стартапов</div>
+    <nav aria-label="Ссылки в подвале">
+      <a href="/">Главная</a> · <a href="/blog/">Блог</a> · <a href="/about/produktovyj-konsultant/">Услуги</a> · <a href="/instrumenty/">Инструменты</a> · <a href="/normy/">Нормы метрик</a> · <a href="/about/victor-golubev/">Об авторе</a> · <a href="/blog/feed.xml">RSS</a> · <a href="/about/privacy/">Конфиденциальность</a>
+    </nav>
+  </div>
+</footer><script>
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var g=a.getAttribute('data-goal')||(a.href.indexOf('https://mcp.getmarket.fit/')===0?'mcp':null);if(!g)return;
+ym(114067698,'reachGoal',g);gtag('event',g,{page_path:location.pathname});});
+var sent=false;window.addEventListener('scroll',function(){if(sent)return;var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>0.75){sent=true;
+ym(114067698,'reachGoal','read75');gtag('event','read75');}},{passive:true});
+</script>
+<script>(function(){var L='victor-golubev-oo5q5w/diagnostika',U='https://cal.com/'+L,on=false;function load(){if(on)return;on=true;(function(C,A,I){var p=function(a,ar){a.q.push(ar)},d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal,ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===I){var api=function(){p(api,arguments)},ns=ar[1];api.q=api.q||[];if(typeof ns==="string"){cal.ns[ns]=cal.ns[ns]||api;p(cal.ns[ns],ar);p(cal,["initNamespace",ns])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");Cal("init","diag",{origin:"https://app.cal.com"});Cal.ns.diag("ui",{theme:"light",hideEventTypeDetails:false,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#415AFE","cal-brand-emphasis":"#2C41E8","cal-brand-text":"#FFFFFF","cal-text-emphasis":"#111214"}}});Cal.ns.diag("on",{action:"bookingSuccessfulV2",callback:function(){try{ym(114067698,'reachGoal','cal_booking')}catch(e){}}})}window.gmfBook=function(){load();Cal.ns.diag('modal',{calLink:L,config:{layout:'month_view'}})};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.href&&a.href.indexOf(U)===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();window.gmfBook()}});window.addEventListener('load',function(){setTimeout(load,1500)});})();</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.nav details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.nav details[open]').forEach(function(d){d.removeAttribute('open')})});</script>
+</body>
+</html>

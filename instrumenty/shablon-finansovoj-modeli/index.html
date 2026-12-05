@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шаблон финансовой модели стартапа в Google Таблицах на 24 месяца</title>
+<meta name="description" content="Бесплатная финансовая модель стартапа на подписке: клиенты, выручка, расходы, прибыль и деньги на счёте по месяцам. Показывает, когда кончатся деньги и сколько не хватает.">
+<link rel="canonical" href="https://getmarket.fit/instrumenty/shablon-finansovoj-modeli/"><meta property="og:site_name" content="getmarket.fit">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Шаблон финансовой модели стартапа в Google Таблицах на 24 месяца">
+<meta property="og:description" content="Бесплатная финансовая модель стартапа на подписке: клиенты, выручка, расходы, прибыль и деньги на счёте по месяцам. Показывает, когда кончатся деньги и сколько не хватает.">
+<meta property="og:url" content="https://getmarket.fit/instrumenty/shablon-finansovoj-modeli/"><meta name="twitter:card" content="summary">
+<meta name="yandex-verification" content="3e13cbe8ddd20a41"><link rel="preload" href="/blog/static/fonts/geologica-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/blog/static/fonts/literata-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/static/blog.css?v=abeadadbfe">
+<link rel="alternate" type="application/rss+xml" title="Блог getmarket.fit" href="/blog/feed.xml"><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://getmarket.fit/#org",
+   "name": "getmarket.fit",
+   "url": "https://getmarket.fit/",
+   "description": "Продуктовый консалтинг для стартапов с первой выручкой: находим, где теряются пользователи и платежи, и собираем план действий.",
+   "logo": "https://getmarket.fit/blog/static/logo.png",
+   "sameAs": [
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://getmarket.fit/about/victor-golubev/#person",
+   "name": "Виктор Голубев",
+   "jobTitle": "Основатель getmarket.fit, продуктовый консультант",
+   "url": "https://getmarket.fit/about/victor-golubev/",
+   "worksFor": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/victor-golubev-7610a058/",
+    "https://t.me/vsgol",
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "Article",
+   "@id": "https://getmarket.fit/instrumenty/shablon-finansovoj-modeli/#article",
+   "mainEntityOfPage": "https://getmarket.fit/instrumenty/shablon-finansovoj-modeli/",
+   "url": "https://getmarket.fit/instrumenty/shablon-finansovoj-modeli/",
+   "headline": "Шаблон финансовой модели стартапа на 24 месяца",
+   "description": "Бесплатная финансовая модель стартапа на подписке: клиенты, выручка, расходы, прибыль и деньги на счёте по месяцам. Показывает, когда кончатся деньги и сколько не хватает.",
+   "inLanguage": "ru-RU",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04",
+   "author": {
+    "@id": "https://getmarket.fit/about/victor-golubev/#person"
+   },
+   "publisher": {
+    "@id": "https://getmarket.fit/#org"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Главная",
+     "item": "https://getmarket.fit/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Инструменты",
+     "item": "https://getmarket.fit/instrumenty/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Шаблон финансовой модели стартапа на 24 месяца",
+     "item": "https://getmarket.fit/instrumenty/shablon-finansovoj-modeli/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Чем финансовая модель отличается от юнит-экономики?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Юнит-экономика отвечает, выгоден ли один клиент. Финансовая модель добавляет время и постоянные расходы: сколько клиентов накопится к каждому месяцу, покроет ли маржа зарплаты и хватит ли денег, пока бизнес не выйдет в плюс. Обычно сначала считают юнит-экономику, потом модель."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Как понять, сколько денег привлекать?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Посмотрите строку «Сколько денег не хватает» в итогах на листе «Модель». Это самая глубокая точка, до которой опускается счёт. К ней стоит добавить запас на ошибку в допущениях: на старте реальные цифры почти всегда хуже плановых."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Можно ли добавить свои строки расходов?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Да. Вставьте строку между зарплатами и прочими расходами и вычтите её в строке «Прибыль или убыток за месяц». Проще всего добавлять постоянные расходы в «Прочие» на листе «Допущения»."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Подходит ли модель для продукта без подписки?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Модель построена на повторяющейся выручке. Для разовых продаж поставьте отток 100%: тогда клиенты каждого месяца не переходят в следующий, и выручка равна новым клиентам, умноженным на чек."
+     }
+    }
+   ]
+  }
+ ]
+}</script><script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114067698,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DCLWKHR7FQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DCLWKHR7FQ');</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/"><span class="logo-get">get</span>marketfit</a>
+    <div class="nav">
+      <nav class="nav-links" aria-label="Разделы">
+        <a href="/blog/">Блог</a>
+        <details class="dd"><summary>Инструменты</summary>
+          <div class="menu"><a href="/instrumenty/kalkulyator-yunit-ekonomiki/">Калькулятор юнит-экономики</a><a href="/instrumenty/kalkulyator-tochki-bezubytochnosti/">Калькулятор безубыточности</a><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a><div class="sep"></div><a href="/normy/">Нормы метрик</a><a href="/instrumenty/">Все инструменты и шаблоны</a></div>
+        </details>
+      </nav>
+      <a class="btn btn-sm" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Экспресс-диагностика</a>
+      <details class="burger"><summary aria-label="Меню"><span></span></summary>
+        <div class="menu"><a class="menu-cta" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Экспресс-диагностика</a><a href="/blog/">Блог</a><div class="sep"></div><a href="/instrumenty/">Инструменты и шаблоны</a><a href="/normy/">Нормы метрик</a><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a></div>
+      </details>
+    </div>
+  </div>
+</header><main id="main">
+<div class="wrap narrow">
+  <nav class="crumbs" aria-label="Хлебные крошки">
+<a href="/">Главная</a><span aria-hidden="true"> / </span><a href="/instrumenty/">Инструменты</a><span aria-hidden="true"> / </span><span aria-current="page">Шаблон финансовой модели стартапа на 24 месяца</span></nav>
+
+  <header class="page-head">
+    <div class="kicker">Шаблон Google Таблиц</div>
+    <h1>Шаблон финансовой модели стартапа на 24 месяца</h1>
+    <p class="lead">Простая финансовая модель для стартапа на подписке в Google Таблицах. На листе «Допущения» вы вводите двенадцать цифр: деньги на счёте, цену, затраты, рекламу, CAC, отток и зарплаты. Лист «Модель» считает по месяцам клиентов, выручку, расходы, прибыль и остаток денег, а внизу показывает, когда кончатся деньги и сколько нужно привлечь.</p>
+    <p class="byline">Обновлено 4 декабря 2026 · <a href="/about/victor-golubev/">Виктор Голубев</a></p>
+  </header>
+  <aside class="tool-card">
+    <div><div class="kicker">Бесплатно, без регистрации</div><h2>Сделать копию в свой Google Диск</h2>
+      <p>Откроется Google Таблицы с предложением создать копию. Копия ваша: правьте и делитесь как хотите. Нужен Excel - в Google Таблицах «Файл → Скачать → Microsoft Excel».</p></div>
+    <a class="btn" href="https://docs.google.com/spreadsheets/d/1jzNJEwBqLjF3Bh0IysLfsouVREaXWhSIhDeiODJO0Bk/copy" target="_blank" rel="noopener" data-goal="template_copy">Сделать копию</a>
+  </aside>
+  <div class="prose">
+    <h2 id="chto-vnutri">Что внутри</h2>
+<p><strong>Лист «Допущения».</strong> Двенадцать цифр, выделенных синим на жёлтом: деньги на старте, цена подписки, переменные затраты на клиента, комиссия и налог, бюджет на рекламу и его рост в месяц, CAC, клиенты без рекламы, отток, зарплаты, прочие расходы и клиенты на старте. Рядом подсказки, где взять каждую цифру.</p>
+<p><strong>Лист «Модель».</strong> Двадцать четыре месяца в столбцах. По каждому месяцу:</p>
+<ul>
+<li>рекламный бюджет и новые клиенты с рекламы и без неё;</li>
+<li>клиенты на начало месяца, ушедшие и клиенты на конец;</li>
+<li>выручка, комиссия и налог, переменные затраты, маржа;</li>
+<li>реклама, зарплаты, прочие расходы;</li>
+<li>прибыль или убыток за месяц и деньги на счёте на конец месяца.</li>
+</ul>
+<p><strong>Итоги</strong> под таблицей: первый месяц с прибылью, минимум денег на счёте, месяц, когда деньги кончаются, сколько денег не хватает и выручка за два года. Отрицательные суммы выделены красным.</p>
+<h2 id="chto-pokazyvaet-primer">Что показывает пример</h2>
+<p>В шаблоне заполнен условный пример: 1,5 млн ₽ на счёте, подписка 1 500 ₽, 100 000 ₽ рекламы в месяц с ростом на 5%, CAC 3 500 ₽, отток 6% и 350 000 ₽ постоянных расходов. Модель показывает, что первый прибыльный месяц будет только 14-й, а деньги кончатся уже на 5-м. Чтобы дожить до прибыли, нужно ещё около 1,1 млн ₽.</p>
+<p>Это типичная картина: юнит-экономика сходится, а денег всё равно не хватает, потому что клиенты накапливаются медленно, а зарплаты платить нужно с первого месяца. Модель нужна, чтобы увидеть этот провал заранее и решить, что менять: поднимать деньги, снижать расходы или поднимать цену.</p>
+<h2 id="kak-proverit-svoi-dopuscheniya">Как проверить свои допущения</h2>
+<ul>
+<li><strong>CAC</strong> посчитайте в <a href="/instrumenty/shablon-yunit-ekonomiki/">шаблоне юнит-экономики</a> или <a href="/instrumenty/kalkulyator-yunit-ekonomiki/">калькуляторе</a>, а не берите желаемый.</li>
+<li><strong>Отток</strong> берите фактический за последние месяцы. Если данных ещё нет, сравните с <a href="/normy/retention-prilozhenij/">нормами удержания</a>.</li>
+<li><strong>Точку безубыточности</strong> по месяцу можно проверить отдельно в <a href="/instrumenty/kalkulyator-tochki-bezubytochnosti/">калькуляторе безубыточности</a>.</li>
+</ul>
+    <section class="faq" id="faq">
+      <h2>Частые вопросы</h2>
+      <div class="faq-item"><h3>Чем финансовая модель отличается от юнит-экономики?</h3><p>Юнит-экономика отвечает, выгоден ли один клиент. Финансовая модель добавляет время и постоянные расходы: сколько клиентов накопится к каждому месяцу, покроет ли маржа зарплаты и хватит ли денег, пока бизнес не выйдет в плюс. Обычно сначала считают юнит-экономику, потом модель.</p></div>
+      <div class="faq-item"><h3>Как понять, сколько денег привлекать?</h3><p>Посмотрите строку «Сколько денег не хватает» в итогах на листе «Модель». Это самая глубокая точка, до которой опускается счёт. К ней стоит добавить запас на ошибку в допущениях: на старте реальные цифры почти всегда хуже плановых.</p></div>
+      <div class="faq-item"><h3>Можно ли добавить свои строки расходов?</h3><p>Да. Вставьте строку между зарплатами и прочими расходами и вычтите её в строке «Прибыль или убыток за месяц». Проще всего добавлять постоянные расходы в «Прочие» на листе «Допущения».</p></div>
+      <div class="faq-item"><h3>Подходит ли модель для продукта без подписки?</h3><p>Модель построена на повторяющейся выручке. Для разовых продаж поставьте отток 100%: тогда клиенты каждого месяца не переходят в следующий, и выручка равна новым клиентам, умноженным на чек.</p></div>
+    </section>
+    <h2 id="eshche">Что ещё посмотреть</h2>
+    <ul><li><a href="/instrumenty/shablon-yunit-ekonomiki/">Шаблон юнит-экономики в Google Таблицах</a></li><li><a href="/instrumenty/kalkulyator-tochki-bezubytochnosti/">Калькулятор точки безубыточности</a></li><li><a href="/instrumenty/kalkulyator-yunit-ekonomiki/">Калькулятор юнит-экономики</a></li><li><a href="/blog/yunit-ekonomika-produkta/">Юнит экономика продукта: что это и как считать</a></li></ul>
+  </div>
+  <aside class="cta">
+  <div>
+    <div class="cta-title">Не растёт и непонятно почему?</div>
+    <p>Бесплатно, 30 минут: обсуждаем ваши метрики, находим узкое место и сразу даём пару идей, что можно изменить. Решение о продолжении всегда ваше.</p>
+  </div>
+  <a class="btn" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Записаться на экспресс-диагностику</a>
+</aside>
+
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>© 2026 getmarket.fit — продуктовый консалтинг для стартапов</div>
+    <nav aria-label="Ссылки в подвале">
+      <a href="/">Главная</a> · <a href="/blog/">Блог</a> · <a href="/about/produktovyj-konsultant/">Услуги</a> · <a href="/instrumenty/">Инструменты</a> · <a href="/normy/">Нормы метрик</a> · <a href="/about/victor-golubev/">Об авторе</a> · <a href="/blog/feed.xml">RSS</a> · <a href="/about/privacy/">Конфиденциальность</a>
+    </nav>
+  </div>
+</footer><script>
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var g=a.getAttribute('data-goal')||(a.href.indexOf('https://mcp.getmarket.fit/')===0?'mcp':null);if(!g)return;
+ym(114067698,'reachGoal',g);gtag('event',g,{page_path:location.pathname});});
+var sent=false;window.addEventListener('scroll',function(){if(sent)return;var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>0.75){sent=true;
+ym(114067698,'reachGoal','read75');gtag('event','read75');}},{passive:true});
+</script>
+<script>(function(){var L='victor-golubev-oo5q5w/diagnostika',U='https://cal.com/'+L,on=false;function load(){if(on)return;on=true;(function(C,A,I){var p=function(a,ar){a.q.push(ar)},d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal,ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===I){var api=function(){p(api,arguments)},ns=ar[1];api.q=api.q||[];if(typeof ns==="string"){cal.ns[ns]=cal.ns[ns]||api;p(cal.ns[ns],ar);p(cal,["initNamespace",ns])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");Cal("init","diag",{origin:"https://app.cal.com"});Cal.ns.diag("ui",{theme:"light",hideEventTypeDetails:false,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#415AFE","cal-brand-emphasis":"#2C41E8","cal-brand-text":"#FFFFFF","cal-text-emphasis":"#111214"}}});Cal.ns.diag("on",{action:"bookingSuccessfulV2",callback:function(){try{ym(114067698,'reachGoal','cal_booking')}catch(e){}}})}window.gmfBook=function(){load();Cal.ns.diag('modal',{calLink:L,config:{layout:'month_view'}})};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.href&&a.href.indexOf(U)===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();window.gmfBook()}});window.addEventListener('load',function(){setTimeout(load,1500)});})();</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.nav details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.nav details[open]').forEach(function(d){d.removeAttribute('open')})});</script>
+</body>
+</html>

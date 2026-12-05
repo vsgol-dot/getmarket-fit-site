@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Churn rate: нормы оттока клиентов для SaaS и подписок</title>
+<meta name="description" content="Какой отток клиентов в месяц нормальный: нормы churn rate для B2C, B2B и enterprise SaaS, отток по среднему чеку и размеру выручки, удержание подписок в мобильных приложениях и как считать отток.">
+<link rel="canonical" href="https://getmarket.fit/normy/churn-rate/"><meta property="og:site_name" content="getmarket.fit">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Churn rate: нормы оттока клиентов для SaaS и подписок">
+<meta property="og:description" content="Какой отток клиентов в месяц нормальный: нормы churn rate для B2C, B2B и enterprise SaaS, отток по среднему чеку и размеру выручки, удержание подписок в мобильных приложениях и как считать отток.">
+<meta property="og:url" content="https://getmarket.fit/normy/churn-rate/"><meta name="twitter:card" content="summary">
+<meta name="yandex-verification" content="3e13cbe8ddd20a41"><link rel="preload" href="/blog/static/fonts/geologica-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/blog/static/fonts/literata-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/static/blog.css?v=abeadadbfe">
+<link rel="alternate" type="application/rss+xml" title="Блог getmarket.fit" href="/blog/feed.xml"><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://getmarket.fit/#org",
+   "name": "getmarket.fit",
+   "url": "https://getmarket.fit/",
+   "description": "Продуктовый консалтинг для стартапов с первой выручкой: находим, где теряются пользователи и платежи, и собираем план действий.",
+   "logo": "https://getmarket.fit/blog/static/logo.png",
+   "sameAs": [
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://getmarket.fit/about/victor-golubev/#person",
+   "name": "Виктор Голубев",
+   "jobTitle": "Основатель getmarket.fit, продуктовый консультант",
+   "url": "https://getmarket.fit/about/victor-golubev/",
+   "worksFor": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/victor-golubev-7610a058/",
+    "https://t.me/vsgol",
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "Article",
+   "@id": "https://getmarket.fit/normy/churn-rate/#article",
+   "mainEntityOfPage": "https://getmarket.fit/normy/churn-rate/",
+   "url": "https://getmarket.fit/normy/churn-rate/",
+   "headline": "Нормы оттока клиентов (churn rate) для SaaS и подписок",
+   "description": "Какой отток клиентов в месяц нормальный: нормы churn rate для B2C, B2B и enterprise SaaS, отток по среднему чеку и размеру выручки, удержание подписок в мобильных приложениях и как считать отток.",
+   "inLanguage": "ru-RU",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04",
+   "author": {
+    "@id": "https://getmarket.fit/about/victor-golubev/#person"
+   },
+   "publisher": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "citation": [
+    "https://chartmogul.com/blog/good-customer-churn-rate/",
+    "https://www.lennysnewsletter.com/p/monthly-churn-benchmarks",
+    "https://chartmogul.com/reports/saas-retention-report/",
+    "https://www.revenuecat.com/state-of-subscription-apps-2026/"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Главная",
+     "item": "https://getmarket.fit/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Нормы метрик",
+     "item": "https://getmarket.fit/normy/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Нормы оттока клиентов (churn rate) для SaaS и подписок",
+     "item": "https://getmarket.fit/normy/churn-rate/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Какой churn rate считается нормальным?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Для B2C-подписки хорошо 3-5% в месяц, отлично меньше 2%. Для B2B, который продаёт малому и среднему бизнесу, хорошо 2,5-5%, отлично меньше 1,5%. Для enterprise хорошо 1-2%, отлично меньше 0,5%. Это нормы устоявшегося оттока, в первый месяц после покупки уходит больше."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Как посчитать отток клиентов?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Разделите число клиентов, которые ушли за месяц, на число клиентов на начало месяца. Тех, кто пришёл и ушёл в том же месяце, ChartMogul не учитывает. Пример: на 1 число было 200 платящих, за месяц ушли 8 из них, отток 4%."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Как перевести месячный отток в годовой?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Годовой отток = 1 - (1 - месячный отток) в двенадцатой степени. Месячный отток 5% даёт годовой 46%, а не 60%: каждый месяц уходит доля от уже уменьшившейся базы."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Почему у дешёвых подписок отток выше?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "По данным ChartMogul, при среднем чеке до $25 в месяц медианный отток 6,1%, при чеке от $500 - 2,2%. Дешёвую подписку легко купить и так же легко бросить, а дорогой продукт обычно встроен в работу компании, и замена стоит дорого."
+     }
+    }
+   ]
+  }
+ ]
+}</script><script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114067698,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DCLWKHR7FQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DCLWKHR7FQ');</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/"><span class="logo-get">get</span>marketfit</a>
+    <div class="nav">
+      <nav class="nav-links" aria-label="Разделы">
+        <a href="/blog/">Блог</a>
+        <details class="dd"><summary>Инструменты</summary>
+          <div class="menu"><a href="/instrumenty/kalkulyator-yunit-ekonomiki/">Калькулятор юнит-экономики</a><a href="/instrumenty/kalkulyator-tochki-bezubytochnosti/">Калькулятор безубыточности</a><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a><div class="sep"></div><a href="/normy/">Нормы метрик</a><a href="/instrumenty/">Все инструменты и шаблоны</a></div>
+        </details>
+      </nav>
+      <a class="btn btn-sm" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Экспресс-диагностика</a>
+      <details class="burger"><summary aria-label="Меню"><span></span></summary>
+        <div class="menu"><a class="menu-cta" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Экспресс-диагностика</a><a href="/blog/">Блог</a><div class="sep"></div><a href="/instrumenty/">Инструменты и шаблоны</a><a href="/normy/">Нормы метрик</a><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a></div>
+      </details>
+    </div>
+  </div>
+</header><main id="main">
+<div class="wrap narrow">
+  <nav class="crumbs" aria-label="Хлебные крошки">
+<a href="/">Главная</a><span aria-hidden="true"> / </span><a href="/normy/">Нормы метрик</a><span aria-hidden="true"> / </span><span aria-current="page">Нормы оттока клиентов (churn rate) для SaaS и подписок</span></nav>
+
+  <header class="page-head">
+    <div class="kicker">Нормы метрик</div>
+    <h1>Нормы оттока клиентов (churn rate) для SaaS и подписок</h1>
+    <p class="lead">Хороший месячный отток для B2C-подписки - 3-5%, отличный - меньше 2%. Для B2B, который продаёт малому и среднему бизнесу, хорошо - 2,5-5%, отлично - меньше 1,5%. Чем выше средний чек, тем ниже отток: 6,1% в месяц при чеке до $25 и 2,2% при чеке от $500 (ChartMogul).</p>
+    <p class="byline">Обновлено 4 декабря 2026 · <a href="/about/victor-golubev/">Виктор Голубев</a></p>
+  </header>
+  <aside class="tool-card">
+    <div><div class="kicker">Посчитать на своих цифрах</div><h2>Калькулятор юнит-экономики</h2><p>Подставьте свой месячный отток: калькулятор посчитает, сколько месяцев платит клиент и окупается ли его привлечение.</p></div>
+    <a class="btn" href="/instrumenty/kalkulyator-yunit-ekonomiki/">Открыть калькулятор</a>
+  </aside>
+  <div class="prose">
+    <h2 id="normy-mesyachnogo-ottoka-po-tipu-biznesa">Нормы месячного оттока по типу бизнеса</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Тип бизнеса</th>
+<th>Хорошо</th>
+<th>Отлично</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B2C-подписка</td>
+<td>3-5%</td>
+<td>меньше 2%</td>
+</tr>
+<tr>
+<td>B2B для малого и среднего бизнеса (чек до $1 тыс. в месяц)</td>
+<td>2,5-5%</td>
+<td>меньше 1,5%</td>
+</tr>
+<tr>
+<td>B2B enterprise (крупные компании, чек от $5 тыс. в месяц)</td>
+<td>1-2%</td>
+<td>меньше 0,5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Источник: Lenny’s Newsletter по данным ProfitWell, февраль 2022. Это устоявшийся отток: доля платящих клиентов, которые уходят за месяц, когда продукт уже какое-то время на рынке. В первый месяц после покупки отток всегда самый высокий, обычно от 5% до 50%.</p>
+<h2 id="ottok-po-srednemu-cheku-i-razmeru-vyruchki">Отток по среднему чеку и размеру выручки</h2>
+<p>ChartMogul смотрел, как месячный отток клиентов зависит от среднего чека (ARPA) и годовой выручки компании.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Сегмент</th>
+<th>Медианный отток в месяц</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Средний чек до $25 в месяц</td>
+<td>6,1%</td>
+</tr>
+<tr>
+<td>Средний чек от $500 в месяц</td>
+<td>2,2%</td>
+</tr>
+<tr>
+<td>Годовая выручка до $300 тыс.</td>
+<td>6,5%</td>
+</tr>
+<tr>
+<td>Годовая выручка $1-3 млн</td>
+<td>3,7%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Источник: ChartMogul, февраль 2022, данные за ноябрь 2021 - январь 2022. Лучшим компаниям ChartMogul советует держать отток ниже 2% в месяц, а при высоком среднем чеке ниже 1%.</p>
+<p>Отсюда два вывода для раннего стартапа. Отток 6% в месяц у дешёвой подписки на первой выручке - это медиана, а не провал. А если продукт продаёт бизнесу за $500 в месяц и теряет 6%, клиенты, скорее всего, не получают того, за что платят.</p>
+<h2 id="skolko-klientov-ostaetsya-cherez-god">Сколько клиентов остаётся через год</h2>
+<p>Тот же месячный отток удобнее понимать через годовое удержание. ChartMogul в отчёте за 2022 год даёт значения для верхней четверти SaaS-компаний:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Средний чек</th>
+<th>Клиенты, оставшиеся через 12 месяцев (верхняя четверть)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>До $10 в месяц</td>
+<td>63,1%</td>
+</tr>
+<tr>
+<td>От $500 в месяц</td>
+<td>85,7%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Источник: ChartMogul, ноябрь 2023. Это лучшие 25% компаний, а не медиана. У новых клиентов верхняя четверть сохраняет 90% через 3 месяца и 70% через 12 месяцев.</p>
+<h2 id="ottok-podpisok-v-mobilnyh-prilozheniyah">Отток подписок в мобильных приложениях</h2>
+<p>У мобильных подписок удержание ниже, чем у SaaS, и сильно зависит от периода подписки. RevenueCat посчитал, какая доля подписок ещё активна через год после покупки:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Период подписки</th>
+<th>Активны через 12 месяцев (медиана)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Годовая</td>
+<td>28%</td>
+</tr>
+<tr>
+<td>Месячная</td>
+<td>8%</td>
+</tr>
+<tr>
+<td>Недельная</td>
+<td>около 1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Источник: RevenueCat, март 2026, данные за 2025 год. На первый месяц приходится 35% всех отмен за год: человек оформил подписку, не нашёл повода пользоваться и отключил продление. Подробнее о мобильных воронках - на странице <a href="/normy/konversiya-prilozheniya/">норм конверсии приложений</a>.</p>
+<h2 id="kak-schitat-ottok">Как считать отток</h2>
+<ol>
+<li><strong>Отток клиентов</strong> = клиенты, ушедшие за месяц / клиенты на начало месяца. Тех, кто пришёл и ушёл в одном месяце, не считайте: иначе отток зависит от того, сколько вы привлекли в этом месяце.</li>
+<li><strong>Годовой отток</strong> = 1 - (1 - месячный отток)^12. Месячные 5% дают 46% за год.</li>
+<li><strong>Отток выручки</strong> считают отдельно: потерянная выручка от ушедших и снизивших тариф / выручка на начало месяца. Если клиенты переходят на дорогие тарифы, отток выручки может быть ниже оттока клиентов и даже отрицательным. По Дэвиду Скоку, чистый отток выручки больше 2% в месяц - сигнал проблемы.</li>
+<li><strong>Средний срок жизни клиента</strong> примерно равен 1 / месячный отток: при 4% клиент платит в среднем около 25 месяцев. Эту цифру и подставляют в LTV.</li>
+</ol>
+<p>Подробнее о том, как строить когорты и смотреть удержание по месяцам, - в статьях <a href="/blog/retention/">про retention</a> и <a href="/blog/kogortnyj-analiz/">когортный анализ</a>.</p>
+<h2 id="chto-ya-vizhu-u-rannih-startapov">Что я вижу у ранних стартапов</h2>
+<p>Точный месячный отток в разговорах с основателями на первой выручке звучит редко. Чаще его просто не считают: клиентов мало, и каждый уход помнят по имени. В B2B это выглядит так: в одном продукте из 26 компаний после пилота ушла одна, в другом после пробного периода ушли 2-3 компании.</p>
+<p>На такой выборке процент считать бесполезно. Полезнее для каждого ушедшего клиента записать причину: не дошёл до результата, нашёл решение дешевле, закрылась потребность. Когда платящих станет 50-100, начинайте считать месячный отток по когортам и сравнивать с нормами выше.</p>
+    <h2 id="istochniki">Источники</h2>
+    <ul class="sources">
+      <li><a href="https://chartmogul.com/blog/good-customer-churn-rate/" rel="noopener" target="_blank">ChartMogul, What is a good customer churn rate</a>, 23 февраля 2022. данные клиентов ChartMogul за ноябрь 2021 - январь 2022</li>
+      <li><a href="https://www.lennysnewsletter.com/p/monthly-churn-benchmarks" rel="noopener" target="_blank">Lenny&#39;s Newsletter, Monthly churn benchmarks</a>, 8 февраля 2022. данные ProfitWell по 13 000 SaaS-компаний и мнения специалистов по росту</li>
+      <li><a href="https://chartmogul.com/reports/saas-retention-report/" rel="noopener" target="_blank">ChartMogul, SaaS Retention Report</a>, 1 ноября 2023. 2 100+ SaaS-компаний, данные за 2022 год</li>
+      <li><a href="https://www.revenuecat.com/state-of-subscription-apps-2026/" rel="noopener" target="_blank">RevenueCat, State of Subscription Apps 2026</a>, 19 марта 2026. 115 000+ мобильных приложений с подпиской, данные за 2025 год</li>
+    </ul>
+    <section class="faq" id="faq">
+      <h2>Частые вопросы</h2>
+      <div class="faq-item"><h3>Какой churn rate считается нормальным?</h3><p>Для B2C-подписки хорошо 3-5% в месяц, отлично меньше 2%. Для B2B, который продаёт малому и среднему бизнесу, хорошо 2,5-5%, отлично меньше 1,5%. Для enterprise хорошо 1-2%, отлично меньше 0,5%. Это нормы устоявшегося оттока, в первый месяц после покупки уходит больше.</p></div>
+      <div class="faq-item"><h3>Как посчитать отток клиентов?</h3><p>Разделите число клиентов, которые ушли за месяц, на число клиентов на начало месяца. Тех, кто пришёл и ушёл в том же месяце, ChartMogul не учитывает. Пример: на 1 число было 200 платящих, за месяц ушли 8 из них, отток 4%.</p></div>
+      <div class="faq-item"><h3>Как перевести месячный отток в годовой?</h3><p>Годовой отток = 1 - (1 - месячный отток) в двенадцатой степени. Месячный отток 5% даёт годовой 46%, а не 60%: каждый месяц уходит доля от уже уменьшившейся базы.</p></div>
+      <div class="faq-item"><h3>Почему у дешёвых подписок отток выше?</h3><p>По данным ChartMogul, при среднем чеке до $25 в месяц медианный отток 6,1%, при чеке от $500 - 2,2%. Дешёвую подписку легко купить и так же легко бросить, а дорогой продукт обычно встроен в работу компании, и замена стоит дорого.</p></div>
+    </section>
+    <h2 id="eshche">Что ещё посмотреть</h2>
+    <ul><li><a href="/instrumenty/kalkulyator-yunit-ekonomiki/">Калькулятор юнит-экономики</a></li><li><a href="/blog/retention/">Retention: что это, формулы, нормы и как улучшить</a></li><li><a href="/blog/uderzhanie-polzovatelej/">Удержание пользователей: что это, метрики и как считать</a></li><li><a href="/blog/kalkulyator-ltv/">Калькулятор LTV: формулы, CAC, отток, retention, MRR</a></li><li><a href="/blog/kogortnyj-analiz/">Когортный анализ: что это, как построить и читать retention</a></li><li><a href="/normy/konversiya-prilozheniya/">Нормы конверсии мобильного приложения: установка, триал, подписка</a></li></ul>
+  </div>
+  <aside class="cta">
+  <div>
+    <div class="cta-title">Не растёт и непонятно почему?</div>
+    <p>Бесплатно, 30 минут: обсуждаем ваши метрики, находим узкое место и сразу даём пару идей, что можно изменить. Решение о продолжении всегда ваше.</p>
+  </div>
+  <a class="btn" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Записаться на экспресс-диагностику</a>
+</aside>
+
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>© 2026 getmarket.fit — продуктовый консалтинг для стартапов</div>
+    <nav aria-label="Ссылки в подвале">
+      <a href="/">Главная</a> · <a href="/blog/">Блог</a> · <a href="/about/produktovyj-konsultant/">Услуги</a> · <a href="/instrumenty/">Инструменты</a> · <a href="/normy/">Нормы метрик</a> · <a href="/about/victor-golubev/">Об авторе</a> · <a href="/blog/feed.xml">RSS</a> · <a href="/about/privacy/">Конфиденциальность</a>
+    </nav>
+  </div>
+</footer><script>
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var g=a.getAttribute('data-goal')||(a.href.indexOf('https://mcp.getmarket.fit/')===0?'mcp':null);if(!g)return;
+ym(114067698,'reachGoal',g);gtag('event',g,{page_path:location.pathname});});
+var sent=false;window.addEventListener('scroll',function(){if(sent)return;var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>0.75){sent=true;
+ym(114067698,'reachGoal','read75');gtag('event','read75');}},{passive:true});
+</script>
+<script>(function(){var L='victor-golubev-oo5q5w/diagnostika',U='https://cal.com/'+L,on=false;function load(){if(on)return;on=true;(function(C,A,I){var p=function(a,ar){a.q.push(ar)},d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal,ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===I){var api=function(){p(api,arguments)},ns=ar[1];api.q=api.q||[];if(typeof ns==="string"){cal.ns[ns]=cal.ns[ns]||api;p(cal.ns[ns],ar);p(cal,["initNamespace",ns])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");Cal("init","diag",{origin:"https://app.cal.com"});Cal.ns.diag("ui",{theme:"light",hideEventTypeDetails:false,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#415AFE","cal-brand-emphasis":"#2C41E8","cal-brand-text":"#FFFFFF","cal-text-emphasis":"#111214"}}});Cal.ns.diag("on",{action:"bookingSuccessfulV2",callback:function(){try{ym(114067698,'reachGoal','cal_booking')}catch(e){}}})}window.gmfBook=function(){load();Cal.ns.diag('modal',{calLink:L,config:{layout:'month_view'}})};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.href&&a.href.indexOf(U)===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();window.gmfBook()}});window.addEventListener('load',function(){setTimeout(load,1500)});})();</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.nav details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.nav details[open]').forEach(function(d){d.removeAttribute('open')})});</script>
+</body>
+</html>

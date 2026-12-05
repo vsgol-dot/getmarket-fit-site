@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://getmarket.fit/instrumenty/kalkulyator-yunit-ekonomiki/"><meta name="twitter:card" content="summary">
 <meta name="yandex-verification" content="3e13cbe8ddd20a41"><link rel="preload" href="/blog/static/fonts/geologica-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/blog/static/fonts/literata-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/blog/static/blog.css?v=f5afbe6304">
+<link rel="stylesheet" href="/blog/static/blog.css?v=abeadadbfe">
 <link rel="alternate" type="application/rss+xml" title="Блог getmarket.fit" href="/blog/feed.xml"><script type="application/ld+json">{
  "@context": "https://schema.org",
  "@graph": [
@@ -63,7 +63,7 @@
    "publisher": {
     "@id": "https://getmarket.fit/#org"
    },
-   "dateModified": "2026-11-04"
+   "dateModified": "2026-12-04"
   },
   {
    "@type": "BreadcrumbList",
@@ -77,6 +77,12 @@
     {
      "@type": "ListItem",
      "position": 2,
+     "name": "Инструменты",
+     "item": "https://getmarket.fit/instrumenty/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
      "name": "Калькулятор юнит-экономики",
      "item": "https://getmarket.fit/instrumenty/kalkulyator-yunit-ekonomiki/"
     }
@@ -127,6 +133,14 @@
     },
     {
      "@type": "Question",
+     "name": "Какая конверсия в оплату нормальная для SaaS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "По данным First Page Sage (сентябрь 2025), медиана для SaaS с бесплатным триалом без карты - 8,5% посетителей начинают триал и 18,2% триалов переходят в оплату. С привязкой карты в триал идут 2,5%, но платят 48,8%. У freemium в оплату переходят 2,6% бесплатных пользователей. Калькулятор подставляет эти нормы для 9 ниш."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Подходит ли калькулятор для маркетплейсов?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -149,24 +163,24 @@
       <nav class="nav-links" aria-label="Разделы">
         <a href="/blog/">Блог</a>
         <details class="dd"><summary>Инструменты</summary>
-          <div class="menu"><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a><a href="/instrumenty/kalkulyator-yunit-ekonomiki/">Калькулятор юнит-экономики</a></div>
+          <div class="menu"><a href="/instrumenty/kalkulyator-yunit-ekonomiki/">Калькулятор юнит-экономики</a><a href="/instrumenty/kalkulyator-tochki-bezubytochnosti/">Калькулятор безубыточности</a><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a><div class="sep"></div><a href="/normy/">Нормы метрик</a><a href="/instrumenty/">Все инструменты и шаблоны</a></div>
         </details>
       </nav>
       <a class="btn btn-sm" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Экспресс-диагностика</a>
       <details class="burger"><summary aria-label="Меню"><span></span></summary>
-        <div class="menu"><a class="menu-cta" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Экспресс-диагностика</a><a href="/blog/">Блог</a><div class="sep"></div><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a><a href="/instrumenty/kalkulyator-yunit-ekonomiki/">Калькулятор юнит-экономики</a></div>
+        <div class="menu"><a class="menu-cta" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Экспресс-диагностика</a><a href="/blog/">Блог</a><div class="sep"></div><a href="/instrumenty/">Инструменты и шаблоны</a><a href="/normy/">Нормы метрик</a><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a></div>
       </details>
     </div>
   </div>
 </header><main id="main">
 <div class="wrap">
   <nav class="crumbs" aria-label="Хлебные крошки">
-<a href="/">Главная</a><span aria-hidden="true"> / </span><span aria-current="page">Калькулятор юнит-экономики</span></nav>
+<a href="/">Главная</a><span aria-hidden="true"> / </span><a href="/instrumenty/">Инструменты</a><span aria-hidden="true"> / </span><span aria-current="page">Калькулятор юнит-экономики</span></nav>
 
   <header class="page-head tool-head">
     <div class="kicker">Инструмент</div>
     <h1>Калькулятор юнит-экономики онлайн-сервиса</h1>
-    <p class="lead">Для подписки и SaaS. Введите цену, конверсии и продления - калькулятор посчитает маржу, стоимость привлечения клиента и сколько вы можете на него тратить.</p>
+    <p class="lead">Для подписки и SaaS. Введите цену, конверсии и продления - калькулятор посчитает маржу, стоимость привлечения клиента и сколько вы можете на него тратить. Своих конверсий нет - подставьте нормы для вашей ниши.</p>
   </header>
 
   <div class="tool">
@@ -197,6 +211,20 @@
           <label><input type="radio" name="mode" value="cac"> Знаю CAC</label>
         </div>
         <div class="calc-fields" id="funnel">
+          <label class="field field-wide"><span>Подставить нормы конверсии для ниши</span>
+            <select name="niche">
+              <option value="">Свои цифры</option>
+<option value="0" data-cr1="8.5" data-cr2="18.2" data-name="SaaS, триал без карты">SaaS, триал без карты</option>
+<option value="1" data-cr1="2.5" data-cr2="48.8" data-name="SaaS, триал с привязкой карты">SaaS, триал с привязкой карты</option>
+<option value="2" data-cr1="13.3" data-cr2="2.6" data-name="SaaS, freemium">SaaS, freemium</option>
+<option value="3" data-cr1="10.3" data-cr2="24.8" data-name="Онлайн-образование (EdTech)">Онлайн-образование (EdTech)</option>
+<option value="4" data-cr1="8.1" data-cr2="22.7" data-name="HR-сервисы">HR-сервисы</option>
+<option value="5" data-cr1="9.0" data-cr2="19.4" data-name="Финтех">Финтех</option>
+<option value="6" data-cr1="12.3" data-cr2="21.5" data-name="Медицина и здоровье">Медицина и здоровье</option>
+<option value="7" data-cr1="9.7" data-cr2="29.0" data-name="CRM и продажи">CRM и продажи</option>
+<option value="8" data-cr1="9.1" data-cr2="24.3" data-name="Реклама и маркетинг (AdTech)">Реклама и маркетинг (AdTech)</option>
+            </select>
+            <small>Медианы SaaS-компаний по данным First Page Sage (сентябрь 2025, органический трафик). Замените своими, когда они есть</small></label>
           <label class="field"><span>Расходы на привлечение в месяц, ₽</span>
             <input name="spend" inputmode="decimal" value="150000">
             <small>Реклама, подрядчики, зарплаты маркетинга и продаж</small></label>
@@ -212,6 +240,7 @@
           <label class="field"><span>Стоимость привлечения платящего клиента (CAC), ₽</span>
             <input name="cac" inputmode="decimal" value="10000"></label>
         </div>
+        <p class="norm-note" id="s-norm"></p>
         <p class="step-sum" id="s-cac"></p>
       </fieldset>
 
@@ -303,6 +332,24 @@
     </table></div>
     <p>LTV / CAC не ниже 3 и окупаемость до 12 месяцев - распространённые ориентиры для подписочного бизнеса. Если денег мало, срок окупаемости важнее: деньги на привлечение нужно вернуть раньше, чем они закончатся.</p>
 
+    <h2 id="normy-konversii">Нормы конверсии по нишам</h2>
+    <p>Если своих цифр пока нет, выберите нишу в поле «Подставить нормы конверсии» - калькулятор подставит медианы SaaS-компаний этой ниши. Так видно, сойдётся ли экономика при средних по рынку конверсиях.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Ниша SaaS</th><th>Посетитель → регистрация или триал</th><th>Триал → оплата</th></tr></thead>
+      <tbody>
+<tr><td>SaaS, триал без карты</td><td>8,5%</td><td>18,2%</td></tr>
+<tr><td>SaaS, триал с привязкой карты</td><td>2,5%</td><td>48,8%</td></tr>
+<tr><td>SaaS, freemium</td><td>13,3%</td><td>2,6%</td></tr>
+<tr><td>Онлайн-образование (EdTech)</td><td>10,3%</td><td>24,8%</td></tr>
+<tr><td>HR-сервисы</td><td>8,1%</td><td>22,7%</td></tr>
+<tr><td>Финтех</td><td>9,0%</td><td>19,4%</td></tr>
+<tr><td>Медицина и здоровье</td><td>12,3%</td><td>21,5%</td></tr>
+<tr><td>CRM и продажи</td><td>9,7%</td><td>29,0%</td></tr>
+<tr><td>Реклама и маркетинг (AdTech)</td><td>9,1%</td><td>24,3%</td></tr>
+      </tbody>
+    </table></div>
+    <p>Источник: <a href="https://firstpagesage.com/seo-blog/saas-free-trial-conversion-rate-benchmarks/" target="_blank" rel="noopener">First Page Sage, SaaS Free Trial Conversion Rate Benchmarks</a>, обновлено 5 сентября 2025, органический трафик. Как сравнивать свои цифры с нормами и что мы видим у ранних стартапов - в разделе <a href="/normy/konversiya-v-oplatu/">нормы конверсии в оплату</a>.</p>
+
     <h2 id="oshibki">Частые ошибки в расчёте</h2>
     <ul>
       <li><strong>Расходы на привлечение только из рекламного кабинета.</strong> Зарплаты маркетинга и продаж, подрядчики и скидки на первый месяц тоже входят в CAC.</li>
@@ -322,6 +369,7 @@
       <div class="faq-item"><h3>Как узнать маржу, если я её не считал?</h3><p>Возьмите цену подписки, вычтите комиссию за приём платежей, налог с выручки и затраты, которые растут вместе с числом клиентов: серверы, запросы к ИИ, SMS, поддержку. Калькулятор делает это сам.</p></div>
       <div class="faq-item"><h3>Какое отношение LTV к CAC считается хорошим?</h3><p>Распространённый ориентир для подписочного бизнеса - не ниже 3. Меньше 1 означает убыток на каждом клиенте, от 1 до 3 - окупаемость без запаса, больше 5 - часто признак того, что в привлечение вкладывают слишком мало.</p></div>
       <div class="faq-item"><h3>Почему окупаемость в калькуляторе дольше, чем CAC / прибыль в месяц?</h3><p>Простая формула считает, что все привлечённые клиенты платят до момента окупаемости. На деле часть уходит после первого месяца, поэтому калькулятор складывает прибыль с учётом оттока, и срок получается честнее.</p></div>
+      <div class="faq-item"><h3>Какая конверсия в оплату нормальная для SaaS?</h3><p>По данным First Page Sage (сентябрь 2025), медиана для SaaS с бесплатным триалом без карты - 8,5% посетителей начинают триал и 18,2% триалов переходят в оплату. С привязкой карты в триал идут 2,5%, но платят 48,8%. У freemium в оплату переходят 2,6% бесплатных пользователей. Калькулятор подставляет эти нормы для 9 ниш.</p></div>
       <div class="faq-item"><h3>Подходит ли калькулятор для маркетплейсов?</h3><p>Нет. Он рассчитан на сервисы с регулярной оплатой. Юнит-экономика продавца на маркетплейсе считается от единицы товара: себестоимость, комиссия, логистика, возвраты и хранение.</p></div>
     </section>
 
@@ -413,6 +461,12 @@
     if(!goal&&e){goal=true;
 try{ym(114067698,'reachGoal','calc');}catch(_){}try{gtag('event','calc',{page_path:location.pathname});}catch(_){}}
   }
+  function fmt(x){return String(x).replace('.',',');}
+  E.niche.addEventListener('change',function(){var o=E.niche.selectedOptions[0];
+    if(!o||!o.value){set('s-norm','');return;}
+    E.cr1.value=fmt(o.dataset.cr1);E.cr2.value=fmt(o.dataset.cr2);
+    set('s-norm','Норма для ниши «'+o.dataset.name+'»: посетитель → регистрация или триал '+fmt(o.dataset.cr1)+'%, триал → оплата '+fmt(o.dataset.cr2)
+      +'%. Это медианы по трафику из поиска. С рекламы цифры другие: у триала без карты в триал идут 7,1% вместо 8,5%, у freemium регистрируются 15,9% вместо 13,3%.');});
   f.addEventListener('input',calc);f.addEventListener('change',calc);calc();
   // на телефоне результат внизу: мини-плашка видна, пока сам блок результата за экраном
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){$('mini').classList.toggle('is-hidden',es[0].isIntersecting||es[0].boundingClientRect.top<0);}).observe($('result'));
@@ -423,7 +477,7 @@ try{ym(114067698,'reachGoal','calc');}catch(_){}try{gtag('event','calc',{page_pa
   <div class="wrap foot-row">
     <div>© 2026 getmarket.fit — продуктовый консалтинг для стартапов</div>
     <nav aria-label="Ссылки в подвале">
-      <a href="/">Главная</a> · <a href="/blog/">Блог</a> · <a href="/about/produktovyj-konsultant/">Услуги</a> · <a href="/instrumenty/kalkulyator-yunit-ekonomiki/">Калькулятор юнит-экономики</a> · <a href="/about/victor-golubev/">Об авторе</a> · <a href="/blog/feed.xml">RSS</a> · <a href="/about/privacy/">Конфиденциальность</a>
+      <a href="/">Главная</a> · <a href="/blog/">Блог</a> · <a href="/about/produktovyj-konsultant/">Услуги</a> · <a href="/instrumenty/">Инструменты</a> · <a href="/normy/">Нормы метрик</a> · <a href="/about/victor-golubev/">Об авторе</a> · <a href="/blog/feed.xml">RSS</a> · <a href="/about/privacy/">Конфиденциальность</a>
     </nav>
   </div>
 </footer><script>

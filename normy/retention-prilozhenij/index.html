@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нормы retention приложений: D1, D7, D30 по категориям</title>
+<meta name="description" content="Какой retention мобильного приложения считается нормальным: медианы D1, D7, D14 и D30 по данным Adjust, разница iOS и Android, нормы по 9 категориям и ориентиры удержания для SaaS.">
+<link rel="canonical" href="https://getmarket.fit/normy/retention-prilozhenij/"><meta property="og:site_name" content="getmarket.fit">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Нормы retention приложений: D1, D7, D30 по категориям">
+<meta property="og:description" content="Какой retention мобильного приложения считается нормальным: медианы D1, D7, D14 и D30 по данным Adjust, разница iOS и Android, нормы по 9 категориям и ориентиры удержания для SaaS.">
+<meta property="og:url" content="https://getmarket.fit/normy/retention-prilozhenij/"><meta name="twitter:card" content="summary">
+<meta name="yandex-verification" content="3e13cbe8ddd20a41"><link rel="preload" href="/blog/static/fonts/geologica-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/blog/static/fonts/literata-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/static/blog.css?v=abeadadbfe">
+<link rel="alternate" type="application/rss+xml" title="Блог getmarket.fit" href="/blog/feed.xml"><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://getmarket.fit/#org",
+   "name": "getmarket.fit",
+   "url": "https://getmarket.fit/",
+   "description": "Продуктовый консалтинг для стартапов с первой выручкой: находим, где теряются пользователи и платежи, и собираем план действий.",
+   "logo": "https://getmarket.fit/blog/static/logo.png",
+   "sameAs": [
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://getmarket.fit/about/victor-golubev/#person",
+   "name": "Виктор Голубев",
+   "jobTitle": "Основатель getmarket.fit, продуктовый консультант",
+   "url": "https://getmarket.fit/about/victor-golubev/",
+   "worksFor": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/victor-golubev-7610a058/",
+    "https://t.me/vsgol",
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "Article",
+   "@id": "https://getmarket.fit/normy/retention-prilozhenij/#article",
+   "mainEntityOfPage": "https://getmarket.fit/normy/retention-prilozhenij/",
+   "url": "https://getmarket.fit/normy/retention-prilozhenij/",
+   "headline": "Нормы retention мобильных приложений: D1, D7, D30",
+   "description": "Какой retention мобильного приложения считается нормальным: медианы D1, D7, D14 и D30 по данным Adjust, разница iOS и Android, нормы по 9 категориям и ориентиры удержания для SaaS.",
+   "inLanguage": "ru-RU",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-04",
+   "author": {
+    "@id": "https://getmarket.fit/about/victor-golubev/#person"
+   },
+   "publisher": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "citation": [
+    "https://www.adjust.com/blog/what-makes-a-good-retention-rate/",
+    "https://chartmogul.com/reports/saas-retention-report/"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Главная",
+     "item": "https://getmarket.fit/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Нормы метрик",
+     "item": "https://getmarket.fit/normy/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Нормы retention мобильных приложений: D1, D7, D30",
+     "item": "https://getmarket.fit/normy/retention-prilozhenij/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Какой retention приложения считается хорошим?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Медиана по всем категориям у Adjust - 26% на первый день, 13% на седьмой и 7% на тридцатый. Если на первый день возвращается больше трети пользователей, приложение удерживает лучше большинства. Но сравнивать нужно со своей категорией: у игр норма на первый день 29%, у приложений доставки еды 13%."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Что такое retention D1, D7 и D30?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Доля пользователей, которые открыли приложение через 1, 7 и 30 дней после установки. Adjust считает «день» как 24 часа с момента установки. D30 = 7% значит, что из 100 установивших на тридцатый день вернулись семеро."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Почему на Android retention ниже, чем на iOS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "По данным Adjust, на Android к седьмому дню остаётся 11% пользователей, на iOS - 14%, к тридцатому 6% и 8%. Adjust объясняет это тем, что пользователи iOS в среднем вовлечённее. Поэтому сравнивайте каждую платформу с её нормой, а не общую цифру."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Какие нормы удержания для SaaS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Для SaaS считают удержание платящих клиентов, а не открытия приложения. По данным ChartMogul за 2022 год, у верхней четверти компаний через 3 месяца остаются 90% новых клиентов, через 12 месяцев - 70%. Данные устарели, используйте их как грубый ориентир."
+     }
+    }
+   ]
+  }
+ ]
+}</script><script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114067698,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DCLWKHR7FQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DCLWKHR7FQ');</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/"><span class="logo-get">get</span>marketfit</a>
+    <div class="nav">
+      <nav class="nav-links" aria-label="Разделы">
+        <a href="/blog/">Блог</a>
+        <details class="dd"><summary>Инструменты</summary>
+          <div class="menu"><a href="/instrumenty/kalkulyator-yunit-ekonomiki/">Калькулятор юнит-экономики</a><a href="/instrumenty/kalkulyator-tochki-bezubytochnosti/">Калькулятор безубыточности</a><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a><div class="sep"></div><a href="/normy/">Нормы метрик</a><a href="/instrumenty/">Все инструменты и шаблоны</a></div>
+        </details>
+      </nav>
+      <a class="btn btn-sm" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Экспресс-диагностика</a>
+      <details class="burger"><summary aria-label="Меню"><span></span></summary>
+        <div class="menu"><a class="menu-cta" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Экспресс-диагностика</a><a href="/blog/">Блог</a><div class="sep"></div><a href="/instrumenty/">Инструменты и шаблоны</a><a href="/normy/">Нормы метрик</a><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a></div>
+      </details>
+    </div>
+  </div>
+</header><main id="main">
+<div class="wrap narrow">
+  <nav class="crumbs" aria-label="Хлебные крошки">
+<a href="/">Главная</a><span aria-hidden="true"> / </span><a href="/normy/">Нормы метрик</a><span aria-hidden="true"> / </span><span aria-current="page">Нормы retention мобильных приложений: D1, D7, D30</span></nav>
+
+  <header class="page-head">
+    <div class="kicker">Нормы метрик</div>
+    <h1>Нормы retention мобильных приложений: D1, D7, D30</h1>
+    <p class="lead">Медиана по всем приложениям у Adjust: на первый день после установки возвращаются 26% пользователей, на седьмой - 13%, на тридцатый - 7%. На iOS удержание чуть выше, на Android ниже. Лучше всего удерживают игры и соцсети (29% на первый день), хуже всего приложения еды и доставки (13%).</p>
+    <p class="byline">Обновлено 4 декабря 2026 · <a href="/about/victor-golubev/">Виктор Голубев</a></p>
+  </header>
+  <aside class="tool-card">
+    <div><div class="kicker">Посчитать на своих цифрах</div><h2>Калькулятор юнит-экономики</h2><p>Покажет, сколько месяцев платит клиент при вашем оттоке и окупается ли его привлечение.</p></div>
+    <a class="btn" href="/instrumenty/kalkulyator-yunit-ekonomiki/">Открыть калькулятор</a>
+  </aside>
+  <div class="prose">
+    <h2 id="sredniy-retention-prilozheniy">Средний retention приложений</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Платформа</th>
+<th>D1</th>
+<th>D7</th>
+<th>D14</th>
+<th>D30</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Все приложения</td>
+<td>26%</td>
+<td>13%</td>
+<td>10%</td>
+<td>7%</td>
+</tr>
+<tr>
+<td>iOS</td>
+<td>27%</td>
+<td>14%</td>
+<td>11%</td>
+<td>8%</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>24%</td>
+<td>11%</td>
+<td>8%</td>
+<td>6%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Источник: Adjust, апрель 2024. Медианы по всем категориям и регионам.</p>
+<p>Больше всего пользователей теряется в первые сутки: к первому дню уходят три из четырёх. Поэтому первое, что стоит улучшать при низком удержании, - первую сессию и онбординг, а не пуш-уведомления на второй неделе.</p>
+<h2 id="retention-na-pervyy-den-po-kategoriyam">Retention на первый день по категориям</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Категория</th>
+<th>D1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Игры</td>
+<td>29%</td>
+</tr>
+<tr>
+<td>Соцсети</td>
+<td>29%</td>
+</tr>
+<tr>
+<td>Здоровье и фитнес</td>
+<td>27%</td>
+</tr>
+<tr>
+<td>Финтех</td>
+<td>22%</td>
+</tr>
+<tr>
+<td>Утилиты</td>
+<td>21%</td>
+</tr>
+<tr>
+<td>Развлечения</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Шопинг</td>
+<td>18%</td>
+</tr>
+<tr>
+<td>Путешествия</td>
+<td>16%</td>
+</tr>
+<tr>
+<td>Еда и доставка</td>
+<td>13%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Источник: Adjust, апрель 2024. У приложений шопинга, путешествий и доставки низкий retention не всегда проблема: человек приходит за одной покупкой и возвращается, когда она снова нужна. Для них важнее смотреть повторные покупки за месяц, а не ежедневные заходы.</p>
+<h2 id="kak-schitat-d1-d7-i-d30">Как считать D1, D7 и D30</h2>
+<ol>
+<li>Возьмите когорту: всех, кто установил приложение в один день или одну неделю.</li>
+<li>Для каждого дня после установки посчитайте долю тех, кто открыл приложение именно в этот день. Это классический retention, его и дают Adjust и большинство аналитических систем.</li>
+<li>Не путайте его с rolling retention, где считают всех, кто вернулся в этот день или позже: он всегда выше и с нормами выше не сравнивается.</li>
+</ol>
+<p>Подробно о методах и о том, как построить когорты в SQL или в Яндекс Метрике, - в статьях <a href="/blog/retention/">про retention</a> и <a href="/blog/kogortnyj-analiz/">когортный анализ</a>.</p>
+<h2 id="uderzhanie-v-saas">Удержание в SaaS</h2>
+<p>У SaaS и веб-сервисов по подписке главная метрика удержания - доля клиентов, которые продолжают платить. Свежих открытых данных мало. Отчёт ChartMogul по 2022 году даёт такие ориентиры для верхней четверти компаний:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Верхняя четверть</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Новые клиенты, оставшиеся через 3 месяца</td>
+<td>90%</td>
+</tr>
+<tr>
+<td>Новые клиенты, оставшиеся через 12 месяцев</td>
+<td>70%</td>
+</tr>
+<tr>
+<td>Клиенты, оставшиеся за год, компании с выручкой $3-8 млн в год</td>
+<td>80,4%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Источник: ChartMogul, ноябрь 2023, данные 2022 года. Используйте как грубый ориентир: это верхняя четверть, а не медиана.</p>
+<h2 id="chto-ya-vizhu-u-rannih-startapov">Что я вижу у ранних стартапов</h2>
+<p>Подробные цифры удержания по дням звучали в разговоре с одним мобильным приложением для самопомощи на первой выручке: около 30-40% на первый день, около 17% на четвёртый и около 5-7% на тридцатый. То есть первый день выше медианы Adjust, а к тридцатому дню приложение опускается к средним значениям.</p>
+<p>Это один разговор, а не статистика, но картина типичная: первая сессия хорошая, а привычка не складывается. В таких случаях стоит искать, ради чего человек должен вернуться на третий-седьмой день, и строить продукт вокруг этого повода.</p>
+    <h2 id="istochniki">Источники</h2>
+    <ul class="sources">
+      <li><a href="https://www.adjust.com/blog/what-makes-a-good-retention-rate/" rel="noopener" target="_blank">Adjust, What makes a good app retention rate</a>, 16 апреля 2024. медианы по приложениям, которые измеряет Adjust</li>
+      <li><a href="https://chartmogul.com/reports/saas-retention-report/" rel="noopener" target="_blank">ChartMogul, SaaS Retention Report</a>, 1 ноября 2023. 2 100+ SaaS-компаний, данные за 2022 год</li>
+    </ul>
+    <section class="faq" id="faq">
+      <h2>Частые вопросы</h2>
+      <div class="faq-item"><h3>Какой retention приложения считается хорошим?</h3><p>Медиана по всем категориям у Adjust - 26% на первый день, 13% на седьмой и 7% на тридцатый. Если на первый день возвращается больше трети пользователей, приложение удерживает лучше большинства. Но сравнивать нужно со своей категорией: у игр норма на первый день 29%, у приложений доставки еды 13%.</p></div>
+      <div class="faq-item"><h3>Что такое retention D1, D7 и D30?</h3><p>Доля пользователей, которые открыли приложение через 1, 7 и 30 дней после установки. Adjust считает «день» как 24 часа с момента установки. D30 = 7% значит, что из 100 установивших на тридцатый день вернулись семеро.</p></div>
+      <div class="faq-item"><h3>Почему на Android retention ниже, чем на iOS?</h3><p>По данным Adjust, на Android к седьмому дню остаётся 11% пользователей, на iOS - 14%, к тридцатому 6% и 8%. Adjust объясняет это тем, что пользователи iOS в среднем вовлечённее. Поэтому сравнивайте каждую платформу с её нормой, а не общую цифру.</p></div>
+      <div class="faq-item"><h3>Какие нормы удержания для SaaS?</h3><p>Для SaaS считают удержание платящих клиентов, а не открытия приложения. По данным ChartMogul за 2022 год, у верхней четверти компаний через 3 месяца остаются 90% новых клиентов, через 12 месяцев - 70%. Данные устарели, используйте их как грубый ориентир.</p></div>
+    </section>
+    <h2 id="eshche">Что ещё посмотреть</h2>
+    <ul><li><a href="/blog/retention/">Retention: что это, формулы, нормы и как улучшить</a></li><li><a href="/blog/kogortnyj-analiz/">Когортный анализ: что это, как построить и читать retention</a></li><li><a href="/blog/uderzhanie-polzovatelej/">Удержание пользователей: что это, метрики и как считать</a></li><li><a href="/normy/konversiya-prilozheniya/">Нормы конверсии мобильного приложения: установка, триал, подписка</a></li><li><a href="/normy/churn-rate/">Нормы оттока клиентов (churn rate) для SaaS и подписок</a></li><li><a href="/normy/konversiya-v-oplatu/">Нормы конверсии в оплату: триал, freemium, B2B и B2C</a></li></ul>
+  </div>
+  <aside class="cta">
+  <div>
+    <div class="cta-title">Не растёт и непонятно почему?</div>
+    <p>Бесплатно, 30 минут: обсуждаем ваши метрики, находим узкое место и сразу даём пару идей, что можно изменить. Решение о продолжении всегда ваше.</p>
+  </div>
+  <a class="btn" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Записаться на экспресс-диагностику</a>
+</aside>
+
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>© 2026 getmarket.fit — продуктовый консалтинг для стартапов</div>
+    <nav aria-label="Ссылки в подвале">
+      <a href="/">Главная</a> · <a href="/blog/">Блог</a> · <a href="/about/produktovyj-konsultant/">Услуги</a> · <a href="/instrumenty/">Инструменты</a> · <a href="/normy/">Нормы метрик</a> · <a href="/about/victor-golubev/">Об авторе</a> · <a href="/blog/feed.xml">RSS</a> · <a href="/about/privacy/">Конфиденциальность</a>
+    </nav>
+  </div>
+</footer><script>
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var g=a.getAttribute('data-goal')||(a.href.indexOf('https://mcp.getmarket.fit/')===0?'mcp':null);if(!g)return;
+ym(114067698,'reachGoal',g);gtag('event',g,{page_path:location.pathname});});
+var sent=false;window.addEventListener('scroll',function(){if(sent)return;var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>0.75){sent=true;
+ym(114067698,'reachGoal','read75');gtag('event','read75');}},{passive:true});
+</script>
+<script>(function(){var L='victor-golubev-oo5q5w/diagnostika',U='https://cal.com/'+L,on=false;function load(){if(on)return;on=true;(function(C,A,I){var p=function(a,ar){a.q.push(ar)},d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal,ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===I){var api=function(){p(api,arguments)},ns=ar[1];api.q=api.q||[];if(typeof ns==="string"){cal.ns[ns]=cal.ns[ns]||api;p(cal.ns[ns],ar);p(cal,["initNamespace",ns])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");Cal("init","diag",{origin:"https://app.cal.com"});Cal.ns.diag("ui",{theme:"light",hideEventTypeDetails:false,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#415AFE","cal-brand-emphasis":"#2C41E8","cal-brand-text":"#FFFFFF","cal-text-emphasis":"#111214"}}});Cal.ns.diag("on",{action:"bookingSuccessfulV2",callback:function(){try{ym(114067698,'reachGoal','cal_booking')}catch(e){}}})}window.gmfBook=function(){load();Cal.ns.diag('modal',{calLink:L,config:{layout:'month_view'}})};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.href&&a.href.indexOf(U)===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();window.gmfBook()}});window.addEventListener('load',function(){setTimeout(load,1500)});})();</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.nav details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.nav details[open]').forEach(function(d){d.removeAttribute('open')})});</script>
+</body>
+</html>
