@@ -76,3 +76,9 @@
 - [Нормы конверсии сайта и лендинга по отраслям](https://getmarket.fit/normy/konversiya-sajta/index.md): Средняя конверсия сайта в заявку или продажу - 5,13% по данным Ruler Analytics (ноябрь 2026): от 1,9% в путешествиях до 7,6% у софта и 7,9% у юристов. У B2B SaaS доля посетителей, ставших лидом, ниже - 1,1%. Медиана для лендингов - 6,6%.
 - [Нормы конверсии в оплату: триал, freemium, B2B и B2C](https://getmarket.fit/normy/konversiya-v-oplatu/index.md): Медиана конверсии бесплатных пользователей в платящих у софтверных продуктов - 8% за полгода (ChartMogul, 2026). Хорошо для триала без карты - 4-6%, отлично - 10-15%. Триал с привязкой карты: 25-35% и 50-60%. Freemium: 3-5% и 8-12%.
 - [Нормы retention мобильных приложений: D1, D7, D30](https://getmarket.fit/normy/retention-prilozhenij/index.md): Медиана по всем приложениям у Adjust: на первый день после установки возвращаются 26% пользователей, на седьмой - 13%, на тридцатый - 7%. На iOS удержание чуть выше, на Android ниже. Лучше всего удерживают игры и соцсети (29% на первый день), хуже всего приложения еды и доставки (13%).
+
+## In English
+
+How early startups find product-market fit and fix retention, activation and conversion to paid. Practice from work with 50+ startups over two years.
+
+- [Value Proposition Canvas: Template, Example, How to Use](https://getmarket.fit/en/blog/value-proposition-canvas/index.md): The value proposition canvas is a one-page Strategyzer tool that compares a customer profile (jobs, pains, gains) with a value map (products, pain relievers, gain creators). Fill it for one segment, using pains you actually heard from customers. Treat the result as a hypothesis and test it with landing, demo and payment conversion.
