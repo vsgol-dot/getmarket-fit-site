@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cohort Analysis: Meaning, Example, Chart, Excel Guide</title>
+<meta name="description" content="Cohort analysis explained for startups: meaning, a worked example, how to read the retention chart, build it in Excel, and cohorts vs segmentation.">
+<link rel="canonical" href="https://getmarket.fit/en/blog/cohort-analysis/"><meta property="og:site_name" content="getmarket.fit">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cohort Analysis: Meaning, Example, Chart, Excel Guide">
+<meta property="og:description" content="Cohort analysis explained for startups: meaning, a worked example, how to read the retention chart, build it in Excel, and cohorts vs segmentation.">
+<meta property="og:url" content="https://getmarket.fit/en/blog/cohort-analysis/"><meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2026-12-09">
+<meta property="article:modified_time" content="2026-12-09">
+<link rel="alternate" type="text/markdown" href="/en/blog/cohort-analysis/index.md">
+<link rel="alternate" type="application/rss+xml" title="getmarket.fit blog" href="/en/blog/feed.xml">
+<meta name="yandex-verification" content="3e13cbe8ddd20a41"><link rel="preload" href="/blog/static/fonts/geologica-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/blog/static/fonts/literata-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/static/blog.css?v=abeadadbfe">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://getmarket.fit/#org",
+   "name": "getmarket.fit",
+   "url": "https://getmarket.fit/",
+   "description": "Продуктовый консалтинг для стартапов с первой выручкой: находим, где теряются пользователи и платежи, и собираем план действий.",
+   "logo": "https://getmarket.fit/blog/static/logo.png",
+   "sameAs": [
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://getmarket.fit/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://getmarket.fit/en/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Cohort Analysis: Meaning, Example, Chart, Excel Guide",
+     "item": "https://getmarket.fit/en/blog/cohort-analysis/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://getmarket.fit/en/blog/cohort-analysis/#article",
+   "mainEntityOfPage": "https://getmarket.fit/en/blog/cohort-analysis/",
+   "url": "https://getmarket.fit/en/blog/cohort-analysis/",
+   "headline": "Cohort Analysis: Meaning, Example, Chart, Excel Guide",
+   "description": "Cohort analysis explained for startups: meaning, a worked example, how to read the retention chart, build it in Excel, and cohorts vs segmentation.",
+   "abstract": "Cohort analysis groups users by when they started or what they first did, then tracks each group over time to see how many stay active or keep paying. A retention table shows cohorts as rows and time since start as columns. In a healthy product each curve flattens, and newer cohorts hold better than older ones.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-09",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "@id": "https://getmarket.fit/about/victor-golubev/#person",
+    "name": "Victor Golubev",
+    "jobTitle": "Founder of getmarket.fit, product consultant",
+    "sameAs": [
+     "https://www.linkedin.com/in/victor-golubev-7610a058/",
+     "https://t.me/vsgol",
+     "https://t.me/marketfit14"
+    ]
+   },
+   "publisher": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "wordCount": 3581,
+   "keywords": "cohort analysis"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is cohort analysis in simple terms?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Cohort analysis takes a group of users who started at the same time, or did the same first action, and follows them over time. It shows how many are still active after a day, a week or a month, which overall averages tend to hide."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between cohort analysis and segmentation?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Segmentation splits users by attributes such as channel or plan at one moment in time. Cohort analysis follows a fixed group through time. In practice you segment first, for example by channel, and then compare the cohorts inside each segment."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you read a cohort retention chart?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Each row is a cohort, each column is time since start, and each cell is the share of that cohort still active. Read across a row to see one group's curve and down a column to see whether newer cohorts retain better. A curve that flattens means a core of users found lasting value."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you do a cohort analysis in Excel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Export user ID, signup date and activity dates, then add a cohort column with the signup month and a period column with months since signup. Build a pivot table with cohorts as rows, periods as columns and distinct users as values, divide each cell by the cohort size and add a color scale."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many users do you need for cohort analysis?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "There is no fixed threshold, but with ten or twenty customers each percentage swings on one person and is not worth computing. At that stage, check each new user by hand: did they reach the first useful result, and if they left, ask them why."
+     }
+    }
+   ]
+  }
+ ]
+}</script><script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114067698,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DCLWKHR7FQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DCLWKHR7FQ');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/en/"><span class="logo-get">get</span>marketfit</a>
+    <div class="nav">
+      <nav class="nav-links" aria-label="Sections">
+        <a href="/en/#cases">Cases</a>
+        <a href="/en/blog/">Blog</a>
+      </nav>
+      <a class="btn btn-sm" href="https://calendly.com/v-s-golubev/marketfit14" target="_blank" rel="noopener" data-goal="consult">Free diagnostic</a>
+    </div>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumbs">
+<a href="/en/">Home</a><span aria-hidden="true"> / </span><a href="/en/blog/">Blog</a><span aria-hidden="true"> / </span><span aria-current="page">Cohort Analysis: Meaning, Example, Chart, Excel Guide</span>  </nav>
+  <article class="post">
+    <header class="post-head">
+      <div class="kicker">Guide · Retention</div>
+      <h1>Cohort Analysis: Meaning, Example, Chart, Excel Guide</h1>
+      <div class="byline">
+        <a href="https://www.linkedin.com/in/victor-golubev-7610a058/" rel="author">Victor Golubev</a>
+        <span>· Published <time datetime="2026-12-09">December 9, 2026</time></span>
+        <span>· 16 min read</span>
+      </div>
+    </header>
+    <section class="tldr" aria-label="Short answer">
+      <div class="tldr-label">Short answer</div>
+      <p>Cohort analysis groups users by when they started or what they first did, then tracks each group over time to see how many stay active or keep paying. A retention table shows cohorts as rows and time since start as columns. In a healthy product each curve flattens, and newer cohorts hold better than older ones.</p>
+    </section>
+    <details class="toc" open>
+      <summary>Contents</summary>
+      <ol><li><a href="#what-is-cohort-analysis-meaning-in-plain-words">What is cohort analysis (meaning in plain words)?</a></li><li><a href="#what-types-of-cohorts-are-there-and-which-should-a-startup-s">What types of cohorts are there, and which should a startup start with?</a></li><li><a href="#how-do-you-read-a-cohort-analysis-chart">How do you read a cohort analysis chart?</a></li><li><a href="#what-does-a-cohort-analysis-example-look-like-for-an-early-s">What does a cohort analysis example look like for an early-stage product?</a></li><li><a href="#how-do-you-do-cohort-analysis-in-excel-or-google-sheets">How do you do cohort analysis in Excel or Google Sheets?</a></li><li><a href="#cohort-analysis-vs-segmentation-what-is-the-difference">Cohort analysis vs segmentation: what is the difference?</a></li><li><a href="#what-if-you-have-too-few-users-for-cohort-analysis">What if you have too few users for cohort analysis?</a></li><li><a href="#what-mistakes-make-cohort-analysis-misleading">What mistakes make cohort analysis misleading?</a></li><li><a href="#what-do-you-do-after-you-find-the-leak">What do you do after you find the leak?</a></li><li><a href="#faq">FAQ</a></li></ol>
+    </details>
+    <div class="prose">
+      <h2 id="what-is-cohort-analysis-meaning-in-plain-words">What is cohort analysis (meaning in plain words)?</h2>
+<p>Cohort analysis means taking a group of users who started at the same time or did the same thing, then following that group over time to see how many keep using or paying. Wikipedia describes it as a kind of behavioral analytics that breaks data into related groups, sharing characteristics within a defined time span, before analyzing it.</p>
+<p>The term comes from social science, where a birth cohort is everyone born in the same period, studied as they age. Product teams kept the idea and replaced birth year with signup week.</p>
+<p>The reason to bother is that averages hide problems. Total active users can stay flat or even grow while every new cohort retains worse than the one before, because loyal early users and a steady flow of fresh signups prop up the total. You only see the decay when each month’s signups sit on their own row.</p>
+<p>The opposite happens too. I have seen founders read a growing user base as proof of good retention, when most of the growth came from one large customer adding seats. A cohort view separates two questions: who is staying, and how many people are in the product today.</p>
+<h2 id="what-types-of-cohorts-are-there-and-which-should-a-startup-s">What types of cohorts are there, and which should a startup start with?</h2>
+<p>There are four common types: acquisition, behavioral, segment and time-based cohorts, the same split Amplitude uses in its guide. An early startup should start with acquisition cohorts by signup week, then split them by channel and by whether the user reached first value.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cohort type</th>
+<th>Grouped by</th>
+<th>Question it answers</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acquisition</td>
+<td>Signup date (day, week, month)</td>
+<td>Do newer users stay better than older ones?</td>
+<td>Everyone who signed up in the week of March 2</td>
+</tr>
+<tr>
+<td>Behavioral</td>
+<td>An action taken within a set window</td>
+<td>Which early actions predict staying?</td>
+<td>Users who built their own project within 7 days</td>
+</tr>
+<tr>
+<td>Segment</td>
+<td>An attribute such as channel or plan</td>
+<td>Which sources bring users who stay?</td>
+<td>Signups from paid search vs. from a conference</td>
+</tr>
+<tr>
+<td>Time-based</td>
+<td>Before or after a change</td>
+<td>Did the new onboarding or pricing help?</td>
+<td>Cohorts before and after an onboarding redesign</td>
+</tr>
+</tbody>
+</table></div>
+<p>Before you cut any cohort, define what active and activated mean for your product. Registration is not activation. A person who signed up and closed the tab has not experienced the product, so counting them dilutes every number that follows.</p>
+<p>In a language-learning app I worked with, the team treated registration as activation and watched total signups as the success metric. We redefined activation as a completed first lesson and laid out the funnel as registration, lesson started, lesson finished, return on day 1, return on day 7. Only after that did the cohorts start telling a story.</p>
+<p>A good activation event is the earliest action after which the user would notice the product missing: a first report generated, a first invoice sent, a first project built from scratch. Behavioral cohorts help you find it. Compare users who did the action in their first week with those who did not, and see whose curve flattens higher.</p>
+<h2 id="how-do-you-read-a-cohort-analysis-chart">How do you read a cohort analysis chart?</h2>
+<p>A cohort chart is a triangular table: rows are cohorts, columns are time since start, and each cell shows the percentage of that cohort still active. Read across a row to see one group’s retention curve, and read down a column to see whether newer cohorts do better.</p>
+<p>The table is triangular because recent cohorts have not lived long enough to fill the later columns. Period 0 is close to 100% by definition, as Mixpanel notes, since everyone in the cohort was active when they joined.</p>
+<p>Here is an illustrative table for a small subscription product. The numbers are invented for the example.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Signup week</th>
+<th>Users</th>
+<th>Week 0</th>
+<th>Week 1</th>
+<th>Week 2</th>
+<th>Week 3</th>
+<th>Week 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mar 2</td>
+<td>120</td>
+<td>100%</td>
+<td>38%</td>
+<td>27%</td>
+<td>23%</td>
+<td>22%</td>
+</tr>
+<tr>
+<td>Mar 9</td>
+<td>140</td>
+<td>100%</td>
+<td>41%</td>
+<td>30%</td>
+<td>26%</td>
+<td></td>
+</tr>
+<tr>
+<td>Mar 16</td>
+<td>95</td>
+<td>100%</td>
+<td>33%</td>
+<td>24%</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Mar 23</td>
+<td>160</td>
+<td>100%</td>
+<td>45%</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Mar 30</td>
+<td>150</td>
+<td>100%</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Reading across the first row, the biggest loss is between week 0 and week 1, after which the curve flattens at about a fifth of the cohort. That flattening is the signal you want: a core of users found lasting value. A curve that keeps sliding toward zero means nobody did.</p>
+<p>Reading down the week 1 column gives 38%, 41%, 33%, 45%. The March 16 dip deserves a question about holidays, channels or a release, and the March 23 jump should be checked against what changed that week. Mixpanel’s own sample table shows the same shape: its January 6 cohort reads 41%, 32%, 28% and 26% across the following weeks, losing less each period.</p>
+<p>Three things to watch in any table:</p>
+<ul>
+<li><strong>Cliffs.</strong> One column where retention halves is where to look first.</li>
+<li><strong>Outliers.</strong> A single cohort much better or worse than its neighbors usually points to a channel or a release.</li>
+<li><strong>Cohort size.</strong> A ten-point swing in a cohort of 20 users is two people.</li>
+</ul>
+<h3 id="which-period-should-you-use-days-weeks-months-or-years">Which period should you use: days, weeks, months or years?</h3>
+<p>Match the period to how often a person naturally needs the product. Measuring a daily habit monthly hides the first-day drop, and measuring a yearly purchase monthly makes a healthy product look dead.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Natural rhythm</th>
+<th>Period to use</th>
+<th>What to watch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Language, fitness, self-help apps</td>
+<td>Daily</td>
+<td>Day 1, 7, 30</td>
+<td>Day-1 return, the first cliff</td>
+</tr>
+<tr>
+<td>B2B SaaS, team tools</td>
+<td>Weekly</td>
+<td>Weeks for activation, then months</td>
+<td>Second-month activity, seat expansion</td>
+</tr>
+<tr>
+<td>Monthly subscriptions</td>
+<td>Monthly</td>
+<td>Months</td>
+<td>Real usage, separately from renewals</td>
+</tr>
+<tr>
+<td>Checkups, audits, annual tools</td>
+<td>Once or twice a year</td>
+<td>Quarters or years</td>
+<td>Repeat purchase, response to reminders</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a self-help app I reviewed, about a third of installs came back on day 1, under a fifth on day 4, and single digits by day 30. A monthly view would have folded all of that into one small number and hidden that the steepest loss happened in the first 24 hours.</p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>A consumer health service saw customers return roughly once every year to year and a half, with high trust and satisfaction. The founder explained this as the natural rhythm: people want to compare their results a year later. On a monthly cohort chart the product looked like near-total churn after the first purchase, which was the wrong reading. The real risk was elsewhere: over twelve months a customer forgets the service and may buy from someone else. We switched to yearly repeat rate as the main retention measure, checked whether unit economics already worked on the first purchase, and designed more frequent touchpoints: small follow-up checks on single markers a few months later, reminders and a simple health diary.</p>
+</div>
+<h2 id="what-does-a-cohort-analysis-example-look-like-for-an-early-s">What does a cohort analysis example look like for an early-stage product?</h2>
+<p>A useful early example shows one clear cliff in the cohort and links it to a cause you can act on. The same shape of curve, users vanishing early, can come from very different causes, so the example matters less than the reasoning.</p>
+<p>Take a language app for migrants with about 1,000 signups a month from free short-video traffic. Of new users, 72% start the first lesson and 63% finish it. About 30% come back the next day, and about 7% after a week.</p>
+<p>The cliff sits between finishing a lesson and returning on day 1. Lesson quality matters, but it cannot explain losing more than half of the people who just completed a lesson they liked enough to finish. In this category, day-1 return depends heavily on reminders and triggers, and the founder had postponed notifications as something for later. We treated them as part of the product: a reminder chain tied to the user’s real situations, such as documents, school or moving, gentle in tone with a little urgency, and compared it with the flow of the category leader.</p>
+<p>Here is how the same symptom led to three different fixes in other early products:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>What the cohort showed</th>
+<th>Actual cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B2B tool for technical teams</td>
+<td>Retention far below 1% of signups</td>
+<td>Leak between signup and first action</td>
+<td>Fix activation before buying more traffic</td>
+</tr>
+<tr>
+<td>Same tool, deeper look</td>
+<td>Most users ran only the demo project</td>
+<td>Landing promised results in minutes; real setup was harder</td>
+<td>Split the first project into small steps, measure time to first win</td>
+</tr>
+<tr>
+<td>B2B tool for small service teams</td>
+<td>2 of 11 companies active, even on weekends</td>
+<td>Both came for one pain: entering the same job in three systems</td>
+<td>Position around that scenario instead of the feature list</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>A B2B service for technical teams collected several hundred signups over about five months with no advertising, from conferences, communities and launch platforms. Retention was well under one percent, and almost nobody paid after the free period. The founder saw the causes outside the product: in large companies the wrong person signs up, they need an on-premise setup, and cold outreach in January would bring more volume. The cohort data said otherwise. People arrived on their own and registered, so the traffic was relevant; the loss happened between registration and the first meaningful action. Most users launched only the demo project and left, while the homepage promised a result in a couple of minutes. We agreed to hold traffic until activation was fixed, to walk the path from signup to first value and time it, to break the first real project into small steps, and to call the people who left.</p>
+</div>
+<p>When the promise and the first session diverge like this, a <a href="/en/blog/value-proposition-canvas/">value proposition canvas</a> is a quick way to check what the landing claims against what a new user actually gets.</p>
+<p>A related pattern shows up in analytics products. An online-sellers dashboard tool had six or seven dashboards and as many reports; users connected their data and stopped. For a non-analyst, looking at a dashboard is not a win, because they do not know what to look at. Recommendations in the form of do this next, or at least hints next to key numbers, are what turn a connection into activation.</p>
+<h2 id="how-do-you-do-cohort-analysis-in-excel-or-google-sheets">How do you do cohort analysis in Excel or Google Sheets?</h2>
+<p>Export one row per user activity with user ID, signup date and activity date, add a cohort column and a period column, then pivot cohorts against periods and count distinct users. For a first look you do not need an analytics platform: activity logs in your own database are enough.</p>
+<h3 id="step-1-export-the-data">Step 1: Export the data</h3>
+<p>You need three columns: <code>user_id</code> (A), <code>signup_date</code> (B), <code>activity_date</code> (C). Filter activity to the action that counts as active for your product, such as a lesson completed or a report generated, rather than any page view. Include one row per user for the signup or activation date so that period 0 exists.</p>
+<h3 id="step-2-add-cohort-and-period-columns">Step 2: Add cohort and period columns</h3>
+<p>In column D, the cohort month: <code>=TEXT(B2,"yyyy-mm")</code>. In column E, the period index in months: <code>=(YEAR(C2)-YEAR(B2))*12+MONTH(C2)-MONTH(B2)</code>. Period 0 is the signup month, period 1 the next one.</p>
+<p>For weekly cohorts, use <code>=B2-WEEKDAY(B2,2)+1</code> for the Monday of the signup week and <code>=INT((C2-B2)/7)</code> for weeks since signup. Calendar months are fine for a small product; if you need precision, use days since signup divided by 30.</p>
+<h3 id="step-3-build-the-pivot-table">Step 3: Build the pivot table</h3>
+<p>Put cohort in Rows, period in Columns, and <code>user_id</code> in Values summarized as a distinct count. In Excel, tick Add this data to the Data Model when creating the pivot, otherwise Distinct Count is not available. In Google Sheets, choose COUNTUNIQUE.</p>
+<h3 id="step-4-turn-counts-into-retention">Step 4: Turn counts into retention</h3>
+<p>Copy the pivot values to a new sheet. If period 0 counts sit in column B and later periods start in column C, use <code>=C2/$B2</code>, then fill right and down. The dollar sign keeps the cohort size as the denominator for the whole row.</p>
+<h3 id="step-5-add-the-heatmap">Step 5: Add the heatmap</h3>
+<p>Select the percentages and apply Conditional formatting, then Color scale. Leave future periods blank so they do not read as zero.</p>
+<h3 id="the-same-logic-in-sql-and-bi-tools">The same logic in SQL and BI tools</h3>
+<p>In SQL it is one query with <code>GROUP BY cohort_month, period</code>:</p>
+<pre><code class="language-sql">SELECT
+  DATE_TRUNC('month', u.signup_at) AS cohort_month,
+  (EXTRACT(YEAR FROM e.event_at) - EXTRACT(YEAR FROM u.signup_at)) * 12
+    + EXTRACT(MONTH FROM e.event_at) - EXTRACT(MONTH FROM u.signup_at) AS period,
+  COUNT(DISTINCT e.user_id) AS active_users
+FROM users u
+JOIN events e ON e.user_id = u.user_id
+WHERE e.event_type = 'lesson_completed'
+GROUP BY 1, 2
+ORDER BY 1, 2;
+</code></pre>
+<p>Tableau and similar BI tools do the same calculation with a visual builder and suit larger data and recurring reports. For a product with a few thousand users, a spreadsheet is faster to start. In one web tool I reviewed, the funnel already existed but nothing was measured, and emails were collected only when a user saved or shared. Logging each step to a database table was enough to build the first cohorts.</p>
+<h2 id="cohort-analysis-vs-segmentation-what-is-the-difference">Cohort analysis vs segmentation: what is the difference?</h2>
+<p>Segmentation splits users by attributes at one moment in time; cohort analysis follows a fixed group through time. Amplitude draws the line the same way, and Mixpanel describes a cohort as a subset of segmentation.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Segmentation</th>
+<th>Cohort analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Groups users by</td>
+<td>An attribute: channel, plan, country, role</td>
+<td>A start date or a first action</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>A snapshot</td>
+<td>Tracked across periods</td>
+</tr>
+<tr>
+<td>Typical question</td>
+<td>How do these groups differ today?</td>
+<td>Are the users who started in March still here?</td>
+</tr>
+<tr>
+<td>Typical output</td>
+<td>Bar chart or breakdown table</td>
+<td>Triangular retention table, curves</td>
+</tr>
+<tr>
+<td>Main risk</td>
+<td>Compares groups of different ages</td>
+<td>Small cohorts get noisy</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two work best together. Segment users by channel or type, then compare cohorts inside each segment.</p>
+<p>One B2B tool I saw had two groups: a small paying team that used it actively, and a steady stream of independent freelancers who registered and never paid. Blended into one cohort, retention looked mediocre and pointed toward onboarding emails. Split by segment, the picture was clear: the teams retained, the freelancers had too few clients to need the tool. A video-processing service with three audiences, small creators, institutions with one-off tasks and long-form lecturers, faced the same question: which segment’s cohorts come back and pay.</p>
+<h2 id="what-if-you-have-too-few-users-for-cohort-analysis">What if you have too few users for cohort analysis?</h2>
+<p>With 10 to 50 customers, percentages swing on a single person, so a cohort table is mostly noise. Look at users one by one: did each reach the first useful result, and why did the ones who left stop?</p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>A B2B service for small project teams had about ten connected companies a couple of months after launch, all on a free trial, all found by the founder through direct outreach. A few early users left, saying features were missing. The founder did not want to compute funnel or churn numbers yet, because the sample was too small, and planned to wait for a few dozen more companies. I agreed that statistics were premature. But even without numbers it was visible that people who logged in twice and disappeared had never reached a quick win, and some of the leavers were probably outside the target audience. Instead of waiting for a bigger sample, we set up a qualitative check of every new account against one question, did they reach the first useful result, and planned a step-by-step in-product guide to that result.</p>
+</div>
+<p>Talk to the people who left. Ten short calls with churned users will tell you more at this stage than any chart, and they often reveal whether the cause is activation, a mismatch with the landing page or the wrong audience.</p>
+<p>Indirect signals help, with a caveat. An HR software company with about a dozen clients saw no churn and one large client growing from 500 to 750 seats. That is a good sign that the product solves a real pain. With a small base and a short history, though, one big account can outweigh everything else, so track expansion per account and keep calling clients.</p>
+<h2 id="what-mistakes-make-cohort-analysis-misleading">What mistakes make cohort analysis misleading?</h2>
+<p>Most misleading cohort charts come from measuring the wrong thing as active, measuring retention at the wrong stage, or mixing groups that behave differently. Amplitude lists cohorts that are too broad, small samples, confusing correlation with causation, and treating the analysis as a one-off exercise. Here are the versions I see most often in early products.</p>
+<h3 id="measuring-retention-before-anyone-pays">Measuring retention before anyone pays</h3>
+<p>A consumer AI tool for students wanted to track second-month retention while almost nobody paid. Paying users ran dozens of tasks in a day and then disappeared for a week. If there is no conversion to payment, second-month retention is tomorrow’s problem. Fix the path to the first payment, then study how payers get value and return.</p>
+<h3 id="counting-card-linked-subscribers-as-active">Counting card-linked subscribers as active</h3>
+<p>A web service had about 100 linked cards and about 50 people actually paying. Charges on many cards failed, the system retried for a couple of weeks and stopped, and the subscriptions stayed formally active. Many people use zero-balance virtual cards for exactly this reason. Count only subscriptions that pay and users who perform the activation action.</p>
+<h3 id="expecting-a-one-off-product-to-come-back-on-its-own">Expecting a one-off product to come back on its own</h3>
+<p>Some products solve a task once: cleaning up subscriptions, running a security check on a website. Founders often expect repeat use because the need will come back. It rarely happens without a reminder mechanic, such as weekly summaries, a quarterly prompt or a discounted repeat check. A cohort chart for such a product will show a cliff after the first use, and that cliff describes the product design, not user satisfaction.</p>
+<h3 id="blaming-external-causes-without-looking-at-cohorts">Blaming external causes without looking at cohorts</h3>
+<p>Budgets, decision makers, competitors and closing businesses are real. A low-ticket B2B tool lost customers when clients changed contractors, because the contractor had bought the service and the owner never saw its value. That is a structural risk worth knowing, and you only separate it from product problems by looking at which cohorts and segments leave.</p>
+<h3 id="treating-healthy-activity-as-a-retention-problem">Treating healthy activity as a retention problem</h3>
+<p>A content platform for authors and readers had about 3,000 signups and about 2,000 active users. The founder wanted to work on retention. Losing around 30% is fine for an early product; I would worry if only about 10% were active. The real gap was monetizing the existing base.</p>
+<h3 id="cohorts-that-are-too-broad">Cohorts that are too broad</h3>
+<p>Mixing paying teams with free freelancers, or paid-search signups with conference leads, produces an average curve that describes nobody. Split by segment before drawing conclusions.</p>
+<h3 id="reading-correlation-as-causation">Reading correlation as causation</h3>
+<p>A cohort that retained better after a release may also have come from a different channel. Check what else changed that week before crediting the feature.</p>
+<h2 id="what-do-you-do-after-you-find-the-leak">What do you do after you find the leak?</h2>
+<p>Match the fix to the pattern in the cohort table, and do not scale traffic until the retention curve flattens. More signups into a leaking funnel only make the leak more expensive.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pattern in the cohort</th>
+<th>Likely cause</th>
+<th>First fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steep drop before the activation action</td>
+<td>Activation, unclear first step</td>
+<td>Shorten the path to a quick win, guide the first steps</td>
+</tr>
+<tr>
+<td>Good first session, drop on day 1</td>
+<td>No reason to come back</td>
+<td>Reminders and triggers tied to the user’s situation</td>
+</tr>
+<tr>
+<td>One use, then nothing</td>
+<td>One-off product</td>
+<td>Repeat mechanic, referral at the peak of interest</td>
+</tr>
+<tr>
+<td>Buyers cool off after a trial or pilot</td>
+<td>Pilot too long</td>
+<td>Shorten the pilot, make the offer right after value is seen</td>
+</tr>
+<tr>
+<td>Curve flattens, revenue stays tiny</td>
+<td>Monetization</td>
+<td>Test offers and paywalls on the retained users</td>
+</tr>
+</tbody>
+</table></div>
+<p>Willingness to pay peaks when the customer sees value. A B2B service ran two-week pilots in which clients received two or three reports; the ones who went quiet were those whose pilot overlapped with holidays. If value is visible by the second report, the offer should come right then.</p>
+<p>For one-off products, the peak of interest is the first few days after the result. That is the moment to ask for a referral, with a bonus on the next purchase, and to plan a reminder six to twelve months later when the result goes out of date.</p>
+<p>Judge feature requests by their effect on churn and revenue, not by how many people asked. A feature wanted by a small share of the base can improve retention and upsell, which is worth doing, but it will not multiply the user base. People know their problem better than the solution, so dig into the problem behind each request.</p>
+<p>Finally, hold back on growth spend. A self-help app earning cents per user could not fix its economics with more installs; onboarding and the paywall had to come first. Once the curve flattens and newer cohorts hold at least as well as older ones, you have the core of <a href="/en/blog/product-market-fit/">product-market fit</a> and traffic starts paying back.</p>
+<p>A cohort table is a diagnostic tool: it shows where users leave and whether things improve, and the cause usually sits in activation, expectations or the product’s natural rhythm. Start with weekly signup cohorts in a spreadsheet, define activation before anything else, and when the sample is small, look at each user by hand.</p>
+    </div>
+    <section class="faq" id="faq">
+      <h2>FAQ</h2>
+      <div class="faq-item"><h3>What is cohort analysis in simple terms?</h3><p>Cohort analysis takes a group of users who started at the same time, or did the same first action, and follows them over time. It shows how many are still active after a day, a week or a month, which overall averages tend to hide.</p></div>
+      <div class="faq-item"><h3>What is the difference between cohort analysis and segmentation?</h3><p>Segmentation splits users by attributes such as channel or plan at one moment in time. Cohort analysis follows a fixed group through time. In practice you segment first, for example by channel, and then compare the cohorts inside each segment.</p></div>
+      <div class="faq-item"><h3>How do you read a cohort retention chart?</h3><p>Each row is a cohort, each column is time since start, and each cell is the share of that cohort still active. Read across a row to see one group&#39;s curve and down a column to see whether newer cohorts retain better. A curve that flattens means a core of users found lasting value.</p></div>
+      <div class="faq-item"><h3>How do you do a cohort analysis in Excel?</h3><p>Export user ID, signup date and activity dates, then add a cohort column with the signup month and a period column with months since signup. Build a pivot table with cohorts as rows, periods as columns and distinct users as values, divide each cell by the cohort size and add a color scale.</p></div>
+      <div class="faq-item"><h3>How many users do you need for cohort analysis?</h3><p>There is no fixed threshold, but with ten or twenty customers each percentage swings on one person and is not worth computing. At that stage, check each new user by hand: did they reach the first useful result, and if they left, ask them why.</p></div>
+    </section>
+    <aside class="cta">
+      <div>
+        <div class="cta-title">Growth stalled and you can't see why?</div>
+        <p>Free 30-minute diagnostic: we look at your metrics, find the bottleneck and give you a couple of ideas to try right away. What you do next is always your call.</p>
+      </div>
+      <a class="btn" href="https://calendly.com/v-s-golubev/marketfit14" target="_blank" rel="noopener" data-goal="consult">Book a free diagnostic</a>
+    </aside>
+    <section class="author-box">
+      <div class="author-name"><a href="https://www.linkedin.com/in/victor-golubev-7610a058/" rel="author">Victor Golubev</a></div>
+      <div class="author-role">Founder of getmarket.fit, product consultant</div>
+      <p>I help startups with first users find what blocks the next stage of growth: positioning, conversion, retention or monetization. Over two years I have worked with 50+ startups: SaaS, marketplaces, subscription apps, EdTech and AI products. Before that I led the test launch of new verticals at inDrive.</p>
+    </section>
+  </article>
+  <section class="related">
+    <h2>Read next</h2>
+    <div class="grid">      <article class="card">
+        <div class="kicker">Guide · Product-market fit</div>
+        <h3><a href="/en/blog/product-market-fit/">Product Market Fit: Meaning, Stages, How to Find It</a></h3>
+        <p>Product market fit means a clearly defined group of customers has a painful problem and your product solves it well enough that they pay and stay. A practical test: when you raise marketing spend, revenue grows roughly in proportion. Until then you are still searching, and a few signups or sales prove nothing.</p>
+      </article>      <article class="card">
+        <div class="kicker">Guide · Conversion and positioning</div>
+        <h3><a href="/en/blog/value-proposition-canvas/">Value Proposition Canvas: Template, Example, How to Use</a></h3>
+        <p>The value proposition canvas is a one-page Strategyzer tool that compares a customer profile (jobs, pains, gains) with a value map (products, pain relievers, gain creators). Fill it for one segment, using pains you actually heard from customers. Treat the result as a hypothesis and test it with landing, demo and payment conversion.</p>
+      </article>    </div>
+  </section>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>© 2026 getmarket.fit, product consulting for startups</div>
+    <nav aria-label="Footer links">
+      <a href="/en/">Home</a> · <a href="https://t.me/vsgol">Telegram</a> · <a href="https://www.linkedin.com/in/victor-golubev-7610a058/">LinkedIn</a>    </nav>
+  </div>
+</footer><script>
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var g=a.getAttribute('data-goal')||(a.href.indexOf('https://mcp.getmarket.fit/')===0?'mcp':null);if(!g)return;
+ym(114067698,'reachGoal',g);gtag('event',g,{page_path:location.pathname});});
+var sent=false;window.addEventListener('scroll',function(){if(sent)return;var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>0.75){sent=true;
+ym(114067698,'reachGoal','read75');gtag('event','read75');}},{passive:true});
+</script>
+<script>(function(){var L='victor-golubev-oo5q5w/diagnostika',U='https://cal.com/'+L,on=false;function load(){if(on)return;on=true;(function(C,A,I){var p=function(a,ar){a.q.push(ar)},d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal,ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===I){var api=function(){p(api,arguments)},ns=ar[1];api.q=api.q||[];if(typeof ns==="string"){cal.ns[ns]=cal.ns[ns]||api;p(cal.ns[ns],ar);p(cal,["initNamespace",ns])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");Cal("init","diag",{origin:"https://app.cal.com"});Cal.ns.diag("ui",{theme:"light",hideEventTypeDetails:false,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#415AFE","cal-brand-emphasis":"#2C41E8","cal-brand-text":"#FFFFFF","cal-text-emphasis":"#111214"}}});Cal.ns.diag("on",{action:"bookingSuccessfulV2",callback:function(){try{ym(114067698,'reachGoal','cal_booking')}catch(e){}}})}window.gmfBook=function(){load();Cal.ns.diag('modal',{calLink:L,config:{layout:'month_view'}})};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.href&&a.href.indexOf(U)===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();window.gmfBook()}});window.addEventListener('load',function(){setTimeout(load,1500)});})();</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.nav details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.nav details[open]').forEach(function(d){d.removeAttribute('open')})});</script>
+</body>
+</html>
