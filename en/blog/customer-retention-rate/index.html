@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Retention Rate: Formula, Meaning, CRR Example</title>
+<meta name="description" content="Customer retention rate (CRR) meaning, formula with a worked example, link to churn, what a good rate is for SaaS, and where early startups misread it.">
+<link rel="canonical" href="https://getmarket.fit/en/blog/customer-retention-rate/"><meta property="og:site_name" content="getmarket.fit">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Customer Retention Rate: Formula, Meaning, CRR Example">
+<meta property="og:description" content="Customer retention rate (CRR) meaning, formula with a worked example, link to churn, what a good rate is for SaaS, and where early startups misread it.">
+<meta property="og:url" content="https://getmarket.fit/en/blog/customer-retention-rate/"><meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:modified_time" content="2026-12-12">
+<link rel="alternate" type="text/markdown" href="/en/blog/customer-retention-rate/index.md">
+<link rel="alternate" type="application/rss+xml" title="getmarket.fit blog" href="/en/blog/feed.xml">
+<meta name="yandex-verification" content="3e13cbe8ddd20a41"><link rel="preload" href="/blog/static/fonts/geologica-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/blog/static/fonts/literata-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/static/blog.css?v=abeadadbfe">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://getmarket.fit/#org",
+   "name": "getmarket.fit",
+   "url": "https://getmarket.fit/",
+   "description": "Продуктовый консалтинг для стартапов с первой выручкой: находим, где теряются пользователи и платежи, и собираем план действий.",
+   "logo": "https://getmarket.fit/blog/static/logo.png",
+   "sameAs": [
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://getmarket.fit/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://getmarket.fit/en/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Customer Retention Rate: Formula, Meaning, CRR Example",
+     "item": "https://getmarket.fit/en/blog/customer-retention-rate/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://getmarket.fit/en/blog/customer-retention-rate/#article",
+   "mainEntityOfPage": "https://getmarket.fit/en/blog/customer-retention-rate/",
+   "url": "https://getmarket.fit/en/blog/customer-retention-rate/",
+   "headline": "Customer Retention Rate: Formula, Meaning, CRR Example",
+   "description": "Customer retention rate (CRR) meaning, formula with a worked example, link to churn, what a good rate is for SaaS, and where early startups misread it.",
+   "abstract": "Customer retention rate (CRR) is the share of customers you had at the start of a period who are still paying at the end. Formula: ((E - N) / S) × 100, where E is customers at the end, N is new customers gained and S is customers at the start. CRR equals 100% minus churn rate.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-12",
+   "dateModified": "2026-12-12",
+   "author": {
+    "@type": "Person",
+    "@id": "https://getmarket.fit/about/victor-golubev/#person",
+    "name": "Victor Golubev",
+    "jobTitle": "Founder of getmarket.fit, product consultant",
+    "sameAs": [
+     "https://www.linkedin.com/in/victor-golubev-7610a058/",
+     "https://t.me/vsgol",
+     "https://t.me/marketfit14"
+    ]
+   },
+   "publisher": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "wordCount": 2361,
+   "keywords": "customer retention rate"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the customer retention rate formula?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "CRR = ((E - N) / S) × 100, where S is customers at the start of the period, E is customers at the end and N is new customers acquired during it. For example, 107 at the start, 21 new and 120 at the end gives (120 - 21) / 107 = 92.5%."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does CRR mean in business?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "CRR stands for customer retention rate, the percentage of existing customers a business keeps over a given period. It shows whether the product keeps the people who already chose it, separately from how many new customers marketing brings in."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between customer retention rate and churn rate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They describe the same thing from opposite sides. Churn rate is the share of customers lost in a period, and retention rate is 100% minus churn, so 8% monthly churn means 92% monthly retention."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a good customer retention rate for SaaS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ChartMogul data puts best-in-class SaaS customer retention at about 85 to 87% at any stage, while Chargebee gives directional ranges of 85 to 90% for B2B SMB and 90 to 95% for enterprise. Your own trend across cohorts is a more reliable benchmark than any industry figure."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you calculate monthly customer retention rate and convert it to annual?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Calculate monthly CRR with the standard formula over one calendar month, then estimate annual retention by raising the monthly rate to the 12th power. A 95% monthly rate gives about 54% a year, so never multiply or average monthly figures to get an annual one."
+     }
+    }
+   ]
+  }
+ ]
+}</script><script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114067698,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DCLWKHR7FQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DCLWKHR7FQ');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/en/"><span class="logo-get">get</span>marketfit</a>
+    <div class="nav">
+      <nav class="nav-links" aria-label="Sections">
+        <a href="/en/#cases">Cases</a>
+        <a href="/en/blog/">Blog</a>
+      </nav>
+      <a class="btn btn-sm" href="https://calendly.com/v-s-golubev/marketfit14" target="_blank" rel="noopener" data-goal="consult">Free diagnostic</a>
+    </div>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumbs">
+<a href="/en/">Home</a><span aria-hidden="true"> / </span><a href="/en/blog/">Blog</a><span aria-hidden="true"> / </span><span aria-current="page">Customer Retention Rate: Formula, Meaning, CRR Example</span>  </nav>
+  <article class="post">
+    <header class="post-head">
+      <div class="kicker">Answer · Retention</div>
+      <h1>Customer Retention Rate: Formula, Meaning, CRR Example</h1>
+      <div class="byline">
+        <a href="https://www.linkedin.com/in/victor-golubev-7610a058/" rel="author">Victor Golubev</a>
+        <span>· Published <time datetime="2026-12-12">December 12, 2026</time></span>
+        <span>· 11 min read</span>
+      </div>
+    </header>
+    <section class="tldr" aria-label="Short answer">
+      <div class="tldr-label">Short answer</div>
+      <p>Customer retention rate (CRR) is the share of customers you had at the start of a period who are still paying at the end. Formula: ((E - N) / S) × 100, where E is customers at the end, N is new customers gained and S is customers at the start. CRR equals 100% minus churn rate.</p>
+    </section>
+    <details class="toc" open>
+      <summary>Contents</summary>
+      <ol><li><a href="#what-is-customer-retention-rate-crr">What is customer retention rate (CRR)?</a></li><li><a href="#what-is-the-customer-retention-rate-formula">What is the customer retention rate formula?</a></li><li><a href="#what-is-a-good-customer-retention-rate">What is a good customer retention rate?</a></li><li><a href="#can-you-trust-the-rate-when-you-only-have-10-50-customers">Can you trust the rate when you only have 10-50 customers?</a></li><li><a href="#is-your-retention-rate-lying-to-you">Is your retention rate lying to you?</a></li><li><a href="#why-is-my-retention-low-even-when-users-like-the-product">Why is my retention low even when users like the product?</a></li><li><a href="#how-do-you-improve-customer-retention-rate">How do you improve customer retention rate?</a></li><li><a href="#when-does-retention-rate-not-matter-yet">When does retention rate not matter yet?</a></li><li><a href="#faq">FAQ</a></li></ol>
+    </details>
+    <div class="prose">
+      <h2 id="what-is-customer-retention-rate-crr">What is customer retention rate (CRR)?</h2>
+<p>Customer retention rate is the share of customers you had at the start of a period who are still customers at the end of it. If 100 accounts paid you on 1 March and 85 of them still pay on 31 March, your monthly CRR is 85%.</p>
+<p>Retention is the mirror image of churn: CRR = 100% minus churn rate. So 85% retention means 15% churn. Attrition and turnover describe the same loss, different industries just use different words for it.</p>
+<p>Count paying customers. Signups, installs and free trials belong to the funnel, and mixing them into CRR makes the number swing for reasons unrelated to the product. If you want to track free users, call it user retention and keep it on a separate line.</p>
+<p>For an early startup, CRR answers one question: does the product keep the people who already chose it? Marketing can fill the top of the funnel for a while. Only the product keeps customers paying in month three.</p>
+<h2 id="what-is-the-customer-retention-rate-formula">What is the customer retention rate formula?</h2>
+<p>CRR = ((E - N) / S) × 100, where S is the number of customers at the start of the period, E is the number at the end and N is the number of new customers acquired during the period. This is the version Salesforce describes in its guide, and most billing tools use the same logic.</p>
+<h3 id="two-worked-examples">Two worked examples</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>S (start)</th>
+<th>Lost</th>
+<th>N (new)</th>
+<th>E (end)</th>
+<th>Calculation</th>
+<th>CRR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simple month</td>
+<td>100</td>
+<td>15</td>
+<td>0</td>
+<td>85</td>
+<td>(85 - 0) / 100</td>
+<td>85%</td>
+</tr>
+<tr>
+<td>Quarter with growth</td>
+<td>107</td>
+<td>8</td>
+<td>21</td>
+<td>120</td>
+<td>(120 - 21) / 107</td>
+<td>92.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The second example also comes from the Salesforce guide. You lost 8 of 107, which is 7.5% churn, and the formula correctly returns 92.5% retention.</p>
+<h3 id="why-subtract-new-customers">Why subtract new customers?</h3>
+<p>New customers did not exist at the start, so they cannot be retained. If you skip N in the second example you get 120 / 107, or 112%, a number that says nothing about the 8 customers who left. Growth hides losses, and subtracting N removes that effect.</p>
+<p>Before the arithmetic, write down what counts as a customer. I once worked with a language app that treated registration as activation and celebrated total signups. Retention measured from that base mixed people who never opened a lesson with people who studied daily, so the team could not form any useful hypothesis until it redefined the starting point.</p>
+<h3 id="monthly-or-annual">Monthly or annual?</h3>
+<p>Pick one period and compare like with like: monthly CRR for monthly plans, annual for annual contracts. To estimate annual retention from a monthly rate, compound it. Multiplying by 12 gives nonsense.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Monthly CRR</th>
+<th>Monthly churn</th>
+<th>Annual CRR (monthly^12)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>98%</td>
+<td>2%</td>
+<td>about 78%</td>
+</tr>
+<tr>
+<td>95%</td>
+<td>5%</td>
+<td>about 54%</td>
+</tr>
+<tr>
+<td>90%</td>
+<td>10%</td>
+<td>about 28%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Annual plans also distort monthly numbers. A customer on a yearly plan cannot leave in month five, so a base full of annual subscribers shows near-perfect monthly retention until the renewal month arrives. Report monthly and annual subscribers separately, and treat the renewal month as the real test.</p>
+<h3 id="spreadsheet-version">Spreadsheet version</h3>
+<p>Put start customers in B2, end customers in B3 and new customers in B4. Then:</p>
+<ul>
+<li>CRR: <code>=(B3-B4)/B2</code>, formatted as a percentage</li>
+<li>Churn: <code>=1-C2</code>, where C2 holds the CRR</li>
+<li>Annual estimate from monthly CRR: <code>=C2^12</code></li>
+</ul>
+<h2 id="what-is-a-good-customer-retention-rate">What is a good customer retention rate?</h2>
+<p>For B2B SaaS, about 85% or higher puts you among the best; ChartMogul’s retention report, based on more than 2,100 businesses, places best-in-class CRR at about 85 to 87% at any stage. Industry figures are only a starting point, and your own cohorts tell you more.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Segment</th>
+<th>CRR</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best-in-class SaaS, any stage</td>
+<td>about 85-87%</td>
+<td>ChartMogul</td>
+</tr>
+<tr>
+<td>SaaS at $3-8M ARR, typical</td>
+<td>about 80%</td>
+<td>ChartMogul</td>
+</tr>
+<tr>
+<td>SaaS at $15-30M ARR, top quartile</td>
+<td>about 84%</td>
+<td>ChartMogul</td>
+</tr>
+<tr>
+<td>B2B SMB</td>
+<td>85-90%</td>
+<td>Chargebee, directional</td>
+</tr>
+<tr>
+<td>B2B enterprise</td>
+<td>90-95%</td>
+<td>Chargebee, directional</td>
+</tr>
+<tr>
+<td>B2C subscription</td>
+<td>60-80%</td>
+<td>Chargebee, directional</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check which period each source uses before you compare. Chargebee itself notes that the best benchmark is your own history, and I agree: a rate that improves from one monthly cohort to the next matters more than hitting someone else’s average. The <a href="/en/blog/cohort-analysis/">cohort analysis guide</a> shows how to build that view.</p>
+<h3 id="crr-gross-revenue-retention-and-nrr">CRR, gross revenue retention and NRR</h3>
+<p>CRR counts customers. Gross revenue retention counts revenue kept from existing customers, excluding upsells. Net revenue retention adds expansion on top. A company can report NRR above 100% while losing a third of its logos, as long as a few large accounts grow. Watch all three, and when NRR looks great, check CRR before you relax.</p>
+<h3 id="what-early-stage-numbers-look-like">What early-stage numbers look like</h3>
+<p>Early products live far below SaaS benchmarks, and that is often fine. A mobile self-help app I advised saw roughly 30 to 40% of users return on day 1, about 17% on day 4 and 5 to 7% on day 30. Those curves are typical for consumer apps with organic traffic.</p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>A content platform for writers and readers, about six months old, had around 3,000 registrations. The founder was sure retention was the main problem and wanted to raise it for both sides. About 2,000 of those 3,000 were active, so the platform had lost roughly 30%, which is a healthy result for an early product. I would worry if only about 10% of registrations stayed active. We dropped the retention project and pointed product changes at monetizing the audience that was already there.</p>
+</div>
+<h2 id="can-you-trust-the-rate-when-you-only-have-10-50-customers">Can you trust the rate when you only have 10-50 customers?</h2>
+<p>Not as a percentage. With 11 customers, one churn moves CRR by 9 points, so the number reflects luck more than product quality.</p>
+<p>At this size, check each customer by hand. Did every new account reach a first useful result? People who log in twice and disappear did not get a quick win, and you can see that without any statistics.</p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>A B2B tool for small project teams had about 11 companies after two months, all on a free 30-day trial, with 2 or 3 already gone. The founder planned to wait until he had about 50 more before looking at churn, because a trend on 11 accounts could be noise. He was right about the statistics. But the companies that left had clearly never reached a result, and only 2 of the 11 were truly active. Those two used it every day, even on Saturdays, because it replaced three tools for one repeated task: tracking work in spreadsheets, invoicing and entering services in a large CRM. We kept the qualitative check for every new account, added a step-by-step guide to the first result and rebuilt the pitch around that one recurring scenario.</p>
+</div>
+<p>Indirect signals help, with a caveat. A founder of an HR tool with a dozen clients told me retention was good because nobody had left and one client had grown from 500 to 750 seats. That expansion is a real sign the product solves someone’s pain. With a small sample and one year of sales, though, a single large account can outweigh everything else. I have seen many founders call retention good by default simply because nobody has cancelled yet.</p>
+<h2 id="is-your-retention-rate-lying-to-you">Is your retention rate lying to you?</h2>
+<p>Often, yes. The most common distortions come from counting the wrong customers or letting one effect hide another.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Trap</th>
+<th>What it looks like</th>
+<th>What to count instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zombie subscriptions</td>
+<td>About 100 cards attached, about 50 actually paying</td>
+<td>Only subscriptions with a successful recent charge</td>
+</tr>
+<tr>
+<td>Retention of registrations</td>
+<td>Signups treated as customers</td>
+<td>Retention from activation, such as a completed first lesson</td>
+</tr>
+<tr>
+<td>Sub-1% retention</td>
+<td>Retention looks like the problem</td>
+<td>Activation: people never reached first value</td>
+</tr>
+<tr>
+<td>Expansion hides churn</td>
+<td>Revenue grows while logos leave</td>
+<td>CRR and gross revenue retention next to NRR</td>
+</tr>
+<tr>
+<td>A segment that never pays</td>
+<td>Hundreds of signups, zero paid</td>
+<td>Retention per segment, paying segments only</td>
+</tr>
+</tbody>
+</table></div>
+<p>Zombie subscriptions are worth a closer look. Many people sign up with virtual cards that have a zero balance, so the charge fails and the billing system retries for a couple of weeks before giving up. These users never cancelled, but they are not customers. If someone actually uses the product, they fix the card themselves.</p>
+<p>When retention sits below 1% of signups, the leak is between registration and first action. One B2B tool collected around 600 registrations in five months without ads, and almost nobody paid. The traffic was clearly relevant, since people came on their own. More traffic would have poured into the same hole, so the right move was to study what happens after signup and talk to the people who left.</p>
+<h2 id="why-is-my-retention-low-even-when-users-like-the-product">Why is my retention low even when users like the product?</h2>
+<p>Usually because people like the idea and never get value in practice, or because the product solves a one-time task. Both look like a retention problem and start much earlier.</p>
+<p><strong>No quick win.</strong> An analytics product for online sellers had six or seven dashboards and as many reports. Users connected their data and stopped. For a non-analyst, looking at a dashboard is not a win, because they do not know what to look at. A developer tool promised results in a few minutes, yet most users ran only the demo project and left. Both needed a shorter path to a first result. The <a href="/en/blog/user-onboarding-best-practices/">onboarding checklist</a> covers how to design that path.</p>
+<p><strong>Sold to the manager, not used by the team.</strong></p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>An AI product for research teams sold three-month implementations to three mid-sized companies. Revenue jumped and the founder thought the segment was working. Managers liked the product, but only about half of them used it actively, and their teams barely started. When the time came, none of them signed the annual contract, worth several million in local currency. The founder blamed missing internal processes at the clients. In fact they had paid for implementation, and nothing in the deal tied payment to usage by the people doing the work. We looked at a training partner channel but returned to the previous segment.</p>
+</div>
+<p><strong>One-off products.</strong> Some products have low retention by design. A subscription cleaner is done in a month. A trip app is needed until the maps are downloaded. A health check happens once a year, a website security audit once, and a service people use every ten years has no repeat purchase to speak of. Here CRR will stay low however good the product is.</p>
+<p><strong>External excuses.</strong> A founder of a low-priced B2B widget explained churn by clients closing their businesses or switching contractors. Partly true, but there was a structural cause underneath: the contractor bought the tool, so the business owner often did not know it was on the site. When the contractor changed, nobody remembered why they paid.</p>
+<h2 id="how-do-you-improve-customer-retention-rate">How do you improve customer retention rate?</h2>
+<p>Fix activation and payment conversion first, then retention. Looking at month-2 retention when almost nobody pays tells you nothing.</p>
+<ol>
+<li><strong>Get the order right.</strong> A consumer AI bot founder wanted to track month-2 retention while paying users ran 20 to 30 tasks in one day and then vanished for a week. Until people convert to paid, retention is tomorrow’s problem.</li>
+<li><strong>Build return triggers into the product.</strong> In a language app for migrants, 72% started the first lesson and 63% finished it, but only about 30% came back the next day. Lesson quality alone did not explain that drop. Reminders tied to the user’s real situation, such as documents, school or moving, are part of the product.</li>
+<li><strong>Design repeat touches for one-off products.</strong> For a health check, ask for a referral in the first three days after results, when delight peaks, and remind people 6 to 12 months later that their data is outdated, with a discount on the next check. A website audit can do the same: a customer who returns once is worth about one and a half times more.</li>
+<li><strong>Rank features by churn and money.</strong> A website builder with about 4,500 users wanted to ship what customers asked for. A feature that 5 to 10% of the base wants can lift revenue by around 20% through retention and upsell, which is worth doing. It will not double the user base, and the number of requests is a poor proxy for impact.</li>
+<li><strong>Open an in-product channel.</strong> An embedded support chat worked noticeably better than a separate contact form in one service. A desktop tool with about 500 installs could ask users questions directly through the app, which also makes it easy to ask departing users why they leave.</li>
+<li><strong>Balance supply and demand in marketplaces.</strong> On a side-income marketplace with over 100 agents, only a few earned anything, and the rest burned out. Recruit providers no faster than you have orders for them.</li>
+</ol>
+<h2 id="when-does-retention-rate-not-matter-yet">When does retention rate not matter yet?</h2>
+<p>When the economics already work on the first purchase. If one sale pays back acquisition, repeat purchases are a bonus.</p>
+<p>A health service with yearly returns kept a margin of around 60% on its first check. Reminders and smaller follow-up tests were worth adding, but the business did not depend on them.</p>
+<p>The opposite case: a digital goods marketplace with a 20% commission kept about a fifth of a small check per one-time buyer. That is too little to pay for ads, so the founders had to calculate customer economics before spending on acquisition, and look for segments with regular needs or higher-margin products. Likewise, growing an audience that brings in cents per user does not fix the economics; it scales the loss. If you are still unsure whether anyone needs the product enough to come back, start with <a href="/en/blog/product-market-fit/">product-market fit</a>.</p>
+<p>The formula for customer retention rate takes a minute to learn. The harder part is counting the right customers, refusing to trust a percentage built on a dozen accounts, and fixing activation and payment before you try to move the number.</p>
+    </div>
+    <section class="faq" id="faq">
+      <h2>FAQ</h2>
+      <div class="faq-item"><h3>What is the customer retention rate formula?</h3><p>CRR = ((E - N) / S) × 100, where S is customers at the start of the period, E is customers at the end and N is new customers acquired during it. For example, 107 at the start, 21 new and 120 at the end gives (120 - 21) / 107 = 92.5%.</p></div>
+      <div class="faq-item"><h3>What does CRR mean in business?</h3><p>CRR stands for customer retention rate, the percentage of existing customers a business keeps over a given period. It shows whether the product keeps the people who already chose it, separately from how many new customers marketing brings in.</p></div>
+      <div class="faq-item"><h3>What is the difference between customer retention rate and churn rate?</h3><p>They describe the same thing from opposite sides. Churn rate is the share of customers lost in a period, and retention rate is 100% minus churn, so 8% monthly churn means 92% monthly retention.</p></div>
+      <div class="faq-item"><h3>What is a good customer retention rate for SaaS?</h3><p>ChartMogul data puts best-in-class SaaS customer retention at about 85 to 87% at any stage, while Chargebee gives directional ranges of 85 to 90% for B2B SMB and 90 to 95% for enterprise. Your own trend across cohorts is a more reliable benchmark than any industry figure.</p></div>
+      <div class="faq-item"><h3>How do you calculate monthly customer retention rate and convert it to annual?</h3><p>Calculate monthly CRR with the standard formula over one calendar month, then estimate annual retention by raising the monthly rate to the 12th power. A 95% monthly rate gives about 54% a year, so never multiply or average monthly figures to get an annual one.</p></div>
+    </section>
+    <aside class="cta">
+      <div>
+        <div class="cta-title">Growth stalled and you can't see why?</div>
+        <p>Free 30-minute diagnostic: we look at your metrics, find the bottleneck and give you a couple of ideas to try right away. What you do next is always your call.</p>
+      </div>
+      <a class="btn" href="https://calendly.com/v-s-golubev/marketfit14" target="_blank" rel="noopener" data-goal="consult">Book a free diagnostic</a>
+    </aside>
+    <section class="author-box">
+      <div class="author-name"><a href="https://www.linkedin.com/in/victor-golubev-7610a058/" rel="author">Victor Golubev</a></div>
+      <div class="author-role">Founder of getmarket.fit, product consultant</div>
+      <p>I help startups with first users find what blocks the next stage of growth: positioning, conversion, retention or monetization. Over two years I have worked with 50+ startups: SaaS, marketplaces, subscription apps, EdTech and AI products. Before that I led the test launch of new verticals at inDrive.</p>
+    </section>
+  </article>
+  <section class="related">
+    <h2>Read next</h2>
+    <div class="grid">      <article class="card">
+        <div class="kicker">Guide · Retention</div>
+        <h3><a href="/en/blog/cohort-analysis/">Cohort Analysis: Meaning, Example, Chart, Excel Guide</a></h3>
+        <p>Cohort analysis groups users by when they started or what they first did, then tracks each group over time to see how many stay active or keep paying. A retention table shows cohorts as rows and time since start as columns. In a healthy product each curve flattens, and newer cohorts hold better than older ones.</p>
+      </article>      <article class="card">
+        <div class="kicker">Guide · Activation and onboarding</div>
+        <h3><a href="/en/blog/user-onboarding-best-practices/">User Onboarding Best Practices: Checklist for Startups</a></h3>
+        <p>User onboarding best practices start with defining the first win, the concrete result a new user came for, and leading them to it in the first session. Remove every field, permission and step that does not serve that win. Set clear trial rules for B2B teams, and track each funnel step so you can see where people drop.</p>
+      </article>      <article class="card">
+        <div class="kicker">Guide · Product-market fit</div>
+        <h3><a href="/en/blog/product-market-fit/">Product Market Fit: Meaning, Stages, How to Find It</a></h3>
+        <p>Product market fit means a clearly defined group of customers has a painful problem and your product solves it well enough that they pay and stay. A practical test: when you raise marketing spend, revenue grows roughly in proportion. Until then you are still searching, and a few signups or sales prove nothing.</p>
+      </article>      <article class="card">
+        <div class="kicker">Guide · Conversion and positioning</div>
+        <h3><a href="/en/blog/value-proposition-canvas/">Value Proposition Canvas: Template, Example, How to Use</a></h3>
+        <p>The value proposition canvas is a one-page Strategyzer tool that compares a customer profile (jobs, pains, gains) with a value map (products, pain relievers, gain creators). Fill it for one segment, using pains you actually heard from customers. Treat the result as a hypothesis and test it with landing, demo and payment conversion.</p>
+      </article>    </div>
+  </section>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>© 2026 getmarket.fit, product consulting for startups</div>
+    <nav aria-label="Footer links">
+      <a href="/en/">Home</a> · <a href="https://t.me/vsgol">Telegram</a> · <a href="https://www.linkedin.com/in/victor-golubev-7610a058/">LinkedIn</a>    </nav>
+  </div>
+</footer><script>
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var g=a.getAttribute('data-goal')||(a.href.indexOf('https://mcp.getmarket.fit/')===0?'mcp':null);if(!g)return;
+ym(114067698,'reachGoal',g);gtag('event',g,{page_path:location.pathname});});
+var sent=false;window.addEventListener('scroll',function(){if(sent)return;var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>0.75){sent=true;
+ym(114067698,'reachGoal','read75');gtag('event','read75');}},{passive:true});
+</script>
+<script>(function(){var L='victor-golubev-oo5q5w/diagnostika',U='https://cal.com/'+L,on=false;function load(){if(on)return;on=true;(function(C,A,I){var p=function(a,ar){a.q.push(ar)},d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal,ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===I){var api=function(){p(api,arguments)},ns=ar[1];api.q=api.q||[];if(typeof ns==="string"){cal.ns[ns]=cal.ns[ns]||api;p(cal.ns[ns],ar);p(cal,["initNamespace",ns])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");Cal("init","diag",{origin:"https://app.cal.com"});Cal.ns.diag("ui",{theme:"light",hideEventTypeDetails:false,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#415AFE","cal-brand-emphasis":"#2C41E8","cal-brand-text":"#FFFFFF","cal-text-emphasis":"#111214"}}});Cal.ns.diag("on",{action:"bookingSuccessfulV2",callback:function(){try{ym(114067698,'reachGoal','cal_booking')}catch(e){}}})}window.gmfBook=function(){load();Cal.ns.diag('modal',{calLink:L,config:{layout:'month_view'}})};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.href&&a.href.indexOf(U)===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();window.gmfBook()}});window.addEventListener('load',function(){setTimeout(load,1500)});})();</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.nav details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.nav details[open]').forEach(function(d){d.removeAttribute('open')})});</script>
+</body>
+</html>
