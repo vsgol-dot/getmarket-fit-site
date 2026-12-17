@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAC Payback Period: Formula, Benchmarks for SaaS</title>
+<meta name="description" content="CAC payback period formula with a worked example, SaaS benchmarks by deal size, and how early startups with few customers should calculate it.">
+<link rel="canonical" href="https://getmarket.fit/en/blog/cac-payback-period/"><meta property="og:site_name" content="getmarket.fit">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CAC Payback Period: Formula, Benchmarks for SaaS">
+<meta property="og:description" content="CAC payback period formula with a worked example, SaaS benchmarks by deal size, and how early startups with few customers should calculate it.">
+<meta property="og:url" content="https://getmarket.fit/en/blog/cac-payback-period/"><meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-18">
+<link rel="alternate" type="text/markdown" href="/en/blog/cac-payback-period/index.md">
+<link rel="alternate" type="application/rss+xml" title="getmarket.fit blog" href="/en/blog/feed.xml">
+<meta name="yandex-verification" content="3e13cbe8ddd20a41"><link rel="preload" href="/blog/static/fonts/geologica-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/blog/static/fonts/literata-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/static/blog.css?v=abeadadbfe">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://getmarket.fit/#org",
+   "name": "getmarket.fit",
+   "url": "https://getmarket.fit/",
+   "description": "Продуктовый консалтинг для стартапов с первой выручкой: находим, где теряются пользователи и платежи, и собираем план действий.",
+   "logo": "https://getmarket.fit/blog/static/logo.png",
+   "sameAs": [
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://getmarket.fit/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://getmarket.fit/en/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "CAC Payback Period: Formula, Benchmarks for SaaS",
+     "item": "https://getmarket.fit/en/blog/cac-payback-period/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://getmarket.fit/en/blog/cac-payback-period/#article",
+   "mainEntityOfPage": "https://getmarket.fit/en/blog/cac-payback-period/",
+   "url": "https://getmarket.fit/en/blog/cac-payback-period/",
+   "headline": "CAC Payback Period: Formula, Benchmarks for SaaS",
+   "description": "CAC payback period formula with a worked example, SaaS benchmarks by deal size, and how early startups with few customers should calculate it.",
+   "abstract": "CAC payback period is the number of months of gross-margin revenue a customer must generate to repay what you spent acquiring them. The formula is CAC divided by monthly ARPA times gross margin. For B2B SaaS, the Aleph x Benchmarkit 2026 median is 16 months. Early startups with small-business customers should aim well under 12.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-18",
+   "dateModified": "2026-12-18",
+   "author": {
+    "@type": "Person",
+    "@id": "https://getmarket.fit/about/victor-golubev/#person",
+    "name": "Victor Golubev",
+    "jobTitle": "Founder of getmarket.fit, product consultant",
+    "sameAs": [
+     "https://www.linkedin.com/in/victor-golubev-7610a058/",
+     "https://t.me/vsgol",
+     "https://t.me/marketfit14"
+    ]
+   },
+   "publisher": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "wordCount": 2288,
+   "keywords": "cac payback period"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is a good CAC payback period for SaaS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Aleph x Benchmarkit 2026 report puts the B2B SaaS median at 16 months, with the top quartile at 6 months or fewer. ChartMogul treats under about 12 months as strong for SMB and 12 to 24 months as normal for enterprise."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the CAC payback period formula?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "CAC payback equals CAC divided by monthly ARPA multiplied by gross margin. CAC is total sales and marketing spend for the period divided by the number of new paying customers in that period."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should CAC payback use gross margin or revenue?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use gross margin. Only the share of revenue left after hosting, support and model or token costs can repay acquisition, so revenue-based payback looks shorter than reality."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between CAC payback and LTV:CAC?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "CAC payback measures how fast the acquisition cost comes back in cash. LTV:CAC measures how much total margin a customer brings over their whole life relative to that cost, so a business can have a good ratio and still run out of cash waiting for slow payback."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long should CAC payback be for a startup with first revenue?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "As short as you can make it, ideally within the period you are confident customers will stay. For small-business customers that usually means planning around six months of lifetime, so payback should fit inside it."
+     }
+    }
+   ]
+  }
+ ]
+}</script><script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114067698,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DCLWKHR7FQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DCLWKHR7FQ');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/en/"><span class="logo-get">get</span>marketfit</a>
+    <div class="nav">
+      <nav class="nav-links" aria-label="Sections">
+        <a href="/en/#cases">Cases</a>
+        <a href="/en/blog/">Blog</a>
+      </nav>
+      <a class="btn btn-sm" href="https://calendly.com/v-s-golubev/marketfit14" target="_blank" rel="noopener" data-goal="consult">Free diagnostic</a>
+    </div>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumbs">
+<a href="/en/">Home</a><span aria-hidden="true"> / </span><a href="/en/blog/">Blog</a><span aria-hidden="true"> / </span><span aria-current="page">CAC Payback Period: Formula, Benchmarks for SaaS</span>  </nav>
+  <article class="post">
+    <header class="post-head">
+      <div class="kicker">Answer · Monetization</div>
+      <h1>CAC Payback Period: Formula, Benchmarks for SaaS</h1>
+      <div class="byline">
+        <a href="https://www.linkedin.com/in/victor-golubev-7610a058/" rel="author">Victor Golubev</a>
+        <span>· Published <time datetime="2026-12-18">December 18, 2026</time></span>
+        <span>· 10 min read</span>
+      </div>
+    </header>
+    <section class="tldr" aria-label="Short answer">
+      <div class="tldr-label">Short answer</div>
+      <p>CAC payback period is the number of months of gross-margin revenue a customer must generate to repay what you spent acquiring them. The formula is CAC divided by monthly ARPA times gross margin. For B2B SaaS, the Aleph x Benchmarkit 2026 median is 16 months. Early startups with small-business customers should aim well under 12.</p>
+    </section>
+    <details class="toc" open>
+      <summary>Contents</summary>
+      <ol><li><a href="#what-is-cac-payback-period">What is CAC payback period?</a></li><li><a href="#what-is-the-cac-payback-period-formula">What is the CAC payback period formula?</a></li><li><a href="#what-is-a-good-cac-payback-period-for-saas">What is a good CAC payback period for SaaS?</a></li><li><a href="#how-do-you-calculate-cac-payback-with-only-a-few-customers">How do you calculate CAC payback with only a few customers?</a></li><li><a href="#how-long-will-a-customer-actually-stay-why-churn-changes-pay">How long will a customer actually stay: why churn changes payback?</a></li><li><a href="#how-can-you-shorten-cac-payback-period">How can you shorten CAC payback period?</a></li><li><a href="#when-does-cac-payback-tell-you-not-to-scale">When does CAC payback tell you not to scale?</a></li><li><a href="#faq">FAQ</a></li></ol>
+    </details>
+    <div class="prose">
+      <h2 id="what-is-cac-payback-period">What is CAC payback period?</h2>
+<p>CAC payback period is the number of months a new customer needs to pay you, in gross margin, to cover what you spent winning them. If payback is 10 months, every new customer is a loan you give the business for 10 months.</p>
+<p>That is why I treat it as a cash metric first. While the customer is paying back their acquisition cost, your money is frozen. Grow faster with a long payback and you need more capital every month, and if you do not have it, you end up in debt.</p>
+<p>It sits next to LTV:CAC, which compares total lifetime margin with acquisition cost. LTV:CAC tells you whether a customer is worth acquiring at all. Payback tells you how long you have to wait for the money and whether you can survive that wait.</p>
+<h2 id="what-is-the-cac-payback-period-formula">What is the CAC payback period formula?</h2>
+<p>CAC payback = CAC / (monthly ARPA x gross margin). ChartMogul uses the same formula: acquisition cost divided by the monthly gross profit one account brings.</p>
+<p>CAC itself is total sales and marketing spend for a period divided by the number of new paying customers acquired in that period. Count paying customers only, not signups or trial starts.</p>
+<h3 id="a-worked-example">A worked example</h3>
+<p>Say you spent $50,000 on sales and marketing last quarter and won 10 new customers. Average revenue per account is $500 a month, gross margin is 75%.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Calculation</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAC</td>
+<td>$50,000 / 10 customers</td>
+<td>$5,000</td>
+</tr>
+<tr>
+<td>Monthly gross profit per account</td>
+<td>$500 x 0.75</td>
+<td>$375</td>
+</tr>
+<tr>
+<td>CAC payback</td>
+<td>$5,000 / $375</td>
+<td>13.3 months</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each customer has to stay and pay for more than 13 months before they start making you money.</p>
+<h3 id="why-gross-margin-goes-in-the-denominator">Why gross margin goes in the denominator</h3>
+<p>Only the part of revenue left after delivery costs can repay acquisition. Hosting, support, payment fees and, in AI products, model and token costs come out first. If you divide by revenue, payback looks shorter than the cash reality.</p>
+<p>For AI products this matters a lot, because cost grows with usage. I have seen a product priced at tens of thousands of rubles a month where a single active customer processing large files could consume almost the whole subscription in compute. The margin depended entirely on package limits, and a small increase in load or support broke it. Payback in such cases should be calculated per usage tier, with real token cost per heavy user.</p>
+<h3 id="fully-loaded-cac-versus-ad-only-cac">Fully loaded CAC versus ad-only CAC</h3>
+<p>Fully loaded CAC includes salaries of everyone who acquires and closes customers: salespeople, the marketer running ads, the analyst, and the founder’s own sales time if it replaces a hire. ChartMogul warns that ad-only CAC flatters payback, and in early startups the gap is often several times over.</p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>An AI service for sales teams acquired clients through paid ads, and the founder personally called every lead. Ad spend came to around ten thousand rubles per client, and the founder presented that as CAC. When we added a sales manager and an analyst, the fully loaded figure was about four times higher. The founder planned on clients staying a year or more, so the economics looked fine on paper. We recalculated on a six-month lifetime: setup fee plus subscription brought in less than double the fully loaded CAC, and the model stayed in the red throughout growth. We moved the conversation to cutting acquisition cost through self-serve onboarding, keeping managers only where they are truly needed.</p>
+</div>
+<h2 id="what-is-a-good-cac-payback-period-for-saas">What is a good CAC payback period for SaaS?</h2>
+<p>The Aleph x Benchmarkit 2026 report, based on 198 B2B SaaS companies reporting for calendar 2025, puts median CAC payback at 16 months. The top quartile pays back in 6 months or fewer, the bottom quartile takes 24 months or more.</p>
+<p>Deal size changes the picture, so compare yourself within your ACV band.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Segment</th>
+<th>Benchmark</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All B2B SaaS, median</td>
+<td>16 months</td>
+<td>Aleph x Benchmarkit 2026</td>
+</tr>
+<tr>
+<td>Top quartile</td>
+<td>6 months or fewer</td>
+<td>Aleph x Benchmarkit 2026</td>
+</tr>
+<tr>
+<td>Bottom quartile</td>
+<td>24 months or more</td>
+<td>Aleph x Benchmarkit 2026</td>
+</tr>
+<tr>
+<td>ACV under $5K, median</td>
+<td>11 months</td>
+<td>Aleph x Benchmarkit 2026</td>
+</tr>
+<tr>
+<td>ACV $50K to $100K, median</td>
+<td>22 months</td>
+<td>Aleph x Benchmarkit 2026</td>
+</tr>
+<tr>
+<td>SMB, strong</td>
+<td>under about 12 months</td>
+<td>ChartMogul</td>
+</tr>
+<tr>
+<td>Enterprise, normal</td>
+<td>12 to 24 months</td>
+<td>ChartMogul</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aleph frames under 18 months as good and under 12 as top tier. Enterprise companies can tolerate longer payback because contracts are annual, multi-year and churn is low. A small-business product cannot, because its customers rarely stay long enough.</p>
+<p>Read benchmarks with care. Sources differ on whether they adjust for gross margin and what goes into CAC, so a 12-month figure from one report and from another may not be the same thing. For an early startup, I would aim shorter than any median: you have less cash and less certainty about retention than the companies in these samples.</p>
+<h2 id="how-do-you-calculate-cac-payback-with-only-a-few-customers">How do you calculate CAC payback with only a few customers?</h2>
+<p>Build it on current assumptions and update it as data arrives. With a dozen customers the number will be rough, and that is still far better than testing channels with no idea how many months a customer must live to repay acquisition.</p>
+<p>Start with what you already know: your price, your cost to deliver, what you spent on ads and events, how much time sales took. Treat the model as a living document. Every month, replace one assumption with real data.</p>
+<h3 id="track-sources-by-hand">Track sources by hand</h3>
+<p>If your CRM is not set up and source tags are not passed through, ask. A one-question survey at signup or a simple sheet where the sales person writes down where each paying customer came from is enough at this stage. Automation can come later.</p>
+<h3 id="use-allowed-cost-per-paying-customer">Use allowed cost per paying customer</h3>
+<p>Work backwards: given your margin and a conservative lifetime, what is the maximum you can pay for one paying customer? That number becomes your target for every channel. It also replaces channel-level conversion rates, which tend to mislead.</p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>A consumer AI service with revenue on the order of a million rubles a month worried that organic traffic converted to payment at roughly half the rate of paid ads. The founder blamed the many search pages that pulled in off-target visitors. We looked at it differently: that traffic costs almost nothing, so any payment from it is profit. We switched the team from conversion rates to cost per paying customer across the whole marketing mix, with salaries of the people running channels included in spend. Some channels can run at break-even or a small loss when others compensate. Later, buying placements in niche messenger communities took about half a year to tune, and in the end a paying customer from there cost less than the first month of subscription.</p>
+</div>
+<h3 id="count-free-users-as-acquisition-cost">Count free users as acquisition cost</h3>
+<p>Free tiers and trials have real cost, especially when every session burns tokens. Calculate what one free user costs you, multiply by how many free users it takes to get one payer, and add that to CAC. If one payer comes from 300 free users and each free user costs you something, payback gets longer fast. For conversion ranges by model, see the <a href="/en/blog/freemium-conversion-rate/">freemium conversion rate benchmarks</a>.</p>
+<h2 id="how-long-will-a-customer-actually-stay-why-churn-changes-pay">How long will a customer actually stay: why churn changes payback?</h2>
+<p>The payback formula quietly assumes the customer is still paying when payback arrives. ChartMogul makes the same point: payback is only healthy if customers stay past it.</p>
+<p>So compare payback with real lifetime, not hoped-for lifetime. For small-business customers I plan around six months, even when founders model a year or more. Annual contracts are normal in classic B2B; small businesses churn quickly and without warning. If your payback is 13 months and median lifetime is six, every customer loses you money. Check your numbers against <a href="/en/blog/good-churn-rate/">good churn rate benchmarks</a> and track lifetime with <a href="/en/blog/cohort-analysis/">cohort analysis</a> as soon as you have a few months of data.</p>
+<p>Products that solve a one-time task are the hardest case. A consumer service that helps you clean up your subscriptions does its job in the first month, and then the user has no reason to keep paying. Payback that needs three months never arrives. Either build repeat touches (weekly summaries, quarterly reminders, useful content) or price so that the one-time payment covers acquisition on its own.</p>
+<p>Also count only revenue that actually arrives. One web service had about twice as many attached cards as real paying users, because many charges simply stopped going through. Some people use virtual cards with zero balance exactly so that renewals fail. Those subscriptions are not revenue and should not sit in ARPA. Your <a href="/en/blog/customer-retention-rate/">customer retention rate</a> should be based on successful payments.</p>
+<h2 id="how-can-you-shorten-cac-payback-period">How can you shorten CAC payback period?</h2>
+<p>The fastest lever is collecting more money upfront: annual prepay or a setup fee can bring payback close to zero. After that come price, conversion and acquisition cost.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lever</th>
+<th>What it changes</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Annual prepay</td>
+<td>CAC recovered on day one, even if some leave after a year</td>
+<td>Needs a discount that still leaves margin</td>
+</tr>
+<tr>
+<td>Setup fee</td>
+<td>Large first payment offsets CAC</td>
+<td>High entry barrier, offer a choice</td>
+</tr>
+<tr>
+<td>Price increase</td>
+<td>Higher monthly gross profit</td>
+<td>Test on part of traffic</td>
+</tr>
+<tr>
+<td>Conversion fixes</td>
+<td>Same spend, more payers, lower CAC</td>
+<td>Measure on a share of traffic</td>
+</tr>
+<tr>
+<td>Cheaper channels and self-serve</td>
+<td>Lower CAC</td>
+<td>Channels need time to tune</td>
+</tr>
+<tr>
+<td>Tighter free tier</td>
+<td>Fewer free users carried per payer</td>
+<td>Find the limit where free stops being enough</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="make-the-first-payment-bigger">Make the first payment bigger</h3>
+<p>If buyers resist a big entry fee, give them a choice. One product offered a substantial setup fee plus a lower subscription, or no setup fee and a subscription about a third higher. Many companies dislike capital expenses, and spreading the fee across months removes the objection while keeping payback in reach.</p>
+<h3 id="test-price-on-part-of-traffic">Test price on part of traffic</h3>
+<p>The link between price and conversion is not linear. I have seen a price tripled with no drop in conversion. Still, a small conversion drop on large traffic costs real money, so run the test on a share of paid traffic and first check how many people actually leave because of price.</p>
+<h3 id="remove-small-barriers-to-payment">Remove small barriers to payment</h3>
+<p>A few changes often move conversion more than a new channel:</p>
+<ul>
+<li>A soft offer screen for users who got their free result and are about to leave: a discount, a promo code, more similar results. In one product, small paywall changes alone shifted payment conversion by about a percentage point.</li>
+<li>A personal message after an abandoned checkout. One founder wrote to a buyer manually after a failed payment and got paid within a quarter of an hour.</li>
+<li>A shorter trial. Trial length should match the time to reach core value. If value is visible in minutes, three days works better than seven, because a longer trial only postpones the decision.</li>
+</ul>
+<h3 id="lower-cac-itself">Lower CAC itself</h3>
+<p>Replace manual onboarding with self-serve flows where possible, since a salesperson on a cheap subscription rarely pays off. Our <a href="/en/blog/user-onboarding-best-practices/">user onboarding best practices</a> cover how to do this. Start with cheap channels and build the mix gradually.</p>
+<h3 id="limit-the-free-tier">Limit the free tier</h3>
+<p>If free users are active and still not paying, the limits are too soft. One web tool had heavy daily search traffic and a few dozen paying users, adding one or two a month, because the free version covered nearly every scenario. Cap the free tier at the point where real work needs the paid plan, such as a daily limit on messages or sessions, and adjust after a couple of months of data.</p>
+<h2 id="when-does-cac-payback-tell-you-not-to-scale">When does CAC payback tell you not to scale?</h2>
+<p>When the numbers show payback will never arrive within realistic lifetime, more spend only makes the hole deeper. Do the math before raising the budget.</p>
+<p>Several patterns I see repeatedly:</p>
+<ul>
+<li><strong>Small checks with expensive channels.</strong> A B2B service at a few thousand rubles a month that also needs hands-on implementation cannot repay paid acquisition and sales time. It needs a higher price, annual prepay or usage-based plans.</li>
+<li><strong>Tiny revenue per one-time customer.</strong> A marketplace keeping around a hundred rubles from a one-off purchase cannot afford paid acquisition at all. The fix is repeat purchases, segments with regular demand or higher-margin own products.</li>
+<li><strong>Revenue that belongs to someone else.</strong> In an AI product where customers buy token packages, nearly all revenue can flow straight to the model provider. It looks like traction; gross margin is close to zero, so payback is infinite.</li>
+</ul>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>I often recall a rental service where customers came back only every six months to a year. Acquiring a customer cost around ten thousand rubles, and the first visit brought roughly a fifth of that. The team had built a mental model and decided to just try. On paper it is simple: a hundred customers means about ten million invested against two million back in the first round. The money is frozen for a year and the business can slide into debt while waiting. What fixes it is changing the price, the payment model or the conversion before any scaling.</p>
+</div>
+<p>CAC payback is a simple division, and its value comes from being honest about each input: fully loaded CAC, gross margin after real delivery costs, and a lifetime you can defend. Calculate it with whatever data you have today, compare it with how long customers actually stay, and scale only the channels where the money comes back before the customer leaves.</p>
+    </div>
+    <section class="faq" id="faq">
+      <h2>FAQ</h2>
+      <div class="faq-item"><h3>What is a good CAC payback period for SaaS?</h3><p>The Aleph x Benchmarkit 2026 report puts the B2B SaaS median at 16 months, with the top quartile at 6 months or fewer. ChartMogul treats under about 12 months as strong for SMB and 12 to 24 months as normal for enterprise.</p></div>
+      <div class="faq-item"><h3>What is the CAC payback period formula?</h3><p>CAC payback equals CAC divided by monthly ARPA multiplied by gross margin. CAC is total sales and marketing spend for the period divided by the number of new paying customers in that period.</p></div>
+      <div class="faq-item"><h3>Should CAC payback use gross margin or revenue?</h3><p>Use gross margin. Only the share of revenue left after hosting, support and model or token costs can repay acquisition, so revenue-based payback looks shorter than reality.</p></div>
+      <div class="faq-item"><h3>What is the difference between CAC payback and LTV:CAC?</h3><p>CAC payback measures how fast the acquisition cost comes back in cash. LTV:CAC measures how much total margin a customer brings over their whole life relative to that cost, so a business can have a good ratio and still run out of cash waiting for slow payback.</p></div>
+      <div class="faq-item"><h3>How long should CAC payback be for a startup with first revenue?</h3><p>As short as you can make it, ideally within the period you are confident customers will stay. For small-business customers that usually means planning around six months of lifetime, so payback should fit inside it.</p></div>
+    </section>
+    <aside class="cta">
+      <div>
+        <div class="cta-title">Growth stalled and you can't see why?</div>
+        <p>Free 30-minute diagnostic: we look at your metrics, find the bottleneck and give you a couple of ideas to try right away. What you do next is always your call.</p>
+      </div>
+      <a class="btn" href="https://calendly.com/v-s-golubev/marketfit14" target="_blank" rel="noopener" data-goal="consult">Book a free diagnostic</a>
+    </aside>
+    <section class="author-box">
+      <div class="author-name"><a href="https://www.linkedin.com/in/victor-golubev-7610a058/" rel="author">Victor Golubev</a></div>
+      <div class="author-role">Founder of getmarket.fit, product consultant</div>
+      <p>I help startups with first users find what blocks the next stage of growth: positioning, conversion, retention or monetization. Over two years I have worked with 50+ startups: SaaS, marketplaces, subscription apps, EdTech and AI products. Before that I led the test launch of new verticals at inDrive.</p>
+    </section>
+  </article>
+  <section class="related">
+    <h2>Read next</h2>
+    <div class="grid">      <article class="card">
+        <div class="kicker">Answer · Retention</div>
+        <h3><a href="/en/blog/good-churn-rate/">Good Churn Rate for SaaS: Benchmarks by Stage and Price</a></h3>
+        <p>A good churn rate for SaaS is about 3% of customers or less per month, roughly 31% a year. About 5% monthly, or 46% annually, is typical, and under 2% monthly is best-in-class for higher-priced B2B. Early-stage and low-price products run higher, so compare yourself against your stage and price.</p>
+      </article>      <article class="card">
+        <div class="kicker">Answer · Retention</div>
+        <h3><a href="/en/blog/customer-retention-rate/">Customer Retention Rate: Formula, Meaning, CRR Example</a></h3>
+        <p>Customer retention rate (CRR) is the share of customers you had at the start of a period who are still paying at the end. Formula: ((E - N) / S) × 100, where E is customers at the end, N is new customers gained and S is customers at the start. CRR equals 100% minus churn rate.</p>
+      </article>      <article class="card">
+        <div class="kicker">Answer · Monetization</div>
+        <h3><a href="/en/blog/freemium-conversion-rate/">Freemium Conversion Rate: Benchmarks and What&#39;s Good</a></h3>
+        <p>For self-serve freemium SaaS, a free-to-paid conversion rate of 3-5% within six months is good and 6-8% is great. With sales assistance, 5-7% is good and 10-15% great. About a fifth of freemium products convert below 2.5%. Judge your rate against free user costs and your target segment, since a benchmark alone is not a goal.</p>
+      </article>      <article class="card">
+        <div class="kicker">Guide · Retention</div>
+        <h3><a href="/en/blog/cohort-analysis/">Cohort Analysis: Meaning, Example, Chart, Excel Guide</a></h3>
+        <p>Cohort analysis groups users by when they started or what they first did, then tracks each group over time to see how many stay active or keep paying. A retention table shows cohorts as rows and time since start as columns. In a healthy product each curve flattens, and newer cohorts hold better than older ones.</p>
+      </article>    </div>
+  </section>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>© 2026 getmarket.fit, product consulting for startups</div>
+    <nav aria-label="Footer links">
+      <a href="/en/">Home</a> · <a href="https://t.me/vsgol">Telegram</a> · <a href="https://www.linkedin.com/in/victor-golubev-7610a058/">LinkedIn</a>    </nav>
+  </div>
+</footer><script>
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var g=a.getAttribute('data-goal')||(a.href.indexOf('https://mcp.getmarket.fit/')===0?'mcp':null);if(!g)return;
+ym(114067698,'reachGoal',g);gtag('event',g,{page_path:location.pathname});});
+var sent=false;window.addEventListener('scroll',function(){if(sent)return;var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>0.75){sent=true;
+ym(114067698,'reachGoal','read75');gtag('event','read75');}},{passive:true});
+</script>
+<script>(function(){var L='victor-golubev-oo5q5w/diagnostika',U='https://cal.com/'+L,on=false;function load(){if(on)return;on=true;(function(C,A,I){var p=function(a,ar){a.q.push(ar)},d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal,ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===I){var api=function(){p(api,arguments)},ns=ar[1];api.q=api.q||[];if(typeof ns==="string"){cal.ns[ns]=cal.ns[ns]||api;p(cal.ns[ns],ar);p(cal,["initNamespace",ns])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");Cal("init","diag",{origin:"https://app.cal.com"});Cal.ns.diag("ui",{theme:"light",hideEventTypeDetails:false,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#415AFE","cal-brand-emphasis":"#2C41E8","cal-brand-text":"#FFFFFF","cal-text-emphasis":"#111214"}}});Cal.ns.diag("on",{action:"bookingSuccessfulV2",callback:function(){try{ym(114067698,'reachGoal','cal_booking')}catch(e){}}})}window.gmfBook=function(){load();Cal.ns.diag('modal',{calLink:L,config:{layout:'month_view'}})};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.href&&a.href.indexOf(U)===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();window.gmfBook()}});window.addEventListener('load',function(){setTimeout(load,1500)});})();</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.nav details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.nav details[open]').forEach(function(d){d.removeAttribute('open')})});</script>
+</body>
+</html>
