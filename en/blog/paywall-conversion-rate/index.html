@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paywall Conversion Rate: Benchmarks and What&#39;s Good</title>
+<meta name="description" content="Paywall conversion rate benchmarks: hard paywall vs freemium vs trial, how to measure it, what is good, and how to raise it. Real startup cases.">
+<link rel="canonical" href="https://getmarket.fit/en/blog/paywall-conversion-rate/"><meta property="og:site_name" content="getmarket.fit">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Paywall Conversion Rate: Benchmarks and What&#39;s Good">
+<meta property="og:description" content="Paywall conversion rate benchmarks: hard paywall vs freemium vs trial, how to measure it, what is good, and how to raise it. Real startup cases.">
+<meta property="og:url" content="https://getmarket.fit/en/blog/paywall-conversion-rate/"><meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-19">
+<link rel="alternate" type="text/markdown" href="/en/blog/paywall-conversion-rate/index.md">
+<link rel="alternate" type="application/rss+xml" title="getmarket.fit blog" href="/en/blog/feed.xml">
+<meta name="yandex-verification" content="3e13cbe8ddd20a41"><link rel="preload" href="/blog/static/fonts/geologica-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/blog/static/fonts/literata-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/static/blog.css?v=abeadadbfe">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://getmarket.fit/#org",
+   "name": "getmarket.fit",
+   "url": "https://getmarket.fit/",
+   "description": "Продуктовый консалтинг для стартапов с первой выручкой: находим, где теряются пользователи и платежи, и собираем план действий.",
+   "logo": "https://getmarket.fit/blog/static/logo.png",
+   "sameAs": [
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://getmarket.fit/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://getmarket.fit/en/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Paywall Conversion Rate: Benchmarks and What's Good",
+     "item": "https://getmarket.fit/en/blog/paywall-conversion-rate/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://getmarket.fit/en/blog/paywall-conversion-rate/#article",
+   "mainEntityOfPage": "https://getmarket.fit/en/blog/paywall-conversion-rate/",
+   "url": "https://getmarket.fit/en/blog/paywall-conversion-rate/",
+   "headline": "Paywall Conversion Rate: Benchmarks and What's Good",
+   "description": "Paywall conversion rate benchmarks: hard paywall vs freemium vs trial, how to measure it, what is good, and how to raise it. Real startup cases.",
+   "abstract": "Paywall conversion rate is the number of payers divided by the users who reached the paywall or installed the product. In RevenueCat data, the median download-to-paid rate is about 11-12% for hard paywalls and about 2% for freemium. Treat these as ranges. A good rate is one at which your cost per payer pays back.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "@id": "https://getmarket.fit/about/victor-golubev/#person",
+    "name": "Victor Golubev",
+    "jobTitle": "Founder of getmarket.fit, product consultant",
+    "sameAs": [
+     "https://www.linkedin.com/in/victor-golubev-7610a058/",
+     "https://t.me/vsgol",
+     "https://t.me/marketfit14"
+    ]
+   },
+   "publisher": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "wordCount": 2413,
+   "keywords": "paywall conversion rate"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is a good paywall conversion rate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For subscription apps, RevenueCat data shows a median download-to-paid rate of about 2% across all categories, around 11-12% for hard paywalls and around 2% for freemium. For your product, a good rate is one where payers cover the cost of acquiring and serving all users, including free ones."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the average hard paywall conversion rate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "RevenueCat's State of Subscription Apps puts the median hard paywall download-to-paid conversion at 10.7% in the 2026 edition. Airbridge cites 12.1% from the 2025 edition, with the top decile near 39%."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hard paywall vs freemium: which converts better?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A hard paywall converts about five times more downloads into payers and earns more per payer, but it shrinks the top of the funnel and has a higher refund rate. Freemium fits products built on habit, where people need time before they see value."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you calculate paywall conversion rate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Divide the number of payers by the number of users in your chosen denominator over the same period, usually paywall views or installs. Always state the denominator, because the same product can show rates that differ several times over depending on it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can you improve paywall conversion rate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Place the paywall after the user's first real result, set free limits in actions rather than storage or time, show a soft offer to people who leave without paying, and test price on a share of traffic. Judge every change by cost per payer as well as conversion."
+     }
+    }
+   ]
+  }
+ ]
+}</script><script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114067698,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DCLWKHR7FQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DCLWKHR7FQ');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/en/"><span class="logo-get">get</span>marketfit</a>
+    <div class="nav">
+      <nav class="nav-links" aria-label="Sections">
+        <a href="/en/#cases">Cases</a>
+        <a href="/en/blog/">Blog</a>
+      </nav>
+      <a class="btn btn-sm" href="https://calendly.com/v-s-golubev/marketfit14" target="_blank" rel="noopener" data-goal="consult">Free diagnostic</a>
+    </div>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumbs">
+<a href="/en/">Home</a><span aria-hidden="true"> / </span><a href="/en/blog/">Blog</a><span aria-hidden="true"> / </span><span aria-current="page">Paywall Conversion Rate: Benchmarks and What&#39;s Good</span>  </nav>
+  <article class="post">
+    <header class="post-head">
+      <div class="kicker">Answer · Monetization</div>
+      <h1>Paywall Conversion Rate: Benchmarks and What&#39;s Good</h1>
+      <div class="byline">
+        <a href="https://www.linkedin.com/in/victor-golubev-7610a058/" rel="author">Victor Golubev</a>
+        <span>· Published <time datetime="2026-12-19">December 19, 2026</time></span>
+        <span>· 11 min read</span>
+      </div>
+    </header>
+    <section class="tldr" aria-label="Short answer">
+      <div class="tldr-label">Short answer</div>
+      <p>Paywall conversion rate is the number of payers divided by the users who reached the paywall or installed the product. In RevenueCat data, the median download-to-paid rate is about 11-12% for hard paywalls and about 2% for freemium. Treat these as ranges. A good rate is one at which your cost per payer pays back.</p>
+    </section>
+    <details class="toc" open>
+      <summary>Contents</summary>
+      <ol><li><a href="#what-is-paywall-conversion-rate-and-how-do-you-measure-it">What is paywall conversion rate and how do you measure it?</a></li><li><a href="#what-is-a-good-paywall-conversion-rate-benchmarks-by-paywall">What is a good paywall conversion rate? Benchmarks by paywall type</a></li><li><a href="#hard-paywall-freemium-or-trial-which-converts-best">Hard paywall, freemium or trial: which converts best?</a></li><li><a href="#where-should-the-paywall-go-before-or-after-the-first-win">Where should the paywall go: before or after the first win?</a></li><li><a href="#how-do-you-raise-paywall-conversion-without-hurting-revenue">How do you raise paywall conversion without hurting revenue?</a></li><li><a href="#is-conversion-the-right-metric-tie-it-to-unit-economics">Is conversion the right metric? Tie it to unit economics</a></li><li><a href="#what-should-an-early-stage-startup-do-when-it-has-too-little">What should an early-stage startup do when it has too little data?</a></li><li><a href="#faq">FAQ</a></li></ol>
+    </details>
+    <div class="prose">
+      <h2 id="what-is-paywall-conversion-rate-and-how-do-you-measure-it">What is paywall conversion rate and how do you measure it?</h2>
+<p>Paywall conversion rate is the number of payers divided by the number of users who could have paid, over the same period. The formula is simple. The hard part is choosing the denominator and stating it every time you quote the number.</p>
+<p>Three denominators are common, and for the same product they can produce numbers that differ by up to ten times.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Denominator</th>
+<th>Formula</th>
+<th>Where it is used</th>
+<th>What it hides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paywall views</td>
+<td>payers / users who saw the paywall</td>
+<td>Testing paywall design, copy and price</td>
+<td>Everyone who left before reaching the paywall</td>
+</tr>
+<tr>
+<td>Installs or signups</td>
+<td>payers / new installs or signups</td>
+<td>Subscription app reports such as RevenueCat</td>
+<td>The mix of target and non-target users</td>
+</tr>
+<tr>
+<td>Unique visitors</td>
+<td>payers / site visitors</td>
+<td>Web tools, publishers, SEO-driven products</td>
+<td>Everyone who arrived without any intent to buy</td>
+</tr>
+</tbody>
+</table></div>
+<p>At an early stage I recommend tracking signup to paid as the main number and paywall view to paid as a diagnostic. The first tells you whether the business works. The second tells you whether the paywall itself is the problem. Visitor-level conversion belongs to your <a href="/en/blog/landing-page-conversion-rate/">landing page</a> analysis.</p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>A consumer AI service had tens of thousands of signups after a few months and around a thousand payers or fewer, with thousands of people active daily. The founder explained it simply: people ask questions, they are happy with the free version, so they have no reason to pay. When I asked how many of those signups were target users and whether the bottleneck was acquisition or conversion, there was no answer. Without that split the conversion rate meant nothing. We agreed to first estimate the share of target users in the base, then pick one stage of the funnel and work only on it.</p>
+</div>
+<h2 id="what-is-a-good-paywall-conversion-rate-benchmarks-by-paywall">What is a good paywall conversion rate? Benchmarks by paywall type</h2>
+<p>For subscription apps, a median of about 2% from download to paid across all categories, around 11-12% for hard paywalls and around 2% for freemium. For news publishers, the averages are close to 1% of readers who see the paywall, with a few outliers near 20%.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Segment</th>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RevenueCat, State of Subscription Apps 2026</td>
+<td>Hard paywall apps</td>
+<td>Download to paid, median</td>
+<td>10.7% (floor 4.2%)</td>
+</tr>
+<tr>
+<td>RevenueCat, State of Subscription Apps 2026</td>
+<td>Freemium apps</td>
+<td>Download to paid, median</td>
+<td>2.1%</td>
+</tr>
+<tr>
+<td>Airbridge, using RevenueCat 2025 data (75K+ apps)</td>
+<td>All categories</td>
+<td>Download to paid by day 35, median</td>
+<td>1.9%</td>
+</tr>
+<tr>
+<td>Airbridge, using RevenueCat 2025 data</td>
+<td>Hard paywall</td>
+<td>Download to paid by day 35</td>
+<td>12.1% median, 39.0% at P90</td>
+</tr>
+<tr>
+<td>Airbridge, using RevenueCat 2025 data</td>
+<td>Freemium</td>
+<td>Download to paid by day 35</td>
+<td>2.2% median</td>
+</tr>
+<tr>
+<td>The Audiencers, Q3 2023</td>
+<td>News publishers</td>
+<td>Paywall click-through among users who saw it</td>
+<td>1.07% average, range 0.04% to 11.90%</td>
+</tr>
+<tr>
+<td>Press Gazette ranking</td>
+<td>Top newsbrands</td>
+<td>Subscriber conversion</td>
+<td>Above or close to 20% for The Athletic and Barron’s</td>
+</tr>
+</tbody>
+</table></div>
+<p>On trials, Airbridge reports from RevenueCat data that trials of 17-32 days convert to paid at a median of 45.7%, against 26.8% for trials of 3-7 days.</p>
+<p>Here are the reference points I see in startups I work with. They are smaller samples, but closer to what an early product faces.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Product type</th>
+<th>Observed or expected rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B2B SaaS with a free plan, free to paid</td>
+<td>Around 10% at best</td>
+</tr>
+<tr>
+<td>Consumer AI service, organic traffic</td>
+<td>2-4%</td>
+</tr>
+<tr>
+<td>Same service, paid ads traffic</td>
+<td>5-7%</td>
+</tr>
+<tr>
+<td>Education service with mass student traffic</td>
+<td>About 2% expected</td>
+</tr>
+<tr>
+<td>Service for job seekers</td>
+<td>About 2%, against a 10-15% reference the founder had in mind</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="how-should-you-read-vendor-benchmarks">How should you read vendor benchmarks?</h3>
+<p>Read them as ranges, not targets. These numbers come from vendors whose customers are apps that already monetize, so products that died early are missing from the sample. Users of hard paywall apps also self-select: someone who installs an app that asks for money upfront came with stronger intent.</p>
+<p>For B2B, mobile benchmarks are a weak guide. Sales cycles are longer, buyers compare you with what they use today, and a single paying account may equal dozens of consumer subscriptions. More on this in the <a href="/en/blog/freemium-conversion-rate/">freemium conversion rate</a> guide.</p>
+<h2 id="hard-paywall-freemium-or-trial-which-converts-best">Hard paywall, freemium or trial: which converts best?</h2>
+<p>A hard paywall converts best, roughly five times better than freemium in RevenueCat data. It also cuts the top of the funnel, so the right choice depends on how fast users see value and how much traffic you can afford to lose.</p>
+<p>The main models:</p>
+<ul>
+<li><strong>Hard paywall:</strong> payment or trial before any use.</li>
+<li><strong>Soft or metered paywall:</strong> a fixed number of free actions or articles, then payment.</li>
+<li><strong>Freemium:</strong> a permanent free plan, with paid features or higher limits.</li>
+<li><strong>Trial:</strong> full access for a limited time or number of uses.</li>
+<li><strong>Multistep paywall:</strong> several screens that explain value before the price.</li>
+</ul>
+<p>The trade-offs go beyond conversion. Airbridge, citing RevenueCat, reports first-year LTV per payer of $49.30 for hard paywalls against $24.24 for freemium, but refund rates of 5.8% against 3.4%. RevenueCat describes a client whose switch from a hard to a multistep paywall raised LTV per user by 75%, and another whose shift to freemium cut subscriber conversion by over 50%.</p>
+<p>My rule of thumb: an acute problem and a need for cash point to a hard paywall or a short trial. A product built on habit, where value accumulates over weeks, fits freemium, provided the free plan stops short of the full job.</p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>A platform for private tutors had over three hundred signups in about three months and exactly one payer. The founder said the free plan covered what most users needed, and planned to tighten limits and add paid-only features. Limits alone would not help: people first need a real result and some time invested in the product before a limit makes them pay. We rebuilt the flow first: signup, first action, first visible result, limit, payment. New features came later, tied to specific metrics.</p>
+</div>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>A free web tool drew around one and a half thousand unique visitors a day from search and had around fifty paying users, growing by one or two a month. The founder took returning users as proof the product worked. It turned out the free part closed almost every scenario: users could download their work, re-upload it and keep editing for free. We removed that loophole from the free version, described the scenario people pay for, and added analytics before changing the flow further.</p>
+</div>
+<h2 id="where-should-the-paywall-go-before-or-after-the-first-win">Where should the paywall go: before or after the first win?</h2>
+<p>After. Ask for payment once the user has seen the result they came for, and make sure that result is reachable inside the free limits or the trial. A paywall in front of value converts people who already trust you and loses everyone else.</p>
+<p>This is also how I reconcile the trial data above. Longer trials convert better on average because in many categories value takes time to show. The trial should last exactly as long as it takes to reach the first win. In a subscription tracker, value appears right after the first scan, so I suggested three days instead of seven, plus a discount on the first month to speed up the decision. A longer trial would only postpone it.</p>
+<p>Set free limits in actions, such as messages, sessions or documents, rather than in storage or time. One B2B founder offered a free plan with a storage cap that, by his own estimate, a small team would fill in six to twelve months. That means revenue starts in a year at best. A limit on actions lets the user check that the product works, then stops them from running daily work on it for free.</p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>A hiring automation service ran pilots built around showing the process: a handful of candidate dialogues and a few interviews over about two weeks. Clients watched the automation work and did not pay. The team saw the working process as the win, while for the client the win was a list of suitable candidates, and the pilot limits never let them reach it. We removed the caps and let the client close one vacancy end to end within two weeks. Pilot-to-paid conversion grew about 1.7 times. In another product, replacing a feature-based trial with a result-based one roughly doubled conversion, and in a third, moving payment after the first value raised activation severalfold.</p>
+</div>
+<p>For the steps before the paywall, see <a href="/en/blog/user-onboarding-best-practices/">user onboarding best practices</a>.</p>
+<h2 id="how-do-you-raise-paywall-conversion-without-hurting-revenue">How do you raise paywall conversion without hurting revenue?</h2>
+<p>Work on the people who leave without seeing an offer, then on price, and test every change on a share of traffic. Small visual tweaks to the paywall usually move conversion by about one percentage point.</p>
+<p>In one consumer AI service, users got a free result first and saw the paywall only when they tried to continue. Tens of percent downloaded the result and left without seeing any offer. Changes to the paywall itself had given about one point. The larger lever was a soft screen before or after the download: more similar results, a discount, a promo code. Retargeting those users can also work, as long as you count its cost so you do not pay twice for one person.</p>
+<p>The same service had around 73% of users who got a free result and did not pay, while its referral program brought single digits of people. That group is the natural audience for referrals: a discount or extra free generations for inviting friends. It is also worth finding out what share left because of price and what share was simply satisfied.</p>
+<p>Other things that work:</p>
+<ul>
+<li><strong>Abandoned payments.</strong> In one early product, a personal message sent right after a failed checkout got the buyer to pay within fifteen minutes. At small volumes, write to each one.</li>
+<li><strong>Price tests on a share of traffic.</strong> The link between price and conversion is not linear. I have seen a threefold price increase with no drop in conversion. On large traffic, though, a small drop costs a lot, so limit tests to a share of users.</li>
+<li><strong>Package design.</strong> In one service, about 90% of payers chose the same middle package, which tells you where to focus price tests.</li>
+<li><strong>Honest revenue counts.</strong> One product had about a hundred linked cards and about fifty actually paying. Many users pay with virtual cards that have no balance. Count only subscriptions that charge.</li>
+</ul>
+<h2 id="is-conversion-the-right-metric-tie-it-to-unit-economics">Is conversion the right metric? Tie it to unit economics</h2>
+<p>Conversion is an intermediate metric. What decides the business is cost per payer against what the payer brings in, after you include the cost of everyone who never pays.</p>
+<p>Free users cost money, especially in AI products where every request burns tokens. For one B2B service with a free plan and real token costs, I estimated that even the best case of about 10% free-to-paid might not cover them. Calculate what a free user costs you per month and find the conversion rate at which they pay back.</p>
+<p>Revenue alone can mislead too. A team selling token packages for an app builder had happy clients spending tens of thousands of rubles each, yet almost all of it went to the model provider. The more active the client, the more expensive they became. The founder paused that product.</p>
+<p>Traffic channels should be judged the same way. The consumer service above converted organic traffic at half the rate of ads. Free organic traffic costs almost nothing, so any share that pays is profit. The useful metric is cost per payer across the whole marketing mix, with salaries of the people running each channel included. One channel can run at zero if the others cover it.</p>
+<p>For B2B with sales calls, set a conservative customer lifetime. A sales automation service spent tens of thousands of rubles per client on ads, calls and analytics, recovered roughly that amount with a one-off setup fee, and charged a monthly fee several times smaller. With small business customers who churn fast, I count about six months of lifetime, not a year. See <a href="/en/blog/cac-payback-period/">CAC payback period</a> and <a href="/en/blog/good-churn-rate/">good churn rate</a> for the math.</p>
+<h2 id="what-should-an-early-stage-startup-do-when-it-has-too-little">What should an early-stage startup do when it has too little data?</h2>
+<p>With fewer than a few hundred paywall views, a percentage is noise. Instrument the funnel, define who your target user is, and fix the flow you already have before building anything new.</p>
+<p>Much of the early traffic will never pay. One education service had over a million visitors a semester, and by our estimate half to 80% came only to finish their homework. A search-driven web tool attracted engineers, small teams, schoolchildren and hobby writers at once. Find the users who can pay, such as small teams and people who earn money with your product, learn why they came, and build the flow around their scenario.</p>
+<p>A working order of steps:</p>
+<ol>
+<li>Define the value moment in one paragraph: what the user sees that makes the product worth paying for.</li>
+<li>Set the free limit in actions, so the user reaches that moment and then hits the limit.</li>
+<li>Place the paywall right after the moment.</li>
+<li>Add a soft screen for those who leave without paying.</li>
+<li>Test price on a share of traffic.</li>
+<li>Review after a couple of months of data, using <a href="/en/blog/cohort-analysis/">cohort analysis</a> by signup week.</li>
+</ol>
+<p>Resist the urge to add features. One founder planned nine months of development before the first paid version. Another kept choosing between new features, each taking a developer a week or two, without knowing who pays and for what. Start with one simple paid scenario on the traffic you already have, since it lets you test without spending on ads.</p>
+<p>Paywall conversion benchmarks are a useful sanity check, but your own number only makes sense next to its denominator, your target audience and your cost per payer. Put the paywall after the first win, set limits that stop free daily work, and test changes on a share of traffic. Once that flow is in place, a few months of data will tell you more than any vendor median.</p>
+    </div>
+    <section class="faq" id="faq">
+      <h2>FAQ</h2>
+      <div class="faq-item"><h3>What is a good paywall conversion rate?</h3><p>For subscription apps, RevenueCat data shows a median download-to-paid rate of about 2% across all categories, around 11-12% for hard paywalls and around 2% for freemium. For your product, a good rate is one where payers cover the cost of acquiring and serving all users, including free ones.</p></div>
+      <div class="faq-item"><h3>What is the average hard paywall conversion rate?</h3><p>RevenueCat&#39;s State of Subscription Apps puts the median hard paywall download-to-paid conversion at 10.7% in the 2026 edition. Airbridge cites 12.1% from the 2025 edition, with the top decile near 39%.</p></div>
+      <div class="faq-item"><h3>Hard paywall vs freemium: which converts better?</h3><p>A hard paywall converts about five times more downloads into payers and earns more per payer, but it shrinks the top of the funnel and has a higher refund rate. Freemium fits products built on habit, where people need time before they see value.</p></div>
+      <div class="faq-item"><h3>How do you calculate paywall conversion rate?</h3><p>Divide the number of payers by the number of users in your chosen denominator over the same period, usually paywall views or installs. Always state the denominator, because the same product can show rates that differ several times over depending on it.</p></div>
+      <div class="faq-item"><h3>How can you improve paywall conversion rate?</h3><p>Place the paywall after the user&#39;s first real result, set free limits in actions rather than storage or time, show a soft offer to people who leave without paying, and test price on a share of traffic. Judge every change by cost per payer as well as conversion.</p></div>
+    </section>
+    <aside class="cta">
+      <div>
+        <div class="cta-title">Growth stalled and you can't see why?</div>
+        <p>Free 30-minute diagnostic: we look at your metrics, find the bottleneck and give you a couple of ideas to try right away. What you do next is always your call.</p>
+      </div>
+      <a class="btn" href="https://calendly.com/v-s-golubev/marketfit14" target="_blank" rel="noopener" data-goal="consult">Book a free diagnostic</a>
+    </aside>
+    <section class="author-box">
+      <div class="author-name"><a href="https://www.linkedin.com/in/victor-golubev-7610a058/" rel="author">Victor Golubev</a></div>
+      <div class="author-role">Founder of getmarket.fit, product consultant</div>
+      <p>I help startups with first users find what blocks the next stage of growth: positioning, conversion, retention or monetization. Over two years I have worked with 50+ startups: SaaS, marketplaces, subscription apps, EdTech and AI products. Before that I led the test launch of new verticals at inDrive.</p>
+    </section>
+  </article>
+  <section class="related">
+    <h2>Read next</h2>
+    <div class="grid">      <article class="card">
+        <div class="kicker">Answer · Monetization</div>
+        <h3><a href="/en/blog/freemium-conversion-rate/">Freemium Conversion Rate: Benchmarks and What&#39;s Good</a></h3>
+        <p>For self-serve freemium SaaS, a free-to-paid conversion rate of 3-5% within six months is good and 6-8% is great. With sales assistance, 5-7% is good and 10-15% great. About a fifth of freemium products convert below 2.5%. Judge your rate against free user costs and your target segment, since a benchmark alone is not a goal.</p>
+      </article>      <article class="card">
+        <div class="kicker">Answer · Monetization</div>
+        <h3><a href="/en/blog/cac-payback-period/">CAC Payback Period: Formula, Benchmarks for SaaS</a></h3>
+        <p>CAC payback period is the number of months of gross-margin revenue a customer must generate to repay what you spent acquiring them. The formula is CAC divided by monthly ARPA times gross margin. For B2B SaaS, the Aleph x Benchmarkit 2026 median is 16 months. Early startups with small-business customers should aim well under 12.</p>
+      </article>      <article class="card">
+        <div class="kicker">Guide · Activation and onboarding</div>
+        <h3><a href="/en/blog/user-onboarding-best-practices/">User Onboarding Best Practices: Checklist for Startups</a></h3>
+        <p>User onboarding best practices start with defining the first win, the concrete result a new user came for, and leading them to it in the first session. Remove every field, permission and step that does not serve that win. Set clear trial rules for B2B teams, and track each funnel step so you can see where people drop.</p>
+      </article>      <article class="card">
+        <div class="kicker">Answer · Conversion and positioning</div>
+        <h3><a href="/en/blog/landing-page-conversion-rate/">Landing Page Conversion Rate: Formula and Benchmarks</a></h3>
+        <p>Landing page conversion rate is conversions divided by unique visitors, times 100. Unbounce puts the median across about 41,000 pages at 6.6% and the SaaS median at 3.8%. Use benchmarks only as a sanity check. A free signup page at 10% and a paid page at 1% can both be healthy if the cost per paying customer works.</p>
+      </article>    </div>
+  </section>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>© 2026 getmarket.fit, product consulting for startups</div>
+    <nav aria-label="Footer links">
+      <a href="/en/">Home</a> · <a href="https://t.me/vsgol">Telegram</a> · <a href="https://www.linkedin.com/in/victor-golubev-7610a058/">LinkedIn</a>    </nav>
+  </div>
+</footer><script>
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var g=a.getAttribute('data-goal')||(a.href.indexOf('https://mcp.getmarket.fit/')===0?'mcp':null);if(!g)return;
+ym(114067698,'reachGoal',g);gtag('event',g,{page_path:location.pathname});});
+var sent=false;window.addEventListener('scroll',function(){if(sent)return;var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>0.75){sent=true;
+ym(114067698,'reachGoal','read75');gtag('event','read75');}},{passive:true});
+</script>
+<script>(function(){var L='victor-golubev-oo5q5w/diagnostika',U='https://cal.com/'+L,on=false;function load(){if(on)return;on=true;(function(C,A,I){var p=function(a,ar){a.q.push(ar)},d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal,ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===I){var api=function(){p(api,arguments)},ns=ar[1];api.q=api.q||[];if(typeof ns==="string"){cal.ns[ns]=cal.ns[ns]||api;p(cal.ns[ns],ar);p(cal,["initNamespace",ns])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");Cal("init","diag",{origin:"https://app.cal.com"});Cal.ns.diag("ui",{theme:"light",hideEventTypeDetails:false,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#415AFE","cal-brand-emphasis":"#2C41E8","cal-brand-text":"#FFFFFF","cal-text-emphasis":"#111214"}}});Cal.ns.diag("on",{action:"bookingSuccessfulV2",callback:function(){try{ym(114067698,'reachGoal','cal_booking')}catch(e){}}})}window.gmfBook=function(){load();Cal.ns.diag('modal',{calLink:L,config:{layout:'month_view'}})};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.href&&a.href.indexOf(U)===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();window.gmfBook()}});window.addEventListener('load',function(){setTimeout(load,1500)});})();</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.nav details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.nav details[open]').forEach(function(d){d.removeAttribute('open')})});</script>
+</body>
+</html>
