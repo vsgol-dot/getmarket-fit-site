@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAC LTV ROAS meaning: что это, формулы и связь</title>
+<meta name="description" content="CAC, LTV, ROAS и ROMI простыми словами: расшифровка, формулы, пример расчёта, нормы и разница между метриками. Что считать стартапу первым.">
+<link rel="canonical" href="https://getmarket.fit/blog/cac-ltv-roas-meaning/"><meta property="og:site_name" content="getmarket.fit">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CAC LTV ROAS meaning: что это, формулы и связь">
+<meta property="og:description" content="CAC, LTV, ROAS и ROMI простыми словами: расшифровка, формулы, пример расчёта, нормы и разница между метриками. Что считать стартапу первым.">
+<meta property="og:url" content="https://getmarket.fit/blog/cac-ltv-roas-meaning/"><meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-23">
+<meta property="article:author" content="https://getmarket.fit/about/victor-golubev/">
+<link rel="alternate" type="text/markdown" href="/blog/cac-ltv-roas-meaning/index.md">
+<meta property="og:image" content="https://getmarket.fit/blog/img/cac-ltv-roas-meaning.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Реклама не спасёт экономику, которая не сходится на одном клиенте по марже"><meta name="yandex-verification" content="3e13cbe8ddd20a41"><link rel="preload" href="/blog/static/fonts/geologica-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/blog/static/fonts/literata-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/static/blog.css?v=abeadadbfe">
+<link rel="alternate" type="application/rss+xml" title="Блог getmarket.fit" href="/blog/feed.xml"><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://getmarket.fit/#org",
+   "name": "getmarket.fit",
+   "url": "https://getmarket.fit/",
+   "description": "Продуктовый консалтинг для стартапов с первой выручкой: находим, где теряются пользователи и платежи, и собираем план действий.",
+   "logo": "https://getmarket.fit/blog/static/logo.png",
+   "sameAs": [
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://getmarket.fit/about/victor-golubev/#person",
+   "name": "Виктор Голубев",
+   "jobTitle": "Основатель getmarket.fit, продуктовый консультант",
+   "url": "https://getmarket.fit/about/victor-golubev/",
+   "worksFor": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/victor-golubev-7610a058/",
+    "https://t.me/vsgol",
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Блог",
+     "item": "https://getmarket.fit/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Монетизация",
+     "item": "https://getmarket.fit/blog/tema/monetization/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "CAC LTV ROAS meaning: что это, формулы и связь",
+     "item": "https://getmarket.fit/blog/cac-ltv-roas-meaning/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://getmarket.fit/blog/cac-ltv-roas-meaning/#article",
+   "mainEntityOfPage": "https://getmarket.fit/blog/cac-ltv-roas-meaning/",
+   "url": "https://getmarket.fit/blog/cac-ltv-roas-meaning/",
+   "headline": "CAC LTV ROAS meaning: что это, формулы и связь",
+   "description": "CAC, LTV, ROAS и ROMI простыми словами: расшифровка, формулы, пример расчёта, нормы и разница между метриками. Что считать стартапу первым.",
+   "abstract": "CAC - стоимость привлечения одного платящего клиента: все расходы на привлечение, делённые на число новых клиентов. LTV - маржа, которую клиент приносит за всё время. ROAS - выручка на рубль рекламы, ROMI - прибыль на рубль маркетинга с учётом маржи. Здоровый ориентир LTV:CAC около 3:1, а срок окупаемости CAC лучше держать в пределах 6-12 месяцев.",
+   "inLanguage": "ru-RU",
+   "datePublished": "2026-12-23",
+   "dateModified": "2026-12-23",
+   "author": {
+    "@id": "https://getmarket.fit/about/victor-golubev/#person"
+   },
+   "publisher": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "wordCount": 2170,
+   "image": "https://getmarket.fit/blog/img/cac-ltv-roas-meaning.png",
+   "keywords": "cac ltv roas meaning"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Что такое CAC, LTV и ROMI простыми словами?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "CAC - сколько стоит привлечь одного платящего клиента. LTV - сколько маржи этот клиент принесёт за всё время, пока платит. ROMI - сколько прибыли сверх вложенного вернули маркетинговые расходы с учётом себестоимости."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Чем ROAS отличается от ROMI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ROAS делит выручку от рекламы на расходы на рекламу и не учитывает себестоимость. ROMI считается по маржинальной прибыли, поэтому показывает, заработали вы на маркетинге или потеряли. При низкой марже высокий ROAS может давать отрицательный ROMI."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Какое соотношение LTV к CAC считается хорошим?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Общий ориентир - около 3:1, для SaaS это минимум. Соотношение 2:1 и ниже близко к безубыточности, а 8:1 и выше часто означает, что компания недовкладывает в рост."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Как посчитать CAC для SaaS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Сложите все расходы на привлечение за период: рекламу, зарплаты маркетологов и продажников, инструменты, подрядчиков, себестоимость бесплатных пользователей. Разделите сумму на число новых платящих клиентов за тот же период."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Что такое ДРР и как он связан с ROAS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ДРР - доля рекламных расходов в выручке: расходы на рекламу, делённые на выручку от неё. Это обратная величина к ROAS: ROAS 400% соответствует ДРР 25%."
+     }
+    }
+   ]
+  }
+ ]
+}</script><script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114067698,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DCLWKHR7FQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DCLWKHR7FQ');</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/"><span class="logo-get">get</span>marketfit</a>
+    <div class="nav">
+      <nav class="nav-links" aria-label="Разделы">
+        <a href="/blog/">Блог</a>
+        <details class="dd"><summary>Инструменты</summary>
+          <div class="menu"><a href="/instrumenty/kalkulyator-yunit-ekonomiki/">Калькулятор юнит-экономики</a><a href="/instrumenty/kalkulyator-tochki-bezubytochnosti/">Калькулятор безубыточности</a><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a><div class="sep"></div><a href="/normy/">Нормы метрик</a><a href="/instrumenty/">Все инструменты и шаблоны</a></div>
+        </details>
+      </nav>
+      <a class="btn btn-sm" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Экспресс-диагностика</a>
+      <details class="burger"><summary aria-label="Меню"><span></span></summary>
+        <div class="menu"><a class="menu-cta" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Экспресс-диагностика</a><a href="/blog/">Блог</a><div class="sep"></div><a href="/instrumenty/">Инструменты и шаблоны</a><a href="/normy/">Нормы метрик</a><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a></div>
+      </details>
+    </div>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Хлебные крошки">
+<a href="/blog/">Блог</a><span aria-hidden="true"> / </span><a href="/blog/tema/monetization/">Монетизация</a><span aria-hidden="true"> / </span><span aria-current="page">CAC LTV ROAS meaning: что это, формулы и связь</span></nav>
+
+  <article class="post">
+    <header class="post-head">
+      <div class="kicker">Ответ · <a href="/blog/tema/monetization/">Монетизация</a></div>
+      <h1>CAC LTV ROAS meaning: что это, формулы и связь</h1>
+      <div class="byline">
+        <a href="/about/victor-golubev/" rel="author">Виктор Голубев</a>
+        <span>· Опубликовано <time datetime="2026-12-23">23 декабря 2026</time></span>
+        <span>· 13 мин чтения</span>
+      </div>
+    </header>
+    <section class="tldr" aria-label="Коротко">
+      <div class="tldr-label">Коротко</div>
+      <p>CAC - стоимость привлечения одного платящего клиента: все расходы на привлечение, делённые на число новых клиентов. LTV - маржа, которую клиент приносит за всё время. ROAS - выручка на рубль рекламы, ROMI - прибыль на рубль маркетинга с учётом маржи. Здоровый ориентир LTV:CAC около 3:1, а срок окупаемости CAC лучше держать в пределах 6-12 месяцев.</p>
+    </section>
+<figure class="post-chart"><img src="/blog/img/cac-ltv-roas-meaning.png" alt="Реклама не спасёт экономику, которая не сходится на одном клиенте по марже" width="1200" height="630" loading="eager"></figure>    <details class="toc" open>
+      <summary>Содержание</summary>
+      <ol><li><a href="#cac-ltv-roas-romi-chto-eto-takoe-prostymi-slovami">CAC, LTV, ROAS, ROMI: что это такое простыми словами?</a></li><li><a href="#kak-schitat-cac-i-chto-v-nego-vhodit">Как считать CAC и что в него входит?</a></li><li><a href="#kak-schitat-ltv-esli-istorii-ottoka-esche-net">Как считать LTV, если истории оттока ещё нет?</a></li><li><a href="#chto-takoe-roas-i-chem-on-otlichaetsya-ot-romi">Что такое ROAS и чем он отличается от ROMI?</a></li><li><a href="#kakoe-sootnoshenie-ltv-cac-schitat-normalnym">Какое соотношение LTV:CAC считать нормальным?</a></li><li><a href="#kakuyu-metriku-schitat-startapu-s-pervoy-vyruchkoy-v-pervuyu">Какую метрику считать стартапу с первой выручкой в первую очередь?</a></li><li><a href="#kakie-oshibki-chasche-vsego-delayut-pri-raschete-etih-metrik">Какие ошибки чаще всего делают при расчёте этих метрик?</a></li><li><a href="#faq">Частые вопросы</a></li></ol>
+    </details>
+    <div class="prose">
+      <h2 id="cac-ltv-roas-romi-chto-eto-takoe-prostymi-slovami">CAC, LTV, ROAS, ROMI: что это такое простыми словами?</h2>
+<p>CAC - сколько стоит привлечь одного платящего клиента. LTV - сколько маржи клиент принесёт за всё время, пока платит. ROAS - сколько выручки приносит каждый рубль рекламы. ROMI - сколько прибыли сверх вложенного возвращают маркетинговые расходы с учётом себестоимости.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Расшифровка</th>
+<th>Формула</th>
+<th>На какой вопрос отвечает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAC</td>
+<td>Customer Acquisition Cost, стоимость привлечения клиента</td>
+<td>расходы на привлечение / новые платящие клиенты</td>
+<td>Сколько я плачу за одного клиента?</td>
+</tr>
+<tr>
+<td>LTV</td>
+<td>Lifetime Value, пожизненная ценность клиента</td>
+<td>маржа с покупки × число покупок; для подписки ARPU × маржа / отток</td>
+<td>Сколько клиент заработает мне за всё время?</td>
+</tr>
+<tr>
+<td>ROAS</td>
+<td>Return on Ad Spend, выручка на рубль рекламы</td>
+<td>выручка от рекламы / расходы на рекламу × 100%</td>
+<td>Сколько выручки приносит реклама?</td>
+</tr>
+<tr>
+<td>ROMI</td>
+<td>Return on Marketing Investment, возврат маркетинговых инвестиций</td>
+<td>(маржинальная прибыль - маркетинговые расходы) / маркетинговые расходы × 100%</td>
+<td>Заработал ли я на маркетинге?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Аббревиатуры пишут латиницей и обычно читают по буквам: си-эй-си, эл-ти-ви. ROAS и ROMI чаще читают как слова: роас и роми.</p>
+<p>Метрики работают парами. CAC и LTV отвечают, окупается ли клиент. ROAS и ROMI отвечают, окупается ли конкретная реклама. Вместе это ядро юнит-экономики, подробнее о ней в статье <a href="/blog/yunit-ekonomika-produkta/">юнит-экономика продукта</a>.</p>
+<h2 id="kak-schitat-cac-i-chto-v-nego-vhodit">Как считать CAC и что в него входит?</h2>
+<p>CAC равен всем расходам на привлечение за период, делённым на число новых платящих клиентов за тот же период. В расходы входит всё, без чего этот клиент бы не пришёл.</p>
+<p>Что включать:</p>
+<ul>
+<li>рекламный бюджет во всех каналах;</li>
+<li>зарплаты маркетологов, продажников, контекстолога, SMM-специалиста;</li>
+<li>инструменты: CRM, сервисы рассылок, аналитику;</li>
+<li>подрядчиков, агентства, партнёрские выплаты;</li>
+<li>мероприятия и стенды;</li>
+<li>себестоимость бесплатных пользователей и триалов.</li>
+</ul>
+<p>Делить нужно на платящих клиентов. Регистрация бизнесу денег не приносит, поэтому CAC по регистрациям выглядит красиво и ничего не говорит об окупаемости.</p>
+<p>Отдельно про бесплатных пользователей. У них есть себестоимость: серверы, поддержка, ИИ-токены. Если на одного платящего приходится несколько сотен бесплатных, их стоимость входит в цену этого платящего. Я видел проект, где из трёхсот с лишним бесплатных платил один, и бюджет на рекламу задавали на глаз, на неделю или месяц вперёд.</p>
+<p>Для B2B SaaS формула та же, просто доля зарплат в ней обычно больше рекламы. Именно здесь CAC чаще всего занижают.</p>
+<div class="admonition practice">
+<p class="admonition-title">Из практики getmarket.fit</p>
+<p>ИИ-сервис для отделов продаж привлекал клиентов через платную рекламу, а основатель сам обзванивал каждый лид. В его расчётах CAC был около 10 тыс. рублей: столько уходило на рекламу на одного клиента. Для масштабирования он планировал нанять менеджера и аналитика. Когда мы добавили их зарплаты, полная стоимость привлечения вышла около 40 тыс., в четыре раза выше. При подписке в несколько тысяч в месяц это меняло всю картину. Решили считать полный CAC и искать, где звонки можно заменить самообслуживанием, а менеджера оставить только там, где без него сделка не закрывается.</p>
+</div>
+<h2 id="kak-schitat-ltv-esli-istorii-ottoka-esche-net">Как считать LTV, если истории оттока ещё нет?</h2>
+<p>Возьмите консервативный срок жизни клиента, например полгода, и считайте по марже. Когда накопятся когорты, замените допущение реальным оттоком.</p>
+<p>Две базовые формулы:</p>
+<ul>
+<li>разовые покупки: LTV = средняя маржа с покупки × число покупок за срок жизни;</li>
+<li>подписка: LTV = ARPU × маржа / месячный отток (churn).</li>
+</ul>
+<p>ARPU - средняя выручка на клиента в месяц. Отток - доля клиентов, которые ушли за месяц. Обратная к нему величина, удержание (retention), показывает, сколько клиентов осталось.</p>
+<p>Условный пример. Подписка 3000 рублей в месяц, маржа 80%, отток 8% в месяц. LTV = 3000 × 0,8 / 0,08 = 30 000 рублей. Если забыть про маржу, получится 37 500, и вы переоцените клиента на четверть.</p>
+<p>Считать по марже важно, потому что часть выручки вам не принадлежит. Эквайринг, комиссия платформы, ручная работа и особенно ИИ-токены растут вместе с использованием. У самых активных клиентов они бывают выше чека.</p>
+<p>Когда данных об оттоке нет, срок жизни берите с запасом вниз. В малом бизнесе клиенты уходят быстро, годовые договоры привычны в основном в классическом B2B. Если клиент платит за год вперёд, двенадцать месяцев уже оплачены, и для расчёта это надёжная база. Уточнять срок жизни помогает <a href="/blog/kogortnyj-analiz/">когортный анализ</a>, а посчитать варианты быстро можно в <a href="/blog/kalkulyator-ltv/">калькуляторе LTV</a>.</p>
+<div class="admonition practice">
+<p class="admonition-title">Из практики getmarket.fit</p>
+<p>Тот же ИИ-сервис для отделов продаж закладывал жизнь клиента на год и больше и под это хотел привлекать инвестиции. Клиент платил разово около 35 тыс. за настройку и затем 6-8 тыс. в месяц. Мы пересчитали на полгода: выходило около 75 тыс. выручки против 40 тыс. полного CAC. Это плюс, но тонкий, посчитанный по выручке до вычета себестоимости, и всё время роста компания живёт в минусе. Вывод был такой: брать консервативный срок и снижать стоимость привлечения, а год жизни считать бонусом.</p>
+</div>
+<div class="admonition practice">
+<p class="admonition-title">Из практики getmarket.fit</p>
+<p>Команда ИИ-сервиса для сборки цифровых продуктов продавала пакеты токенов сторонней модели. Были платежи и несколько довольных активных клиентов, которые тратили от 20 до 80 тыс. рублей. Выглядело как рост, но почти вся выручка уходила поставщику модели. LTV по выручке впечатлял, по марже был около нуля, а самые вовлечённые клиенты обходились дороже всех. Основатель приостановил этот продукт и сузил фокус.</p>
+</div>
+<h2 id="chto-takoe-roas-i-chem-on-otlichaetsya-ot-romi">Что такое ROAS и чем он отличается от ROMI?</h2>
+<p>ROAS показывает, сколько выручки принёс рубль рекламы. ROMI показывает, сколько прибыли он принёс после вычета себестоимости и самих расходов.</p>
+<p>ROAS = выручка от рекламы / расходы на рекламу × 100%. Рядом с ним часто считают ДРР, долю рекламных расходов: расходы, делённые на выручку. Как отмечают в разборе на Sostav, ДРР = 1 / ROAS. ROAS 400% соответствует ДРР 25%.</p>
+<p>Почему высокий ROAS не гарантирует прибыль, видно на цифрах:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Показатель</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Расходы на рекламу</td>
+<td>100 000 ₽</td>
+</tr>
+<tr>
+<td>Выручка с рекламы</td>
+<td>300 000 ₽</td>
+</tr>
+<tr>
+<td>ROAS</td>
+<td>300%</td>
+</tr>
+<tr>
+<td>ДРР</td>
+<td>33%</td>
+</tr>
+<tr>
+<td>Маржа</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>Маржинальная прибыль</td>
+<td>90 000 ₽</td>
+</tr>
+<tr>
+<td>ROMI</td>
+<td>-10%</td>
+</tr>
+</tbody>
+</table></div>
+<p>ROAS 300% выглядит хорошо, а каждый рубль рекламы потерял 10 копеек. Тот же ROAS у SaaS с маржой 80% дал бы ROMI 140%.</p>
+<p>Отсюда полезное правило: точка безубыточности по ROAS равна 1 / маржа. При марже 30% нужен ROAS выше 333%, при марже 50% выше 200%, при 80% хватит 125%. Сравнивайте ROAS с этим порогом, а не с чужими бенчмарками.</p>
+<p>У ROAS есть ещё одно ограничение: он обычно учитывает выручку первой покупки. Для подписки и повторных продаж честнее сравнивать CAC с LTV.</p>
+<div class="admonition practice">
+<p class="admonition-title">Из практики getmarket.fit</p>
+<p>Онлайн-сервис в сфере здоровья продавал комплексную проверку, одну из самых трудно продаваемых услуг: маркетологи клиник её не любят продвигать. Для клиник это входная точка, дальше идут повторные услуги, а у сервиса касание одно. Зато маржа была высокая, около половины чека. Это значит, что безубыточный ROAS около 200% и дорогие лиды допустимы. Решили начать с небольшого бюджета в поиске и смотреть по цифрам, отбивается ли канал.</p>
+</div>
+<h2 id="kakoe-sootnoshenie-ltv-cac-schitat-normalnym">Какое соотношение LTV:CAC считать нормальным?</h2>
+<p>Ориентир - около 3:1: клиент приносит маржи втрое больше, чем стоит его привлечение. Ниже 2:1 бизнес почти не зарабатывает, выше 8:1 вы, скорее всего, недовкладываете в рост.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>LTV:CAC</th>
+<th>Что это значит</th>
+<th>Что делать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ниже 1:1</td>
+<td>каждый клиент в убыток</td>
+<td>остановить платное привлечение, чинить цену и маржу</td>
+</tr>
+<tr>
+<td>1:1-2:1</td>
+<td>около безубыточности</td>
+<td>не масштабировать, снижать CAC или растить LTV</td>
+</tr>
+<tr>
+<td>около 3:1</td>
+<td>здоровая экономика</td>
+<td>масштабировать рабочие каналы</td>
+</tr>
+<tr>
+<td>4:1-7:1</td>
+<td>есть запас</td>
+<td>тратить смелее, тестировать новые каналы</td>
+</tr>
+<tr>
+<td>8:1 и выше</td>
+<td>возможно недоинвестирование</td>
+<td>наращивать бюджет и искать новые каналы</td>
+</tr>
+</tbody>
+</table></div>
+<p>По данным блога Shopify, для SaaS 3:1 считается минимумом, для e-commerce ориентир 3:1-4:1, а в их FAQ допускается и 2:1. Там же: 2:1 и ниже близко к безубыточности, 8:1 и выше может означать недоинвестирование в маркетинг.</p>
+<p>Второй ориентир - срок окупаемости CAC (payback): CAC, делённый на маржу клиента в месяц. В условном примере выше это 15 000 / (3000 × 0,8) ≈ 6 месяцев. В разборе на Sostav предлагают правило: до 6 месяцев можно масштабировать, больше 12 сначала нужно чинить экономику.</p>
+<p>Payback важен даже при хорошем LTV. Я разбирал сервис, куда клиент возвращается раз в полгода-год: привлечение стоило около 10 тыс., а первый заход приносил около 2 тыс. Даже если за жизнь клиент окупится, в первый заход возвращается примерно пятая часть вложений, деньги замораживаются, и при росте легко уйти в долги.</p>
+<p>Самый быстрый способ сократить окупаемость - годовая предоплата. Вы получаете деньги за год вперёд и окупаете привлечение сразу, даже если часть клиентов через год уйдёт. Подробный разбор норм и расчёта на старте есть в статье <a href="/blog/ltv-cac/">LTV CAC</a>.</p>
+<div class="admonition practice">
+<p class="admonition-title">Из практики getmarket.fit</p>
+<p>B2B-сервис для отделов продаж стоил около 5 тыс. рублей в месяц. Основатель считал, что SaaS должен быть дешёвым, а клиенты всё сделают сами, и всё равно сомневался, не завышена ли цена. На деле клиентам нужна была работа под ключ, и он делал часть её вручную. При таком чеке дорогие каналы не окупаются, а внедрение съедает маржу. Мы сели считать юнит-экономику и обсудили годовую предоплату и тарифы по числу использований вместо единой подписки.</p>
+</div>
+<h2 id="kakuyu-metriku-schitat-startapu-s-pervoy-vyruchkoy-v-pervuyu">Какую метрику считать стартапу с первой выручкой в первую очередь?</h2>
+<p>Начните с допустимой цены привлечения платящего клиента: сколько вы можете за него заплатить и не уйти в минус. Дальше фактический CAC по каналам, срок окупаемости и только потом LTV по когортам.</p>
+<p>Порядок, который я рекомендую:</p>
+<ol>
+<li>Допустимый CAC. Возьмите маржу клиента за консервативный срок, например полгода, и разделите на 3, если ориентируетесь на 3:1.</li>
+<li>Фактический CAC по каждому каналу, с зарплатами и инструментами.</li>
+<li>Срок окупаемости CAC.</li>
+<li>LTV по когортам, когда накопится 3-6 месяцев данных.</li>
+<li>ROAS и ROMI по кампаниям, когда платная реклама стала регулярной.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Вопрос</th>
+<th>Когда смотреть</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Допустимый CAC</td>
+<td>Сколько я могу платить за клиента?</td>
+<td>до первого рубля в рекламе</td>
+</tr>
+<tr>
+<td>CAC</td>
+<td>Сколько я плачу сейчас?</td>
+<td>с первых платящих, ежемесячно</td>
+</tr>
+<tr>
+<td>Payback</td>
+<td>Через сколько месяцев вернутся деньги?</td>
+<td>с первых платящих</td>
+</tr>
+<tr>
+<td>LTV</td>
+<td>Сколько клиент приносит за жизнь?</td>
+<td>когда есть 3-6 месяцев когорт</td>
+</tr>
+<tr>
+<td>ROAS / ДРР</td>
+<td>Эффективна ли конкретная кампания?</td>
+<td>при регулярной платной рекламе</td>
+</tr>
+<tr>
+<td>ROMI</td>
+<td>Заработали ли мы на маркетинге?</td>
+<td>при регулярной платной рекламе, по марже</td>
+</tr>
+</tbody>
+</table></div>
+<p>Данных на старте мало, и это нормально. Считайте на допущениях: себестоимость, затраты на привлечение, стоимость продажи. Это живой документ, который вы уточняете каждый месяц. Источники продаж можно собирать вручную: спросите клиента, откуда он узнал о продукте, и запишите в таблицу.</p>
+<p>Я видел это десятки раз: команда тестирует рекламу, партнёрства и офлайн-стенды, а модели нет и метки источников не передаются. В такой ситуации непонятно, какой канал работает и сколько месяцев клиент должен прожить, чтобы окупиться. Базовая модель на допущениях собирается примерно за неделю.</p>
+<div class="admonition practice">
+<p class="admonition-title">Из практики getmarket.fit</p>
+<p>ИИ-сервис для массового потребителя с выручкой порядка миллиона рублей в месяц беспокоился, что органика конвертирует в оплату вдвое хуже рекламы: 2-4% против 5-7%. Основатель объяснял это нецелевыми страницами под популярные запросы. Но такой трафик почти ничего не стоит, и любой процент оплаты с него в плюс, поэтому конверсия для него неподходящая метрика. Перешли к цене платящего по всему миксу каналов, включая зарплаты тех, кто их ведёт. Допустимая цена была 350-400 ₽, фактическая в контекстной рекламе около 360-370 ₽. Новые каналы, например закупки в тематических сообществах, стали проверять против этой же планки: цена размещения, охват, доля кликов, конверсия.</p>
+</div>
+<p>Главное правило этого этапа: не масштабировать трафик, пока экономика одного клиента не сходится. Больше бюджета при отрицательной марже просто быстрее сжигает деньги.</p>
+<h2 id="kakie-oshibki-chasche-vsego-delayut-pri-raschete-etih-metrik">Какие ошибки чаще всего делают при расчёте этих метрик?</h2>
+<p>Главная ошибка - считать выручку вместо маржи. Следом идут забытые бесплатные пользователи, неживые подписки в выручке и усреднение каналов.</p>
+<h3 id="vyruchka-vmesto-marzhi">Выручка вместо маржи</h3>
+<p>LTV и ROAS по выручке завышают окупаемость, иногда в разы. Особенно опасно, когда переменные затраты растут с использованием: токены, обработка файлов, поддержка. В одном корпоративном ИИ-сервисе маржа держалась только на лимитах пакета, и активный клиент мог быстро съесть всю выручку.</p>
+<h3 id="besplatnye-polzovateli-bez-sebestoimosti">Бесплатные пользователи без себестоимости</h3>
+<p>Бесплатный тариф стоит денег. Если у продукта есть расходы на токены, а конверсия бесплатных в платные в лучшем случае около 10%, экономика может не сойтись. Если бесплатным пользуются и не платят, лимиты слишком мягкие. Как подбирать лимиты, разбираем в статье про <a href="/blog/freemium-model/">freemium модель</a>.</p>
+<h3 id="neotpisavshiesya-kak-vyruchka">Неотписавшиеся как выручка</h3>
+<div class="admonition practice">
+<p class="admonition-title">Из практики getmarket.fit</p>
+<p>В веб-сервисе для небольших команд карту привязали около 100 человек, а реально платили около 50. У остальных списания не проходили: система пыталась около двух недель и останавливалась. Основатель считал их потенциальной выручкой, раз они не отписались. Многие используют виртуальные карты с нулевым балансом как раз для того, чтобы платёж не прошёл. Договорились считать только активные подписки и работать над реальной конверсией в оплату: кому продукт нужен, тот сам решит вопрос с картой.</p>
+</div>
+<h3 id="usrednenie-kanalov">Усреднение каналов</h3>
+<p>Средний CAC скрывает убыточный канал. Часть каналов может работать в ноль, если остальные компенсируют, но это должно быть осознанным решением, видимым в таблице по каналам.</p>
+<h3 id="razovaya-pokupka-s-malenkoy-marzhoy">Разовая покупка с маленькой маржой</h3>
+<p>Маркетплейс цифровых товаров радовался конверсии около 10%. При чеке около 500 рублей и комиссии 20% с клиента оставалось около 100 рублей, а покупки были в основном разовыми. Для платного привлечения этого мало: нужны повторные покупки или свои товары с большей маржой.</p>
+<p>Короткий чек-лист перед запуском рекламы:</p>
+<ul>
+<li>посчитана маржа с клиента с учётом токенов, комиссий и ручной работы;</li>
+<li>известен допустимый CAC;</li>
+<li>в CAC входят зарплаты и себестоимость бесплатных пользователей;</li>
+<li>платящими считаются только те, с кого реально списались деньги;</li>
+<li>источник каждого платящего записан, хотя бы вручную;</li>
+<li>понятен порог безубыточности по ROAS: 1 / маржа.</li>
+</ul>
+<p>Все четыре метрики описывают одно: окупаются ли клиент и реклама. Начинайте с допустимой цены платящего и полного CAC, считайте всё по марже и на консервативном сроке жизни, а LTV и ROMI уточняйте, когда появятся когорты. Если экономика одного клиента сходится хотя бы на бумаге с запасом, можно масштабировать трафик. Если нет, чинить нужно цену, маржу или модель оплаты, и никакой рекламный бюджет это не заменит.</p>
+    </div>
+    <section class="faq" id="faq">
+      <h2>Частые вопросы</h2>
+      <div class="faq-item"><h3>Что такое CAC, LTV и ROMI простыми словами?</h3><p>CAC - сколько стоит привлечь одного платящего клиента. LTV - сколько маржи этот клиент принесёт за всё время, пока платит. ROMI - сколько прибыли сверх вложенного вернули маркетинговые расходы с учётом себестоимости.</p></div>
+      <div class="faq-item"><h3>Чем ROAS отличается от ROMI?</h3><p>ROAS делит выручку от рекламы на расходы на рекламу и не учитывает себестоимость. ROMI считается по маржинальной прибыли, поэтому показывает, заработали вы на маркетинге или потеряли. При низкой марже высокий ROAS может давать отрицательный ROMI.</p></div>
+      <div class="faq-item"><h3>Какое соотношение LTV к CAC считается хорошим?</h3><p>Общий ориентир - около 3:1, для SaaS это минимум. Соотношение 2:1 и ниже близко к безубыточности, а 8:1 и выше часто означает, что компания недовкладывает в рост.</p></div>
+      <div class="faq-item"><h3>Как посчитать CAC для SaaS?</h3><p>Сложите все расходы на привлечение за период: рекламу, зарплаты маркетологов и продажников, инструменты, подрядчиков, себестоимость бесплатных пользователей. Разделите сумму на число новых платящих клиентов за тот же период.</p></div>
+      <div class="faq-item"><h3>Что такое ДРР и как он связан с ROAS?</h3><p>ДРР - доля рекламных расходов в выручке: расходы на рекламу, делённые на выручку от неё. Это обратная величина к ROAS: ROAS 400% соответствует ДРР 25%.</p></div>
+    </section>
+    <aside class="cta">
+  <div>
+    <div class="cta-title">Не растёт и непонятно почему?</div>
+    <p>Бесплатно, 30 минут: обсуждаем ваши метрики, находим узкое место и сразу даём пару идей, что можно изменить. Решение о продолжении всегда ваше.</p>
+  </div>
+  <a class="btn" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Записаться на экспресс-диагностику</a>
+</aside>
+
+    <section class="author-box">
+      <div class="author-name"><a href="/about/victor-golubev/" rel="author">Виктор Голубев</a></div>
+      <div class="author-role">Основатель getmarket.fit, продуктовый консультант</div>
+      <p>Помогаю стартапам с первыми пользователями понять, что мешает следующему этапу роста: позиционирование, конверсия, удержание или монетизация. За два года работал с 50+ стартапами: SaaS, маркетплейсы, подписочные сервисы, EdTech и ИИ-продукты.</p>
+    </section>
+  </article>
+  <section class="related">
+    <h2>Читать дальше</h2>
+    <div class="grid"><article class="card">
+  <div class="kicker">Ответ · Монетизация</div>
+  <h3><a href="/blog/ltv-cac/">LTV CAC: формулы, норма 3:1 и расчёт на старте</a></h3>
+  <p>LTV - валовая прибыль, которую клиент приносит за всё время с вами, CAC - полная стоимость его привлечения. Для подписки LTV = ARPU × валовая маржа / месячный отток, CAC = расходы на маркетинг и продажи / новые клиенты. Ориентир здоровой экономики - LTV:CAC от 3:1 при окупаемости около года. На старте берите консервативный срок жизни, около полугода.</p>
+</article>
+<article class="card">
+  <div class="kicker">Ответ · Монетизация</div>
+  <h3><a href="/blog/kalkulyator-ltv/">Калькулятор LTV: формулы, CAC, отток, retention, MRR</a></h3>
+  <p>LTV считают по формуле: средний доход с клиента в месяц × валовая маржа × срок жизни в месяцах, где срок жизни = 1 / месячный отток. Для разовых покупок: чек × маржа × число покупок за срок жизни. Результат сравнивают с CAC: ориентир LTV:CAC от 3:1. На первой выручке срок жизни лучше брать консервативно, около полугода.</p>
+</article>
+<article class="card">
+  <div class="kicker">Гайд · Монетизация</div>
+  <h3><a href="/blog/yunit-ekonomika-produkta/">Юнит экономика продукта: что это и как считать</a></h3>
+  <p>Юнит-экономика продукта показывает, зарабатывает ли компания на одном клиенте после всех затрат на него. Для расчёта нужны маржа с клиента в месяц, полная стоимость привлечения (CAC) с зарплатами продаж и маркетинга, срок окупаемости CAC и LTV по марже на консервативный срок жизни. Если клиент не окупается, рост только увеличит убыток.</p>
+</article>
+<article class="card">
+  <div class="kicker">Гайд · Product-market fit</div>
+  <h3><a href="/blog/metriki-startapa/">Метрики стартапа: какие считать на MVP и первой выручке</a></h3>
+  <p>Метрики стартапа зависят от стадии. На MVP считайте интервью с подтверждённой болью и число людей, дошедших до результата. На первых пользователях смотрите активацию и удержание когорт. На первой выручке считайте конверсии воронки, маржу с учётом бесплатных пользователей и окупаемость CAC. Держите 4-5 метрик с чёткими определениями и порогами решения.</p>
+</article>
+</div>
+  </section>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>© 2026 getmarket.fit — продуктовый консалтинг для стартапов</div>
+    <nav aria-label="Ссылки в подвале">
+      <a href="/">Главная</a> · <a href="/blog/">Блог</a> · <a href="/about/produktovyj-konsultant/">Услуги</a> · <a href="/instrumenty/">Инструменты</a> · <a href="/normy/">Нормы метрик</a> · <a href="/about/victor-golubev/">Об авторе</a> · <a href="/blog/feed.xml">RSS</a> · <a href="/about/privacy/">Конфиденциальность</a>
+    </nav>
+  </div>
+</footer><script>
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var g=a.getAttribute('data-goal')||(a.href.indexOf('https://mcp.getmarket.fit/')===0?'mcp':null);if(!g)return;
+ym(114067698,'reachGoal',g);gtag('event',g,{page_path:location.pathname});});
+var sent=false;window.addEventListener('scroll',function(){if(sent)return;var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>0.75){sent=true;
+ym(114067698,'reachGoal','read75');gtag('event','read75');}},{passive:true});
+</script>
+<script>(function(){var L='victor-golubev-oo5q5w/diagnostika',U='https://cal.com/'+L,on=false;function load(){if(on)return;on=true;(function(C,A,I){var p=function(a,ar){a.q.push(ar)},d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal,ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===I){var api=function(){p(api,arguments)},ns=ar[1];api.q=api.q||[];if(typeof ns==="string"){cal.ns[ns]=cal.ns[ns]||api;p(cal.ns[ns],ar);p(cal,["initNamespace",ns])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");Cal("init","diag",{origin:"https://app.cal.com"});Cal.ns.diag("ui",{theme:"light",hideEventTypeDetails:false,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#415AFE","cal-brand-emphasis":"#2C41E8","cal-brand-text":"#FFFFFF","cal-text-emphasis":"#111214"}}});Cal.ns.diag("on",{action:"bookingSuccessfulV2",callback:function(){try{ym(114067698,'reachGoal','cal_booking')}catch(e){}}})}window.gmfBook=function(){load();Cal.ns.diag('modal',{calLink:L,config:{layout:'month_view'}})};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.href&&a.href.indexOf(U)===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();window.gmfBook()}});window.addEventListener('load',function(){setTimeout(load,1500)});})();</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.nav details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.nav details[open]').forEach(function(d){d.removeAttribute('open')})});</script>
+</body>
+</html>
