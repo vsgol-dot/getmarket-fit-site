@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MQL to SQL Conversion Rate: Formula, Benchmark, B2B SaaS</title>
+<meta name="description" content="MQL to SQL conversion rate: meaning, formula, B2B SaaS benchmarks and what to do when you have 20 leads a month and no marketing team.">
+<link rel="canonical" href="https://getmarket.fit/en/blog/mql-to-sql-conversion-rate/"><meta property="og:site_name" content="getmarket.fit">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MQL to SQL Conversion Rate: Formula, Benchmark, B2B SaaS">
+<meta property="og:description" content="MQL to SQL conversion rate: meaning, formula, B2B SaaS benchmarks and what to do when you have 20 leads a month and no marketing team.">
+<meta property="og:url" content="https://getmarket.fit/en/blog/mql-to-sql-conversion-rate/"><meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:modified_time" content="2026-12-25">
+<link rel="alternate" type="text/markdown" href="/en/blog/mql-to-sql-conversion-rate/index.md">
+<link rel="alternate" type="application/rss+xml" title="getmarket.fit blog" href="/en/blog/feed.xml">
+<meta name="yandex-verification" content="3e13cbe8ddd20a41"><link rel="preload" href="/blog/static/fonts/geologica-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/blog/static/fonts/literata-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/static/blog.css?v=abeadadbfe">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://getmarket.fit/#org",
+   "name": "getmarket.fit",
+   "url": "https://getmarket.fit/",
+   "description": "Продуктовый консалтинг для стартапов с первой выручкой: находим, где теряются пользователи и платежи, и собираем план действий.",
+   "logo": "https://getmarket.fit/blog/static/logo.png",
+   "sameAs": [
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://getmarket.fit/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://getmarket.fit/en/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "MQL to SQL Conversion Rate: Formula, Benchmark, B2B SaaS",
+     "item": "https://getmarket.fit/en/blog/mql-to-sql-conversion-rate/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://getmarket.fit/en/blog/mql-to-sql-conversion-rate/#article",
+   "mainEntityOfPage": "https://getmarket.fit/en/blog/mql-to-sql-conversion-rate/",
+   "url": "https://getmarket.fit/en/blog/mql-to-sql-conversion-rate/",
+   "headline": "MQL to SQL Conversion Rate: Formula, Benchmark, B2B SaaS",
+   "description": "MQL to SQL conversion rate: meaning, formula, B2B SaaS benchmarks and what to do when you have 20 leads a month and no marketing team.",
+   "abstract": "MQL to SQL conversion rate is the share of marketing-qualified leads that sales accepts as sales-qualified: SQLs divided by MQLs, times 100. For B2B SaaS, the RevOps Report 2026 puts the median at 13-15% and the top quartile at 20-30%. Early-stage startups with few leads should track demo, pilot and payment steps instead.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-25",
+   "dateModified": "2026-12-25",
+   "author": {
+    "@type": "Person",
+    "@id": "https://getmarket.fit/about/victor-golubev/#person",
+    "name": "Victor Golubev",
+    "jobTitle": "Founder of getmarket.fit, product consultant",
+    "sameAs": [
+     "https://www.linkedin.com/in/victor-golubev-7610a058/",
+     "https://t.me/vsgol",
+     "https://t.me/marketfit14"
+    ]
+   },
+   "publisher": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "wordCount": 1868,
+   "keywords": "mql to sql conversion rate"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is a good MQL to SQL conversion rate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most B2B benchmarks put a healthy rate between 13% and 30%. A rate above 45-50% usually means qualification is too strict, and a rate below 8% usually means any form fill counts as an MQL."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the MQL to SQL conversion rate benchmark for B2B SaaS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The RevOps Report 2026, cited by Breadcrumbs, gives a median of 13-15% for B2B SaaS, with the top quartile at 20-30% and the bottom quartile at 5-8%. MarketerHire puts SMB and mid-market SaaS at 13-20% and enterprise at 10-15%."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you calculate MQL to SQL conversion rate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Divide the number of SQLs by the number of MQLs and multiply by 100, so 90 SQLs from 500 MQLs gives 18%. Count SQLs that came from the MQLs created in a given period, after the usual lag, instead of dividing this month's SQLs by this month's MQLs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between an MQL and an SQL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "An MQL fits your customer profile and has shown interest, for example by requesting pricing or signing up. An SQL has been confirmed by sales in a real conversation as having the need, the budget and a person who can buy."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is my MQL to SQL conversion rate so low?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually because the leads come from people without budget or authority, the person who signs up is not the person who pays, or the MQL definition is too loose. Fix the lead definition, the buyer focus and the follow-up speed before you change the scoring model."
+     }
+    }
+   ]
+  }
+ ]
+}</script><script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114067698,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DCLWKHR7FQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DCLWKHR7FQ');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/en/"><span class="logo-get">get</span>marketfit</a>
+    <div class="nav">
+      <nav class="nav-links" aria-label="Sections">
+        <a href="/en/#cases">Cases</a>
+        <a href="/en/blog/">Blog</a>
+      </nav>
+      <a class="btn btn-sm" href="https://calendly.com/v-s-golubev/marketfit14" target="_blank" rel="noopener" data-goal="consult">Free diagnostic</a>
+    </div>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumbs">
+<a href="/en/">Home</a><span aria-hidden="true"> / </span><a href="/en/blog/">Blog</a><span aria-hidden="true"> / </span><span aria-current="page">MQL to SQL Conversion Rate: Formula, Benchmark, B2B SaaS</span>  </nav>
+  <article class="post">
+    <header class="post-head">
+      <div class="kicker">Answer · Conversion and positioning</div>
+      <h1>MQL to SQL Conversion Rate: Formula, Benchmark, B2B SaaS</h1>
+      <div class="byline">
+        <a href="https://www.linkedin.com/in/victor-golubev-7610a058/" rel="author">Victor Golubev</a>
+        <span>· Published <time datetime="2026-12-25">December 25, 2026</time></span>
+        <span>· 9 min read</span>
+      </div>
+    </header>
+    <section class="tldr" aria-label="Short answer">
+      <div class="tldr-label">Short answer</div>
+      <p>MQL to SQL conversion rate is the share of marketing-qualified leads that sales accepts as sales-qualified: SQLs divided by MQLs, times 100. For B2B SaaS, the RevOps Report 2026 puts the median at 13-15% and the top quartile at 20-30%. Early-stage startups with few leads should track demo, pilot and payment steps instead.</p>
+    </section>
+    <details class="toc" open>
+      <summary>Contents</summary>
+      <ol><li><a href="#what-does-mql-to-sql-conversion-rate-mean">What does MQL to SQL conversion rate mean?</a></li><li><a href="#what-is-the-mql-to-sql-conversion-rate-formula">What is the MQL to SQL conversion rate formula?</a></li><li><a href="#what-is-a-good-mql-to-sql-conversion-rate-for-b2b-saas">What is a good MQL to SQL conversion rate for B2B SaaS?</a></li><li><a href="#why-is-your-mql-to-sql-rate-low">Why is your MQL to SQL rate low?</a></li><li><a href="#do-you-even-have-mqls-if-you-are-an-early-stage-startup">Do you even have MQLs if you are an early-stage startup?</a></li><li><a href="#how-do-you-improve-mql-to-sql-conversion">How do you improve MQL to SQL conversion?</a></li><li><a href="#faq">FAQ</a></li></ol>
+    </details>
+    <div class="prose">
+      <h2 id="what-does-mql-to-sql-conversion-rate-mean">What does MQL to SQL conversion rate mean?</h2>
+<p>MQL to SQL conversion rate is the share of marketing-qualified leads that your sales team accepts as sales-qualified. It tells you how many of the leads marketing hands over are worth a real sales conversation.</p>
+<p>An MQL, or marketing-qualified lead, fits your customer profile and has shown interest: requested pricing, downloaded a guide, started a trial. An SQL, or sales-qualified lead, has gone one step further. Someone from sales has talked to this person and confirmed a need, a budget and a path to a purchase decision.</p>
+<p>The metric only means something when both definitions are written down. If marketing counts every form fill and sales accepts leads by feel, the rate reflects the mood of the week. Put both definitions in one short document that marketing and sales sign off on before you compare yourself with anyone.</p>
+<h2 id="what-is-the-mql-to-sql-conversion-rate-formula">What is the MQL to SQL conversion rate formula?</h2>
+<p>The formula is SQLs divided by MQLs, multiplied by 100. In the MarketerHire example, 90 SQLs from 500 MQLs gives an 18% rate.</p>
+<h3 id="why-should-you-count-by-cohort">Why should you count by cohort?</h3>
+<p>Count the SQLs that came from the MQLs created in a given period, after your typical qualification lag. Breadcrumbs recommends the same cohort approach.</p>
+<p>If you divide March SQLs by March MQLs, you mix February leads that qualified late with March leads that have not had time to qualify yet. A spike in lead volume then looks like a conversion drop. The method is the same as in <a href="/en/blog/cohort-analysis/">cohort analysis</a>: fix the group first, then watch what happens to it.</p>
+<h3 id="what-if-you-only-have-a-handful-of-leads">What if you only have a handful of leads?</h3>
+<p>At 10 to 20 leads a month, one lead moves the rate by 5 to 10 points. With 15 MQLs, three SQLs is 20% and two SQLs is 13%, and neither number says anything about your funnel.</p>
+<p>I once saw a founder plan an A/B test of two demo formats across roughly fifteen calls. At that volume the test cannot produce a reliable winner. Treat small-sample rates as a direction over a quarter and spend your attention on what happened in each individual conversation.</p>
+<h2 id="what-is-a-good-mql-to-sql-conversion-rate-for-b2b-saas">What is a good MQL to SQL conversion rate for B2B SaaS?</h2>
+<p>Most published benchmarks place B2B SaaS between 13% and 20%. The RevOps Report 2026, cited by Breadcrumbs, gives a median of 13-15%, a top quartile of 20-30% and a bottom quartile of 5-8%.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Segment</th>
+<th>MQL to SQL rate</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B2B SaaS, median</td>
+<td>13-15%</td>
+<td>RevOps Report 2026 via Breadcrumbs</td>
+</tr>
+<tr>
+<td>B2B SaaS, top quartile</td>
+<td>20-30%</td>
+<td>RevOps Report 2026 via Breadcrumbs</td>
+</tr>
+<tr>
+<td>B2B SaaS, bottom quartile</td>
+<td>5-8%</td>
+<td>RevOps Report 2026 via Breadcrumbs</td>
+</tr>
+<tr>
+<td>SMB and mid-market SaaS</td>
+<td>13-20%</td>
+<td>MarketerHire</td>
+</tr>
+<tr>
+<td>Enterprise SaaS</td>
+<td>10-15%</td>
+<td>MarketerHire</td>
+</tr>
+<tr>
+<td>Product-led SaaS</td>
+<td>25-35%</td>
+<td>MarketerHire</td>
+</tr>
+<tr>
+<td>Early-stage companies</td>
+<td>15-25%</td>
+<td>Martal 2026 via Breadcrumbs</td>
+</tr>
+<tr>
+<td>Growth-stage companies</td>
+<td>20-30%</td>
+<td>Martal 2026 via Breadcrumbs</td>
+</tr>
+</tbody>
+</table></div>
+<p>OWOX sets the bar higher and describes 20-40% as a good rate. The spread between sources is itself a signal, and I come back to it below.</p>
+<h3 id="how-does-the-lead-source-change-the-rate">How does the lead source change the rate?</h3>
+<p>The source of the lead matters more than the industry. Here are the RevOps Report 2026 numbers, again via Breadcrumbs:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lead source</th>
+<th>MQL to SQL rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Demo requests</td>
+<td>40-60%</td>
+</tr>
+<tr>
+<td>Referrals</td>
+<td>30-50%</td>
+</tr>
+<tr>
+<td>Paid search</td>
+<td>15-25%</td>
+</tr>
+<tr>
+<td>Outbound</td>
+<td>5-10%</td>
+</tr>
+</tbody>
+</table></div>
+<p>A company that lives on demo requests and one that lives on outbound can have the same sales team and still differ fourfold in blended rate. Split your number by source before you judge it.</p>
+<h3 id="why-do-benchmarks-disagree">Why do benchmarks disagree?</h3>
+<p>Because every company defines an MQL differently. Breadcrumbs points out that the same pipeline can show 13% or 47% depending on what counts as an MQL. Your most useful benchmark is your own trend under a fixed definition.</p>
+<h3 id="how-do-you-read-your-own-number">How do you read your own number?</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Your rate</th>
+<th>What it usually means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Above 45-50%</td>
+<td>Qualification is too strict, and marketing only passes obvious buyers</td>
+</tr>
+<tr>
+<td>13-30%</td>
+<td>Typical range for B2B SaaS</td>
+</tr>
+<tr>
+<td>Below 8%</td>
+<td>An MQL is little more than a form fill</td>
+</tr>
+</tbody>
+</table></div>
+<p>These bands come from Breadcrumbs. For the rest of the funnel, see <a href="/en/blog/saas-conversion-rate/">SaaS conversion rate benchmarks by stage</a>.</p>
+<h2 id="why-is-your-mql-to-sql-rate-low">Why is your MQL to SQL rate low?</h2>
+<p>A low rate usually points to the wrong leads. Volume is rarely the problem. The most common causes are leads without budget, a user who is not the buyer, broad positioning and barriers at the entry point.</p>
+<p><strong>Leads without budget or authority.</strong> A cheap signup proves nothing on its own. One founder ran a tiny paid test before launch, got a few signups a day at a low price and was pleased. He had not checked who these people were. If they are line employees with no budget, most of them will never become sales-qualified.</p>
+<p><strong>The user is not the buyer.</strong> In B2B tools for small business, the person who uses the product every day is often not the one who pays. Line staff rarely go to their manager to ask for a new tool. In my experience, positioning works better when you pick one buyer and package the value as savings and control for the person who holds the budget. A landing page for a line employee and one for a director look completely different, so running both at once splits your effort.</p>
+<p><strong>Positioning that fits everyone.</strong> A broad message attracts many signups and qualifies few of them. I have seen this with a sales tool that targeted both sales heads and marketers. Sales heads understood the value in one call, because they measure themselves by a quota. Marketers took much longer to get there.</p>
+<p><strong>Barriers at the entry point.</strong> Asking for access to private data at the first step removes most leads before sales ever sees them.</p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>An AI service for sales teams built its acquisition funnel around a free analysis, which required access to the client’s chats with customers. Results were weaker than expected, and the founder explained it as a lack of trust, since the technical setup took a minute. I agreed the access request was the barrier: in another product, a requirement to connect email and a messenger cut around two thirds of users. We replaced it with a landing page and a lead magnet. The client leaves a request, a manager runs the analysis and sends the result, and access is requested later.</p>
+</div>
+<p>Before you rebuild lead scoring, check two cheaper things: how fast sales follows up, and whether both teams use the same MQL definition.</p>
+<h2 id="do-you-even-have-mqls-if-you-are-an-early-stage-startup">Do you even have MQLs if you are an early-stage startup?</h2>
+<p>Probably not. MQL and SQL assume a scoring model, a marketing team and a sales team that hand leads to each other. With 20 leads a month and the founder doing every call, track your real steps: signup, activation, demo, pilot, payment.</p>
+<p>Measure each transition separately. Each step breaks for different reasons and needs a different fix.</p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>A B2B service for technical teams had about three paying clients and a funnel of demo, two-week pilot, payment. The founder believed the product was ready and that clients delayed the pilot because they lacked time. We split the funnel in two. Slightly under a quarter of demos turned into pilots, and slightly under a third of pilots turned into payment. The first step is a question of messaging and how value is presented. The second is a question of the product. We set a target of 50-60% for pilot to payment and worked on the two steps separately.</p>
+</div>
+<p>Do the first 50 to 100 sales conversations yourself. Technical founders are often drawn to analytics and avoid selling, but those early calls show which leads convert and why. Once you know your conversion, you can hire a salesperson and give them a model that already works.</p>
+<p>You also need product analytics, even a basic version. Without it you cannot tell whether people leave on the landing page, after signup or after activation. One B2B tool collected a few hundred signups in five months without ads, and almost nobody paid. The leak sat between signup and the first action, so more traffic would not have helped. Your first analytics can be event logs in your database. For that step, see <a href="/en/blog/user-onboarding-best-practices/">user onboarding best practices</a>, and for the top of the funnel, the <a href="/en/blog/landing-page-conversion-rate/">landing page conversion rate</a> guide.</p>
+<h2 id="how-do-you-improve-mql-to-sql-conversion">How do you improve MQL to SQL conversion?</h2>
+<p>Narrow who you sell to, change what you show in the first meeting, and make the offer at the moment the client sees value. Then judge channels by what a paying customer costs.</p>
+<p><strong>Tighten the ICP and pick one buyer.</strong> Talk to the person closest to money in their own terms. For a sales team that means hitting the quota.</p>
+<p><strong>Rewrite the first demo around effort.</strong> One founder built demos around how the product worked inside. The buyer mostly wanted to know whether the team would have to change processes. The new demo said it plainly: setup takes minutes, the work takes about two hours a week, and nobody needs to change how they work.</p>
+<p><strong>Make the pilot deliver the result.</strong> A pilot that shows a process does not sell.</p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>A B2B hiring automation tool ran pilots with a limit of a handful of dialogs and interviews. The team assumed clients would be impressed by watching screening run on its own. What clients wanted was a list of suitable candidates, and the limits kept them from ever getting one. We removed the caps and let each pilot fill one full vacancy in about two weeks. Pilot to paid conversion grew roughly 1.7 times.</p>
+</div>
+<p><strong>Make the offer right after value appears.</strong> Willingness to pay peaks when the client realizes the value and fades afterwards. In one case, pilot clients who cooled off were the ones whose pilot overlapped with holidays. If the value shows up in the second report, the pilot does not need to run for two weeks.</p>
+<p><strong>Do not scale traffic into a leaky funnel, and judge channels by cost per paying customer.</strong> For a consumer AI service, organic traffic converted to payment at about half the rate of paid traffic. The founder saw that as a problem. Organic traffic was nearly free, though, so every payment from it was profit. The right metric was the cost of a paying customer across the whole channel mix, including the salaries of the people running each channel. The <a href="/en/blog/unit-economics-calculator/">unit economics calculator</a> and <a href="/en/blog/cac-payback-period/">CAC payback period</a> guides show how to set that up.</p>
+<p>Use the MQL to SQL rate as one checkpoint and avoid treating it as the goal. Write the definitions down, count by cohort, split by source, and at an early stage replace it with the steps your buyers actually take. The number that decides whether the business works is what one paying customer costs you and how quickly you earn it back.</p>
+    </div>
+    <section class="faq" id="faq">
+      <h2>FAQ</h2>
+      <div class="faq-item"><h3>What is a good MQL to SQL conversion rate?</h3><p>Most B2B benchmarks put a healthy rate between 13% and 30%. A rate above 45-50% usually means qualification is too strict, and a rate below 8% usually means any form fill counts as an MQL.</p></div>
+      <div class="faq-item"><h3>What is the MQL to SQL conversion rate benchmark for B2B SaaS?</h3><p>The RevOps Report 2026, cited by Breadcrumbs, gives a median of 13-15% for B2B SaaS, with the top quartile at 20-30% and the bottom quartile at 5-8%. MarketerHire puts SMB and mid-market SaaS at 13-20% and enterprise at 10-15%.</p></div>
+      <div class="faq-item"><h3>How do you calculate MQL to SQL conversion rate?</h3><p>Divide the number of SQLs by the number of MQLs and multiply by 100, so 90 SQLs from 500 MQLs gives 18%. Count SQLs that came from the MQLs created in a given period, after the usual lag, instead of dividing this month&#39;s SQLs by this month&#39;s MQLs.</p></div>
+      <div class="faq-item"><h3>What is the difference between an MQL and an SQL?</h3><p>An MQL fits your customer profile and has shown interest, for example by requesting pricing or signing up. An SQL has been confirmed by sales in a real conversation as having the need, the budget and a person who can buy.</p></div>
+      <div class="faq-item"><h3>Why is my MQL to SQL conversion rate so low?</h3><p>Usually because the leads come from people without budget or authority, the person who signs up is not the person who pays, or the MQL definition is too loose. Fix the lead definition, the buyer focus and the follow-up speed before you change the scoring model.</p></div>
+    </section>
+    <aside class="cta">
+      <div>
+        <div class="cta-title">Growth stalled and you can't see why?</div>
+        <p>Free 30-minute diagnostic: we look at your metrics, find the bottleneck and give you a couple of ideas to try right away. What you do next is always your call.</p>
+      </div>
+      <a class="btn" href="https://calendly.com/v-s-golubev/marketfit14" target="_blank" rel="noopener" data-goal="consult">Book a free diagnostic</a>
+    </aside>
+    <section class="author-box">
+      <div class="author-name"><a href="https://www.linkedin.com/in/victor-golubev-7610a058/" rel="author">Victor Golubev</a></div>
+      <div class="author-role">Founder of getmarket.fit, product consultant</div>
+      <p>I help startups with first users find what blocks the next stage of growth: positioning, conversion, retention or monetization. Over two years I have worked with 50+ startups: SaaS, marketplaces, subscription apps, EdTech and AI products. Before that I led the test launch of new verticals at inDrive.</p>
+    </section>
+  </article>
+  <section class="related">
+    <h2>Read next</h2>
+    <div class="grid">      <article class="card">
+        <div class="kicker">Guide · Conversion and positioning</div>
+        <h3><a href="/en/blog/saas-conversion-rate/">SaaS Conversion Rate: Benchmarks by Funnel Stage</a></h3>
+        <p>There is no single SaaS conversion rate. The median free-to-paid rate is about 8% (ChartMogul, 2026). Good freemium conversion is 3-5%, a good no-card trial converts 4-6%, and a card-required trial converts 25-35%. Visitor to signup usually runs 2-5%. Measure each funnel step separately and fix the weakest one before you buy more traffic.</p>
+      </article>      <article class="card">
+        <div class="kicker">Answer · Conversion and positioning</div>
+        <h3><a href="/en/blog/landing-page-conversion-rate/">Landing Page Conversion Rate: Formula and Benchmarks</a></h3>
+        <p>Landing page conversion rate is conversions divided by unique visitors, times 100. Unbounce puts the median across about 41,000 pages at 6.6% and the SaaS median at 3.8%. Use benchmarks only as a sanity check. A free signup page at 10% and a paid page at 1% can both be healthy if the cost per paying customer works.</p>
+      </article>      <article class="card">
+        <div class="kicker">Answer · Monetization</div>
+        <h3><a href="/en/blog/cac-payback-period/">CAC Payback Period: Formula, Benchmarks for SaaS</a></h3>
+        <p>CAC payback period is the number of months of gross-margin revenue a customer must generate to repay what you spent acquiring them. The formula is CAC divided by monthly ARPA times gross margin. For B2B SaaS, the Aleph x Benchmarkit 2026 median is 16 months. Early startups with small-business customers should aim well under 12.</p>
+      </article>      <article class="card">
+        <div class="kicker">Guide · Monetization</div>
+        <h3><a href="/en/blog/unit-economics-calculator/">Unit Economics Calculator: Formulas, Example, Excel</a></h3>
+        <p>Unit economics shows the profit or loss on one unit, usually one paying customer. Calculate CAC as sales and marketing spend, including channel salaries, divided by new payers. Calculate LTV as monthly contribution margin times a conservative lifetime. Then compare LTV:CAC and payback. Common benchmarks are 3:1 or better and payback within 12 months.</p>
+      </article>    </div>
+  </section>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>© 2026 getmarket.fit, product consulting for startups</div>
+    <nav aria-label="Footer links">
+      <a href="/en/">Home</a> · <a href="https://t.me/vsgol">Telegram</a> · <a href="https://www.linkedin.com/in/victor-golubev-7610a058/">LinkedIn</a>    </nav>
+  </div>
+</footer><script>
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var g=a.getAttribute('data-goal')||(a.href.indexOf('https://mcp.getmarket.fit/')===0?'mcp':null);if(!g)return;
+ym(114067698,'reachGoal',g);gtag('event',g,{page_path:location.pathname});});
+var sent=false;window.addEventListener('scroll',function(){if(sent)return;var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>0.75){sent=true;
+ym(114067698,'reachGoal','read75');gtag('event','read75');}},{passive:true});
+</script>
+<script>(function(){var L='victor-golubev-oo5q5w/diagnostika',U='https://cal.com/'+L,on=false;function load(){if(on)return;on=true;(function(C,A,I){var p=function(a,ar){a.q.push(ar)},d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal,ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===I){var api=function(){p(api,arguments)},ns=ar[1];api.q=api.q||[];if(typeof ns==="string"){cal.ns[ns]=cal.ns[ns]||api;p(cal.ns[ns],ar);p(cal,["initNamespace",ns])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");Cal("init","diag",{origin:"https://app.cal.com"});Cal.ns.diag("ui",{theme:"light",hideEventTypeDetails:false,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#415AFE","cal-brand-emphasis":"#2C41E8","cal-brand-text":"#FFFFFF","cal-text-emphasis":"#111214"}}});Cal.ns.diag("on",{action:"bookingSuccessfulV2",callback:function(){try{ym(114067698,'reachGoal','cal_booking')}catch(e){}}})}window.gmfBook=function(){load();Cal.ns.diag('modal',{calLink:L,config:{layout:'month_view'}})};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.href&&a.href.indexOf(U)===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();window.gmfBook()}});window.addEventListener('load',function(){setTimeout(load,1500)});})();</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.nav details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.nav details[open]').forEach(function(d){d.removeAttribute('open')})});</script>
+</body>
+</html>
