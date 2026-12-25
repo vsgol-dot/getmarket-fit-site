@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time to value calculator: расчёт TTV в Excel и SQL</title>
+<meta name="description" content="Time to value calculator: как посчитать TTV в Excel и SQL, как выбрать событие ценности, медиана или среднее, и что значит time to value.">
+<link rel="canonical" href="https://getmarket.fit/blog/time-to-value-calculator/"><meta property="og:site_name" content="getmarket.fit">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Time to value calculator: расчёт TTV в Excel и SQL">
+<meta property="og:description" content="Time to value calculator: как посчитать TTV в Excel и SQL, как выбрать событие ценности, медиана или среднее, и что значит time to value.">
+<meta property="og:url" content="https://getmarket.fit/blog/time-to-value-calculator/"><meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:modified_time" content="2026-12-26">
+<meta property="article:author" content="https://getmarket.fit/about/victor-golubev/">
+<link rel="alternate" type="text/markdown" href="/blog/time-to-value-calculator/index.md">
+<meta property="og:image" content="https://getmarket.fit/blog/img/time-to-value-calculator.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Считайте время до ценности по платящим и смотрите на медиану и хвост, а не на среднее"><meta name="yandex-verification" content="3e13cbe8ddd20a41"><link rel="preload" href="/blog/static/fonts/geologica-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/blog/static/fonts/literata-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/static/blog.css?v=abeadadbfe">
+<link rel="alternate" type="application/rss+xml" title="Блог getmarket.fit" href="/blog/feed.xml"><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://getmarket.fit/#org",
+   "name": "getmarket.fit",
+   "url": "https://getmarket.fit/",
+   "description": "Продуктовый консалтинг для стартапов с первой выручкой: находим, где теряются пользователи и платежи, и собираем план действий.",
+   "logo": "https://getmarket.fit/blog/static/logo.png",
+   "sameAs": [
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://getmarket.fit/about/victor-golubev/#person",
+   "name": "Виктор Голубев",
+   "jobTitle": "Основатель getmarket.fit, продуктовый консультант",
+   "url": "https://getmarket.fit/about/victor-golubev/",
+   "worksFor": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/victor-golubev-7610a058/",
+    "https://t.me/vsgol",
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Блог",
+     "item": "https://getmarket.fit/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Активация и онбординг",
+     "item": "https://getmarket.fit/blog/tema/activation/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Time to value calculator: расчёт TTV в Excel и SQL",
+     "item": "https://getmarket.fit/blog/time-to-value-calculator/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://getmarket.fit/blog/time-to-value-calculator/#article",
+   "mainEntityOfPage": "https://getmarket.fit/blog/time-to-value-calculator/",
+   "url": "https://getmarket.fit/blog/time-to-value-calculator/",
+   "headline": "Time to value calculator: расчёт TTV в Excel и SQL",
+   "description": "Time to value calculator: как посчитать TTV в Excel и SQL, как выбрать событие ценности, медиана или среднее, и что значит time to value.",
+   "abstract": "Time to value (TTV) - время от первого доступа к продукту до первого значимого результата пользователя. Считайте его по каждому пользователю как разницу между первым событием ценности и стартовым событием. Затем берите медиану, 75-й и 90-й перцентили. Отдельно считайте долю тех, кто дошёл до ценности: без неё итоговая цифра выглядит лучше, чем есть.",
+   "inLanguage": "ru-RU",
+   "datePublished": "2026-12-26",
+   "dateModified": "2026-12-26",
+   "author": {
+    "@id": "https://getmarket.fit/about/victor-golubev/#person"
+   },
+   "publisher": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "wordCount": 2216,
+   "image": "https://getmarket.fit/blog/img/time-to-value-calculator.png",
+   "keywords": "time to value calculator"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Что такое time to value простыми словами?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Это время от момента, когда человек получил доступ к продукту, до первого результата, ради которого он пришёл. Вход в систему, открытые экраны и клики результатом не считаются."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Как посчитать time to value в Excel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Выгрузите user_id, дату старта и дату первого события ценности, затем в отдельной колонке посчитайте разницу дат. По этой колонке возьмите МЕДИАНА и ПРОЦЕНТИЛЬ для 0,75 и 0,9. Долю дошедших до ценности посчитайте отдельно через СЧЁТ и СЧЁТЗ."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Чем time to value отличается от time to first value?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Time to first value измеряет путь до первого значимого результата, обычно именно его считают в онбординге. Под time to value иногда понимают более длинный путь до полной ценности, например до завершённого внедрения в B2B. Поэтому стоит явно зафиксировать, какое событие у вас считается финишем."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Какой time to value считается хорошим?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Универсальной нормы нет: Amplitude, Vitally и PayPro Global не дают числовых бенчмарков. Рабочий ориентир такой: медиана укладывается в обещание на лендинге, а 75-й перцентиль с запасом помещается в длину триала или пилота."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Что взять за стартовую точку TTV: регистрацию или оплату?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Берите первый доступ к продукту. Для продуктов с самостоятельным стартом это регистрация, для B2B это выдача доступа после договора. Оплату и подписание договора лучше отслеживать отдельно как часть цикла сделки."
+     }
+    }
+   ]
+  }
+ ]
+}</script><script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114067698,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DCLWKHR7FQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DCLWKHR7FQ');</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/"><span class="logo-get">get</span>marketfit</a>
+    <div class="nav">
+      <nav class="nav-links" aria-label="Разделы">
+        <a href="/blog/">Блог</a>
+        <details class="dd"><summary>Инструменты</summary>
+          <div class="menu"><a href="/instrumenty/kalkulyator-yunit-ekonomiki/">Калькулятор юнит-экономики</a><a href="/instrumenty/kalkulyator-tochki-bezubytochnosti/">Калькулятор безубыточности</a><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a><div class="sep"></div><a href="/normy/">Нормы метрик</a><a href="/instrumenty/">Все инструменты и шаблоны</a></div>
+        </details>
+      </nav>
+      <a class="btn btn-sm" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Экспресс-диагностика</a>
+      <details class="burger"><summary aria-label="Меню"><span></span></summary>
+        <div class="menu"><a class="menu-cta" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Экспресс-диагностика</a><a href="/blog/">Блог</a><div class="sep"></div><a href="/instrumenty/">Инструменты и шаблоны</a><a href="/normy/">Нормы метрик</a><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a></div>
+      </details>
+    </div>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Хлебные крошки">
+<a href="/blog/">Блог</a><span aria-hidden="true"> / </span><a href="/blog/tema/activation/">Активация и онбординг</a><span aria-hidden="true"> / </span><span aria-current="page">Time to value calculator: расчёт TTV в Excel и SQL</span></nav>
+
+  <article class="post">
+    <header class="post-head">
+      <div class="kicker">Ответ · <a href="/blog/tema/activation/">Активация и онбординг</a></div>
+      <h1>Time to value calculator: расчёт TTV в Excel и SQL</h1>
+      <div class="byline">
+        <a href="/about/victor-golubev/" rel="author">Виктор Голубев</a>
+        <span>· Опубликовано <time datetime="2026-12-26">26 декабря 2026</time></span>
+        <span>· 13 мин чтения</span>
+      </div>
+    </header>
+    <section class="tldr" aria-label="Коротко">
+      <div class="tldr-label">Коротко</div>
+      <p>Time to value (TTV) - время от первого доступа к продукту до первого значимого результата пользователя. Считайте его по каждому пользователю как разницу между первым событием ценности и стартовым событием. Затем берите медиану, 75-й и 90-й перцентили. Отдельно считайте долю тех, кто дошёл до ценности: без неё итоговая цифра выглядит лучше, чем есть.</p>
+    </section>
+<figure class="post-chart"><img src="/blog/img/time-to-value-calculator.png" alt="Считайте время до ценности по платящим и смотрите на медиану и хвост, а не на среднее" width="1200" height="630" loading="eager"></figure>    <details class="toc" open>
+      <summary>Содержание</summary>
+      <ol><li><a href="#chto-znachit-time-to-value-i-chem-ttv-ne-yavlyaetsya">Что значит time to value и чем TTV не является?</a></li><li><a href="#kak-poschitat-time-to-value-formula-i-primer-za-3-shaga">Как посчитать time to value: формула и пример за 3 шага?</a></li><li><a href="#kak-vybrat-sobytie-tsennosti-esli-neponyatno-v-chem-pobeda-p">Как выбрать событие ценности, если непонятно, в чём победа пользователя?</a></li><li><a href="#kak-poschitat-ttv-v-excel-ili-google-sheets">Как посчитать TTV в Excel или Google Sheets?</a></li><li><a href="#kak-poschitat-ttv-v-sql-ili-produktovoy-analitike">Как посчитать TTV в SQL или продуктовой аналитике?</a></li><li><a href="#pochemu-srednee-vremya-do-tsennosti-obmanyvaet-i-chto-smotre">Почему среднее время до ценности обманывает и что смотреть вместо него?</a></li><li><a href="#kakoy-time-to-value-schitaetsya-horoshim">Какой time to value считается хорошим?</a></li><li><a href="#kak-sokratit-ttv-kogda-tsifry-poschitany">Как сократить TTV, когда цифры посчитаны?</a></li><li><a href="#faq">Частые вопросы</a></li></ol>
+    </details>
+    <div class="prose">
+      <h2 id="chto-znachit-time-to-value-i-chem-ttv-ne-yavlyaetsya">Что значит time to value и чем TTV не является?</h2>
+<p>Time to value (TTV) - это время от момента, когда человек получил доступ к продукту, до первого результата, ради которого он пришёл. Метрика считается для каждого пользователя отдельно и только потом сводится в общую цифру.</p>
+<p>Ключевое слово здесь результат. Amplitude прямо пишет, что вход в систему и клики ценностью не считаются. Человек может зайти десять раз и так ничего и не получить. Если за финиш взять первый вход, TTV получится красивым и бесполезным.</p>
+<p>Под одним названием в источниках живут разные метрики, и калькуляторы считают их по-разному. Прежде чем считать, решите, какая из них вам нужна.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Что называют TTV</th>
+<th>Старт</th>
+<th>Финиш</th>
+<th>Где встречается</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TTV онбординга</td>
+<td>регистрация или первый доступ</td>
+<td>первое событие ценности</td>
+<td>продукты с самостоятельным стартом, триал</td>
+</tr>
+<tr>
+<td>TTV внедрения</td>
+<td>выдача доступа клиенту</td>
+<td>первый результат у клиента</td>
+<td>B2B-пилоты. У Vitally пример с VoIP: 2 недели миграции и неделя онбординга, итого 3 недели</td>
+</tr>
+<tr>
+<td>Окупаемость инвестиций</td>
+<td>момент вложений</td>
+<td>выгода покрыла затраты</td>
+<td>финансовые расчёты, это отдельная метрика</td>
+</tr>
+<tr>
+<td>Время обучения на пользователя</td>
+<td>-</td>
+<td>общее время обучения и использования, делённое на число пользователей</td>
+<td>формула из описания калькулятора Coefficient в поисковой выдаче</td>
+</tr>
+</tbody>
+</table></div>
+<p>Событие ценности обычно совпадает с вашим aha-моментом, а TTV показывает, сколько до него идти. Про сам aha-момент подробнее в статье про <a href="/blog/aktivaciya-polzovatelej/">активацию пользователей</a>. Общий разбор метрики есть в материале <a href="/blog/time-to-value/">Time to value: что это и как сократить</a>. Здесь речь пойдёт только о расчёте.</p>
+<h2 id="kak-poschitat-time-to-value-formula-i-primer-za-3-shaga">Как посчитать time to value: формула и пример за 3 шага?</h2>
+<p>Формула такая: TTV пользователя = время первого события ценности - время стартового события. Итог по продукту дают медиана и доля пользователей, которые вообще дошли до ценности.</p>
+<p>Расчёт идёт в три шага:</p>
+<ol>
+<li>Выберите стартовое событие. Для продуктов с самостоятельным стартом это регистрация или первый вход, для B2B это момент выдачи доступа.</li>
+<li>Выберите событие ценности и берите его первое появление у каждого пользователя.</li>
+<li>Посчитайте разницу по каждому пользователю. Затем найдите медиану и долю дошедших.</li>
+</ol>
+<p>Пример на пяти пользователях условного сервиса отчётов:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Пользователь</th>
+<th>Старт</th>
+<th>Первый отчёт</th>
+<th>TTV, дней</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1 дек</td>
+<td>2 дек</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1 дек</td>
+<td>3 дек</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2 дек</td>
+<td>5 дек</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3 дек</td>
+<td>17 дек</td>
+<td>14</td>
+</tr>
+<tr>
+<td>5</td>
+<td>4 дек</td>
+<td>нет</td>
+<td>не дошёл</td>
+</tr>
+</tbody>
+</table></div>
+<p>Если посчитать среднее по четверым, получится (1 + 2 + 3 + 14) / 4 = 5 дней. Медиана при этом 2,5 дня, а до ценности дошли 4 из 5, то есть 80%. Три цифры вместе описывают картину точнее одной: типичный пользователь получает результат за пару дней, один застрял на две недели, ещё один не дошёл совсем.</p>
+<p>Со стартом источники расходятся. У PayPro Global во вступлении старт считают с регистрации, а в инструкции к калькулятору с момента доступа к ПО. Я советую брать первый доступ к продукту. В B2B подписание договора для старта не годится: между ним и выдачей доступа могут пройти недели согласований, и продукт на них никак не влияет. Это время лучше мерить отдельно как цикл сделки.</p>
+<h2 id="kak-vybrat-sobytie-tsennosti-esli-neponyatno-v-chem-pobeda-p">Как выбрать событие ценности, если непонятно, в чём победа пользователя?</h2>
+<p>Событие ценности должно подтверждать результат клиента: созданный заказ, готовый отчёт, список кандидатов. Открытые экраны и нажатые кнопки показывают активность, и для этой роли они не подходят.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Похоже на ценность</th>
+<th>Подтверждает ценность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Вход в систему</td>
+<td>Первый отчёт с цифрой экономии</td>
+</tr>
+<tr>
+<td>Запуск демо-проекта</td>
+<td>Первый собственный проект, который работает</td>
+</tr>
+<tr>
+<td>Отправлено 5 сообщений кандидатам</td>
+<td>Готов список кандидатов по реальной вакансии</td>
+</tr>
+<tr>
+<td>Заполнен профиль</td>
+<td>Первый отклик на подходящую вакансию</td>
+</tr>
+</tbody>
+</table></div>
+<p>Самый надёжный способ найти событие ценности - посмотреть на тех, кто заплатил. Возьмите платящих и неплатящих из одной когорты и сравните, что платящие сделали до оплаты, а остальные нет. Потом спросите самих платящих, в какой момент они поняли, что продукт работает.</p>
+<p>Самые громкие пользователи для этого плохая выборка. В одном веб-сервисе для небольших команд самыми активными и разговорчивыми оказались подростки с хобби-проектом. Клиент, который использовал продукт по задуманному сценарию, нашёлся один. Если строить событие ценности по громким, вы будете оптимизировать чужой сценарий.</p>
+<p>Данные использования помогают сузить поиск. В продукте для репетиторов было много функций, но около 70% пользователей работали только с видеозвонком и доской. Событие ценности логично искать в этом ядре.</p>
+<div class="admonition practice">
+<p class="admonition-title">Из практики getmarket.fit</p>
+<p>HR-сервис автоматизировал подбор: переписку с кандидатами, скрининги, интервью. Команда считала, что клиент ценит сам процесс и экономию часов. Поэтому пилот показывал работу автоматики и был ограничен несколькими диалогами и парой интервью. Пилоты почти не конвертировались в оплату. Когда разобрались, победой для рекрутера оказался готовый список подходящих кандидатов по реальной вакансии, и лимиты пилота до него просто не пускали. Пилот перестроили: сняли ограничения и дали за две недели закрыть одну вакансию целиком. Конверсия из пилота в оплату выросла почти вдвое.</p>
+</div>
+<p>В B2B у разных ролей своё событие ценности. Руководителю, который платит, важен итог: цифра экономии в отчёте, закрытая вакансия. Исполнителю важно, что настройка заняла минуты и не сломала процесс. Считайте основной TTV для роли, которая принимает решение об оплате, а для остальных ролей ведите отдельную метрику.</p>
+<h2 id="kak-poschitat-ttv-v-excel-ili-google-sheets">Как посчитать TTV в Excel или Google Sheets?</h2>
+<p>Нужна выгрузка с тремя колонками: user_id, дата старта и дата первого события ценности. Дальше хватит пяти формул.</p>
+<p>Шаблон листа:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>user_id</td>
+<td>Старт</td>
+<td>Ценность</td>
+<td>TTV, дней</td>
+</tr>
+<tr>
+<td>2</td>
+<td>101</td>
+<td>01.12.2026</td>
+<td>02.12.2026</td>
+<td>=ЕСЛИ(C2=»«;»«;C2-B2)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>102</td>
+<td>01.12.2026</td>
+<td></td>
+<td>=ЕСЛИ(C3=»«;»«;C3-B3)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Пользователей, которые не дошли до ценности, оставляйте в таблице с пустой колонкой C. Формула в D для них вернёт пустую строку, и функции ниже её пропустят.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Что считаем</th>
+<th>Формула</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Медиана TTV</td>
+<td>=МЕДИАНА(D2:D500)</td>
+</tr>
+<tr>
+<td>75-й перцентиль</td>
+<td>=ПРОЦЕНТИЛЬ(D2:D500;0,75)</td>
+</tr>
+<tr>
+<td>90-й перцентиль</td>
+<td>=ПРОЦЕНТИЛЬ(D2:D500;0,9)</td>
+</tr>
+<tr>
+<td>Доля дошедших до ценности</td>
+<td>=СЧЁТ(D2:D500)/СЧЁТЗ(A2:A500)</td>
+</tr>
+<tr>
+<td>Доля дошедших за 7 дней</td>
+<td>=СЧЁТЕСЛИ(D2:D500;»&lt;=7»)/СЧЁТЗ(A2:A500)</td>
+</tr>
+</tbody>
+</table></div>
+<p>В английской версии это MEDIAN, PERCENTILE, COUNT, COUNTA и COUNTIF, а разделитель аргументов - запятая. Если в выгрузке есть время, умножьте разницу на 24, чтобы получить часы.</p>
+<p>Медиана и перцентили считаются только по тем, кто дошёл. Поэтому доля дошедших - обязательная вторая цифра. Без неё продукт, где до ценности добираются трое из сотни, но быстро, выглядит отлично.</p>
+<p>Ещё одна поправка касается свежих пользователей. Тот, кто зарегистрировался вчера, ещё не успел дойти до ценности. Долю за 7 или 14 дней считайте только по тем, кто пришёл раньше этого срока.</p>
+<h2 id="kak-poschitat-ttv-v-sql-ili-produktovoy-analitike">Как посчитать TTV в SQL или продуктовой аналитике?</h2>
+<p>Достаточно двух событий с user_id и временем: стартового и события ценности. Запрос берёт первое появление каждого из них, считает разницу и перцентили.</p>
+<pre><code class="language-sql">-- PostgreSQL. Таблица events: user_id, event_name, event_time
+with starts as (
+  select user_id, min(event_time) as start_at
+  from events
+  where event_name = 'signup'
+  group by user_id
+),
+value_events as (
+  select user_id, min(event_time) as value_at
+  from events
+  where event_name = 'report_created'
+  group by user_id
+),
+ttv as (
+  select
+    s.user_id,
+    extract(epoch from (v.value_at - s.start_at)) / 3600 as ttv_hours
+  from starts s
+  left join value_events v
+    on v.user_id = s.user_id and v.value_at &gt;= s.start_at
+  where s.start_at &lt; now() - interval '14 days'
+)
+select
+  count(*) as users,
+  count(ttv_hours) as reached,
+  round(count(ttv_hours)::numeric / count(*), 2) as share_reached,
+  percentile_cont(0.5) within group (order by ttv_hours) as p50_hours,
+  percentile_cont(0.75) within group (order by ttv_hours) as p75_hours,
+  percentile_cont(0.9) within group (order by ttv_hours) as p90_hours,
+  avg(case when ttv_hours &lt;= 24 * 7 then 1.0 else 0 end) as share_7d
+from ttv;
+</code></pre>
+<p>Левое соединение сохраняет тех, кто не дошёл, а фильтр на 14 дней убирает слишком свежих. Чтобы разбить результат по каналам или тарифам, присоедините таблицу пользователей и добавьте группировку. В готовых системах продуктовой аналитики TTV обычно строится как воронка из двух шагов со временем между ними. Проверьте, что инструмент показывает медиану.</p>
+<p>Если аналитики пока нет, первую версию можно собрать логами в своей базе: таблица с user_id, названием события и временем. Я часто вижу, как команды откладывают измерения до запуска рекламы или до готовности всего функционала. В итоге они месяцами не понимают, где ломается воронка. Двух событий хватит, чтобы начать.</p>
+<p>Та же таблица событий пригодится для удержания (retention). Как его посчитать, разобрано в статье <a href="/blog/kak-poschitat-retention-sql/">как посчитать retention в SQL</a>.</p>
+<h2 id="pochemu-srednee-vremya-do-tsennosti-obmanyvaet-i-chto-smotre">Почему среднее время до ценности обманывает и что смотреть вместо него?</h2>
+<p>У TTV почти всегда длинный хвост: несколько пользователей, которым понадобились недели, тянут среднее вверх. Поэтому Amplitude рекомендует смотреть медиану вместе с 75-м и 90-м перцентилями.</p>
+<p>Среднее удобно как быстрый ориентир. Например, калькулятор calculate.co.nz делит суммарные дни на число клиентов: 4500 дней на 300 клиентов дают 15 дней. Но за такой цифрой может стоять и ровная картина, и половина клиентов с результатом за день плюс хвост на месяцы. Решения в этих двух случаях нужны разные.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Что показывает</th>
+<th>Какое решение подсказывает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Медиана</td>
+<td>путь типичного пользователя</td>
+<td>совпадает ли он с обещанием</td>
+</tr>
+<tr>
+<td>75-й перцентиль</td>
+<td>путь медленных, но нормальных</td>
+<td>хватает ли длины триала или пилота</td>
+</tr>
+<tr>
+<td>90-й перцентиль</td>
+<td>хвост, где люди застревают</td>
+<td>кого вести вручную</td>
+</tr>
+<tr>
+<td>Доля за 1, 7 и 14 дней</td>
+<td>сколько вообще доходит</td>
+<td>где терять меньше людей</td>
+</tr>
+</tbody>
+</table></div>
+<p>Сегментируйте всё это по каналам, ролям и размеру компании. Медиана по всей базе часто смешивает два разных продукта: быстрый для одних клиентов и медленный для других.</p>
+<div class="admonition practice">
+<p class="admonition-title">Из практики getmarket.fit</p>
+<p>B2B-платформа для автоматизации переписки с клиентами дала неделю бесплатного теста. Основатель объяснял выбор так: у конкурентов на соседнем рынке триал 3-4 дня, а неделя выглядит более щедрым предложением. При этом клиенты подключались очень по-разному: кому-то хватало дня, у кого-то только регистрация занимала несколько дней. На вопрос, сколько проходит от подключения до первой победы, точного ответа не было. Длину триала выбрали по аналогии с конкурентами, и никто не проверял, успевает ли медленная часть клиентов дойти до результата. Договорились сначала измерить время от подключения до первого результата по сегментам и уже от него считать длину триала.</p>
+</div>
+<h2 id="kakoy-time-to-value-schitaetsya-horoshim">Какой time to value считается хорошим?</h2>
+<p>Универсальной нормы нет. Ни Amplitude, ни Vitally, ни PayPro Global не дают числовых бенчмарков. У PayPro Global есть примеры расчёта (CRM 15 дней, инструмент управления проектами 10 дней, аналитика 3 дня), но это иллюстрации, а не нормы.</p>
+<p>Ориентир задаёте вы сами: своим обещанием на лендинге и длиной триала или пилота.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Что сравнить</th>
+<th>Нормально</th>
+<th>Тревожный сигнал</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Медиана TTV и обещание на лендинге</td>
+<td>медиана укладывается в обещание</td>
+<td>обещали минуты, медиана в днях</td>
+</tr>
+<tr>
+<td>75-й перцентиль и длина триала или пилота</td>
+<td>триал длиннее с запасом</td>
+<td>четверть клиентов не успевает</td>
+</tr>
+<tr>
+<td>Доля дошедших до ценности к концу триала</td>
+<td>большинство когорты</td>
+<td>меньшинство</td>
+</tr>
+<tr>
+<td>Медиана по когортам</td>
+<td>снижается от месяца к месяцу</td>
+<td>растёт после релизов</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition practice">
+<p class="admonition-title">Из практики getmarket.fit</p>
+<p>B2B SaaS для технических команд обещал на главной странице результат за 2-5 минут. Люди регистрировались, запускали демо-проект и уходили, оставалось меньше процента. Основатель объяснял это тем, что пользователи ищут волшебную кнопку. На деле создать свой проект было заметно сложнее, чем обещал лендинг. Руководитель с кучей дел не успевал получить быструю победу и не делегировал то, в чём сам не разобрался. Решили пройти путь от регистрации до первой пользы, замерить реальное время и разбить создание первого проекта на маленькие шаги, даже ценой продуктовой доработки.</p>
+</div>
+<p>С пилотами в B2B правило то же: пилот должен быть длиннее медианного TTV с запасом, лучше по 75-му перцентилю. Я видел десятки случаев, когда конверсия пилотов низкая, а причина в активации внутри пилота. В одном сервисе пилот длился две недели, в оплату переходило около 29% при цели 50-60%. В другом из примерно 120 пилотов платить начинал примерно каждый десятый. В обоих случаях люди просто не доходили до понятного результата за отведённое время.</p>
+<h2 id="kak-sokratit-ttv-kogda-tsifry-poschitany">Как сократить TTV, когда цифры посчитаны?</h2>
+<p>Уберите всё, что стоит между стартом и первой ценностью, а затем перестройте триал вокруг момента ценности. Потом сравните метрики до и после изменений.</p>
+<h3 id="kakie-barery-ubrat-pervymi">Какие барьеры убрать первыми?</h3>
+<p>Начните с шагов, на которых теряется больше всего людей. В сервисе для соискателей из примерно 500 регистраций профиль заполняли около 140, а до первого действия доходили около 90. На первом шаге просили много полей сразу, включая мессенджер, хотя люди не понимали, зачем он нужен. Гипотеза была такой: просить только загрузку резюме, а остальное достать из него.</p>
+<p>Способ входа тоже может быть барьером. В одном стартапе около 70% людей терялись на подтверждении входа через Telegram. После замены на SMS вход стал нормальным. Запрос доступа к приватным данным, например к перепискам, работает похоже: его лучше переносить на момент, когда человек уже увидел пользу.</p>
+<h3 id="kak-uprostit-pervyy-shag">Как упростить первый шаг?</h3>
+<p>Разбейте первый шаг на мини-шаги и дайте шаблоны вместо пустой формы. Если для начала работы пользователь должен сам настроить типы событий и написать промпт, до результата дойдут только подготовленные. Готовый пример, который можно поправить, сокращает путь сильнее любых подсказок.</p>
+<h3 id="kak-perestroit-trial-i-pilot">Как перестроить триал и пилот?</h3>
+<p>Задайте рамку теста. В сервисе для найма около 70% компаний прокликивали задания за пятнадцать минут на своих сотрудниках и разочаровывались результатом. Тестировать новый инструмент клиент не умеет, поэтому рамку должен задать продукт: реальная вакансия, настоящие кандидаты, отчёт в конце. На демо стоит говорить меньше про устройство продукта и больше про то, сколько времени займёт работа клиента.</p>
+<h3 id="chto-merit-posle-izmeneniy">Что мерить после изменений?</h3>
+<p>Мерьте те же метрики по когортам до и после: медиану, 75-й перцентиль, долю дошедших за 7 дней и конверсию в оплату. Если медиана упала, а конверсия не сдвинулась, проверьте, то ли событие вы считаете ценностью. Больше идей для первого шага есть в статье про <a href="/blog/onboarding-polzovatelej/">онбординг пользователей</a>, а как вписать TTV в общий набор цифр, разобрано в материале про <a href="/blog/metriki-startapa/">метрики стартапа</a>.</p>
+<p>Калькулятор TTV собирается за вечер: две колонки с датами, медиана, два перцентиля и доля дошедших. Самая трудная часть - выбрать событие ценности по данным платящих клиентов, а не по активности самых заметных. Когда эта цифра есть, длина триала, обещание на лендинге и рамка пилота перестают быть догадкой и начинают опираться на реальный путь ваших пользователей.</p>
+    </div>
+    <section class="faq" id="faq">
+      <h2>Частые вопросы</h2>
+      <div class="faq-item"><h3>Что такое time to value простыми словами?</h3><p>Это время от момента, когда человек получил доступ к продукту, до первого результата, ради которого он пришёл. Вход в систему, открытые экраны и клики результатом не считаются.</p></div>
+      <div class="faq-item"><h3>Как посчитать time to value в Excel?</h3><p>Выгрузите user_id, дату старта и дату первого события ценности, затем в отдельной колонке посчитайте разницу дат. По этой колонке возьмите МЕДИАНА и ПРОЦЕНТИЛЬ для 0,75 и 0,9. Долю дошедших до ценности посчитайте отдельно через СЧЁТ и СЧЁТЗ.</p></div>
+      <div class="faq-item"><h3>Чем time to value отличается от time to first value?</h3><p>Time to first value измеряет путь до первого значимого результата, обычно именно его считают в онбординге. Под time to value иногда понимают более длинный путь до полной ценности, например до завершённого внедрения в B2B. Поэтому стоит явно зафиксировать, какое событие у вас считается финишем.</p></div>
+      <div class="faq-item"><h3>Какой time to value считается хорошим?</h3><p>Универсальной нормы нет: Amplitude, Vitally и PayPro Global не дают числовых бенчмарков. Рабочий ориентир такой: медиана укладывается в обещание на лендинге, а 75-й перцентиль с запасом помещается в длину триала или пилота.</p></div>
+      <div class="faq-item"><h3>Что взять за стартовую точку TTV: регистрацию или оплату?</h3><p>Берите первый доступ к продукту. Для продуктов с самостоятельным стартом это регистрация, для B2B это выдача доступа после договора. Оплату и подписание договора лучше отслеживать отдельно как часть цикла сделки.</p></div>
+    </section>
+    <aside class="cta">
+  <div>
+    <div class="cta-title">Не растёт и непонятно почему?</div>
+    <p>Бесплатно, 30 минут: обсуждаем ваши метрики, находим узкое место и сразу даём пару идей, что можно изменить. Решение о продолжении всегда ваше.</p>
+  </div>
+  <a class="btn" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Записаться на экспресс-диагностику</a>
+</aside>
+
+    <section class="author-box">
+      <div class="author-name"><a href="/about/victor-golubev/" rel="author">Виктор Голубев</a></div>
+      <div class="author-role">Основатель getmarket.fit, продуктовый консультант</div>
+      <p>Помогаю стартапам с первыми пользователями понять, что мешает следующему этапу роста: позиционирование, конверсия, удержание или монетизация. За два года работал с 50+ стартапами: SaaS, маркетплейсы, подписочные сервисы, EdTech и ИИ-продукты.</p>
+    </section>
+  </article>
+  <section class="related">
+    <h2>Читать дальше</h2>
+    <div class="grid"><article class="card">
+  <div class="kicker">Ответ · Активация и онбординг</div>
+  <h3><a href="/blog/time-to-value/">Time to value: что это, формула и как сократить TTV</a></h3>
+  <p>Time to value (TTV) - время от старта работы с продуктом до первого значимого результата для клиента. Старт - это регистрация или начало пилота, ценность - готовый результат, ради которого пришли. Считается так: время первого ценностного события минус время старта. Смотрят медиану и долю пользователей, дошедших до ценности.</p>
+</article>
+<article class="card">
+  <div class="kicker">Гайд · Активация и онбординг</div>
+  <h3><a href="/blog/aktivaciya-polzovatelej/">Активация пользователей: что это, aha-момент, формула</a></h3>
+  <p>Активация пользователей - это момент, когда новый человек впервые получает реальную пользу от продукта и совершает целевое действие, после которого он с большей вероятностью вернётся. Это не регистрация и не пройденный онбординг. Коэффициент активации - доля новых пользователей, выполнивших целевое действие за выбранное окно, например за 7 дней. Событие активации находят, сравнивая поведение удержавшихся и ушедших.</p>
+</article>
+<article class="card">
+  <div class="kicker">Гайд · Активация и онбординг</div>
+  <h3><a href="/blog/onboarding-polzovatelej/">Онбординг пользователей: aha-момент, шаги и примеры</a></h3>
+  <p>Онбординг пользователей - это путь от регистрации до первой пользы в продукте. Сначала найдите aha-момент, то есть результат, после которого человек понимает ценность. Ищите его на данных купивших и активных. Затем уберите барьеры на пути к нему и измерьте конверсию по шагам и время до результата. Только после этого наращивайте трафик и функции.</p>
+</article>
+<article class="card">
+  <div class="kicker">Ответ · Удержание (retention)</div>
+  <h3><a href="/blog/kak-poschitat-retention-sql/">Как посчитать retention в SQL: запросы и формулы</a></h3>
+  <p>Retention rate считают так: число пользователей когорты, совершивших ценное действие в период N, делят на размер когорты и умножают на 100%. В SQL это CTE с первой датой активности через MIN, LEFT JOIN к событиям и COUNT(DISTINCT user_id). Отток равен 100% минус удержание. Незавершённые периоды из расчёта исключают.</p>
+</article>
+</div>
+  </section>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>© 2026 getmarket.fit — продуктовый консалтинг для стартапов</div>
+    <nav aria-label="Ссылки в подвале">
+      <a href="/">Главная</a> · <a href="/blog/">Блог</a> · <a href="/about/produktovyj-konsultant/">Услуги</a> · <a href="/instrumenty/">Инструменты</a> · <a href="/normy/">Нормы метрик</a> · <a href="/about/victor-golubev/">Об авторе</a> · <a href="/blog/feed.xml">RSS</a> · <a href="/about/privacy/">Конфиденциальность</a>
+    </nav>
+  </div>
+</footer><script>
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var g=a.getAttribute('data-goal')||(a.href.indexOf('https://mcp.getmarket.fit/')===0?'mcp':null);if(!g)return;
+ym(114067698,'reachGoal',g);gtag('event',g,{page_path:location.pathname});});
+var sent=false;window.addEventListener('scroll',function(){if(sent)return;var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>0.75){sent=true;
+ym(114067698,'reachGoal','read75');gtag('event','read75');}},{passive:true});
+</script>
+<script>(function(){var L='victor-golubev-oo5q5w/diagnostika',U='https://cal.com/'+L,on=false;function load(){if(on)return;on=true;(function(C,A,I){var p=function(a,ar){a.q.push(ar)},d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal,ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===I){var api=function(){p(api,arguments)},ns=ar[1];api.q=api.q||[];if(typeof ns==="string"){cal.ns[ns]=cal.ns[ns]||api;p(cal.ns[ns],ar);p(cal,["initNamespace",ns])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");Cal("init","diag",{origin:"https://app.cal.com"});Cal.ns.diag("ui",{theme:"light",hideEventTypeDetails:false,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#415AFE","cal-brand-emphasis":"#2C41E8","cal-brand-text":"#FFFFFF","cal-text-emphasis":"#111214"}}});Cal.ns.diag("on",{action:"bookingSuccessfulV2",callback:function(){try{ym(114067698,'reachGoal','cal_booking')}catch(e){}}})}window.gmfBook=function(){load();Cal.ns.diag('modal',{calLink:L,config:{layout:'month_view'}})};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.href&&a.href.indexOf(U)===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();window.gmfBook()}});window.addEventListener('load',function(){setTimeout(load,1500)});})();</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.nav details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.nav details[open]').forEach(function(d){d.removeAttribute('open')})});</script>
+</body>
+</html>
