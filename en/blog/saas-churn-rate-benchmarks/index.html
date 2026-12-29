@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Churn Rate Benchmarks: Monthly, Annual, B2B, B2C</title>
+<meta name="description" content="SaaS churn rate benchmarks: average monthly and annual churn for B2B and B2C, how to convert monthly to annual, and what&#39;s normal at your stage.">
+<link rel="canonical" href="https://getmarket.fit/en/blog/saas-churn-rate-benchmarks/"><meta property="og:site_name" content="getmarket.fit">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SaaS Churn Rate Benchmarks: Monthly, Annual, B2B, B2C">
+<meta property="og:description" content="SaaS churn rate benchmarks: average monthly and annual churn for B2B and B2C, how to convert monthly to annual, and what&#39;s normal at your stage.">
+<meta property="og:url" content="https://getmarket.fit/en/blog/saas-churn-rate-benchmarks/"><meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:modified_time" content="2026-12-30">
+<link rel="alternate" type="text/markdown" href="/en/blog/saas-churn-rate-benchmarks/index.md">
+<link rel="alternate" type="application/rss+xml" title="getmarket.fit blog" href="/en/blog/feed.xml">
+<meta name="yandex-verification" content="3e13cbe8ddd20a41"><link rel="preload" href="/blog/static/fonts/geologica-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/blog/static/fonts/literata-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/static/blog.css?v=abeadadbfe">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://getmarket.fit/#org",
+   "name": "getmarket.fit",
+   "url": "https://getmarket.fit/",
+   "description": "Продуктовый консалтинг для стартапов с первой выручкой: находим, где теряются пользователи и платежи, и собираем план действий.",
+   "logo": "https://getmarket.fit/blog/static/logo.png",
+   "sameAs": [
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://getmarket.fit/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://getmarket.fit/en/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "SaaS Churn Rate Benchmarks: Monthly, Annual, B2B, B2C",
+     "item": "https://getmarket.fit/en/blog/saas-churn-rate-benchmarks/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://getmarket.fit/en/blog/saas-churn-rate-benchmarks/#article",
+   "mainEntityOfPage": "https://getmarket.fit/en/blog/saas-churn-rate-benchmarks/",
+   "url": "https://getmarket.fit/en/blog/saas-churn-rate-benchmarks/",
+   "headline": "SaaS Churn Rate Benchmarks: Monthly, Annual, B2B, B2C",
+   "description": "SaaS churn rate benchmarks: average monthly and annual churn for B2B and B2C, how to convert monthly to annual, and what's normal at your stage.",
+   "abstract": "There is no single SaaS churn benchmark. Published figures for B2B SaaS cluster around 3.8-7.5% annual churn, well under 1% a month, while Paddle shows products with ARPU under $100 a month losing 3-16% of revenue monthly. Compare your number only with a benchmark that measures the same thing: logo or revenue, monthly or annual, same segment.",
+   "inLanguage": "en",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "author": {
+    "@type": "Person",
+    "@id": "https://getmarket.fit/about/victor-golubev/#person",
+    "name": "Victor Golubev",
+    "jobTitle": "Founder of getmarket.fit, product consultant",
+    "sameAs": [
+     "https://www.linkedin.com/in/victor-golubev-7610a058/",
+     "https://t.me/vsgol",
+     "https://t.me/marketfit14"
+    ]
+   },
+   "publisher": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "wordCount": 2873,
+   "keywords": "saas churn rate benchmarks"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the average churn rate for SaaS companies?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "There is no single average. Sources quoting B2B SaaS put annual churn around 3.8-7.5% depending on company size, while a Recurly 2018 sample cited by Paddle shows about 4.8% monthly churn across SaaS, which compounds to roughly 45% a year."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a good monthly churn rate for SaaS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Under 1% a month is good for mid-market and enterprise SaaS, and under 3% is good for small-business SaaS. Before product-market fit, up to 5% a month is usually treated as acceptable."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the annual churn rate for SaaS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Figures for B2B SaaS range from about 3.8% a year for enterprise to about 7.5% for small-business products. Self-serve subscription businesses often lose 30-45% of customers a year, so check which segment a benchmark describes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you convert monthly churn to annual churn?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use annual churn = 1 - (1 - monthly churn)^12. A 1% monthly rate equals 11.4% a year, 2% equals 21.5%, 3% equals 30.6% and 5% equals 46%. Multiplying the monthly rate by 12 overstates annual churn."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is B2B SaaS churn lower than B2C SaaS churn?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually yes, because contracts and switching costs keep business customers longer. Churnkey data shows voluntary annual churn is close for self-serve B2B and B2C (38% and 39%), while B2C loses a larger share to failed payments (24% of churn against 16%)."
+     }
+    }
+   ]
+  }
+ ]
+}</script><script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114067698,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DCLWKHR7FQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DCLWKHR7FQ');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/en/"><span class="logo-get">get</span>marketfit</a>
+    <div class="nav">
+      <nav class="nav-links" aria-label="Sections">
+        <a href="/en/#cases">Cases</a>
+        <a href="/en/blog/">Blog</a>
+      </nav>
+      <a class="btn btn-sm" href="https://calendly.com/v-s-golubev/marketfit14" target="_blank" rel="noopener" data-goal="consult">Free diagnostic</a>
+    </div>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumbs">
+<a href="/en/">Home</a><span aria-hidden="true"> / </span><a href="/en/blog/">Blog</a><span aria-hidden="true"> / </span><span aria-current="page">SaaS Churn Rate Benchmarks: Monthly, Annual, B2B, B2C</span>  </nav>
+  <article class="post">
+    <header class="post-head">
+      <div class="kicker">Guide · Retention</div>
+      <h1>SaaS Churn Rate Benchmarks: Monthly, Annual, B2B, B2C</h1>
+      <div class="byline">
+        <a href="https://www.linkedin.com/in/victor-golubev-7610a058/" rel="author">Victor Golubev</a>
+        <span>· Published <time datetime="2026-12-30">December 30, 2026</time></span>
+        <span>· 13 min read</span>
+      </div>
+    </header>
+    <section class="tldr" aria-label="Short answer">
+      <div class="tldr-label">Short answer</div>
+      <p>There is no single SaaS churn benchmark. Published figures for B2B SaaS cluster around 3.8-7.5% annual churn, well under 1% a month, while Paddle shows products with ARPU under $100 a month losing 3-16% of revenue monthly. Compare your number only with a benchmark that measures the same thing: logo or revenue, monthly or annual, same segment.</p>
+    </section>
+    <details class="toc" open>
+      <summary>Contents</summary>
+      <ol><li><a href="#what-is-the-average-churn-rate-for-saas">What is the average churn rate for SaaS?</a></li><li><a href="#what-is-a-good-monthly-churn-rate-for-saas">What is a good monthly churn rate for SaaS?</a></li><li><a href="#what-is-the-annual-churn-rate-for-saas-and-how-do-you-conver">What is the annual churn rate for SaaS, and how do you convert monthly churn?</a></li><li><a href="#what-is-the-churn-rate-benchmark-for-b2b-vs-b2c-saas">What is the churn rate benchmark for B2B vs B2C SaaS?</a></li><li><a href="#why-do-the-benchmarks-on-the-web-contradict-each-other">Why do the benchmarks on the web contradict each other?</a></li><li><a href="#does-my-churn-rate-matter-if-i-have-10-50-customers">Does my churn rate matter if I have 10-50 customers?</a></li><li><a href="#what-causes-high-churn-in-early-stage-saas-and-is-it-the-ben">What causes high churn in early-stage SaaS (and is it the benchmark gap you should fix)?</a></li><li><a href="#how-do-you-use-churn-benchmarks-to-decide-what-to-work-on">How do you use churn benchmarks to decide what to work on?</a></li><li><a href="#faq">FAQ</a></li></ol>
+    </details>
+    <div class="prose">
+      <p>Most founders search for this number after a bad month. The honest answer is a set of ranges that depend on what you measure, who you sell to and how often you bill. Below are the published benchmarks with their sources, how to read them, and when churn is not yet the number to work on.</p>
+<h2 id="what-is-the-average-churn-rate-for-saas">What is the average churn rate for SaaS?</h2>
+<p>There is no single average. Figures quoted for B2B SaaS sit around 3.8-7.5% a year, while broader studies of subscription companies land near 5% a month, which compounds to roughly 45% a year.</p>
+<p>Both numbers can be right at the same time. They measure different things: annual or monthly periods, customers or revenue, enterprise contracts or card-paid small-business plans. Before you compare yourself to any of them, check which metric the source reports.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Figure</th>
+<th>What it measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vena Solutions</td>
+<td>About 3.8% average, 4.9% for B2B</td>
+<td>Annual churn (taken from the page summary, not verified in full)</td>
+</tr>
+<tr>
+<td>Userjot</td>
+<td>7.5% small business, 5.2% mid-market, 3.8% enterprise</td>
+<td>Annual churn by company size, no data source named</td>
+</tr>
+<tr>
+<td>Recurly 2018 sample, cited by Paddle</td>
+<td>About 4.8% for SaaS</td>
+<td>Monthly churn, 1,500+ subscription companies</td>
+</tr>
+<tr>
+<td>Churnkey</td>
+<td>38% B2B, 39% B2C</td>
+<td>Annual voluntary churn only</td>
+</tr>
+<tr>
+<td>Paddle</td>
+<td>3-16% at ARPU under $100, 2-6% over $500</td>
+<td>Monthly gross revenue churn</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read this table as a set of different rulers. An enterprise vendor with annual contracts and a $30 tool for freelancers will never share a benchmark, and published averages blend both in proportions they rarely disclose.</p>
+<h2 id="what-is-a-good-monthly-churn-rate-for-saas">What is a good monthly churn rate for SaaS?</h2>
+<p>A good monthly customer churn rate is under 1% for mid-market and enterprise SaaS and under 3% for small-business SaaS. Before product-market fit, up to 5% a month is usually treated as acceptable.</p>
+<p>These bands come from Userjot, which does not name a data source, so treat them as a rule of thumb. They match what I see in practice: the smaller the customer, the faster it leaves, because small businesses close, switch tools cheaply and rarely sign contracts.</p>
+<p>Price matters as much as segment. Paddle splits monthly gross revenue churn by ARPU:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ARPU per month</th>
+<th>Monthly gross revenue churn</th>
+<th>Median</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Under $100</td>
+<td>3-16%</td>
+<td>6-9%</td>
+</tr>
+<tr>
+<td>Over $500</td>
+<td>2-6%</td>
+<td>3-4%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Paddle measures revenue, Userjot measures customers. A product can lose 4% of its logos and 2% of its revenue in the same month if the leavers are the smallest accounts.</p>
+<p>Low-price B2B churn often has a structural cause. One founder of a cheap tool for small businesses told me clients left because their business closed or they changed contractors. Looking closer, the contractor had usually bought the service, and the owner often did not know it was running on their site. When the contractor left, nobody who stayed could see the value. For targets by stage and price, see <a href="/en/blog/good-churn-rate/">good churn rate for SaaS</a>.</p>
+<h2 id="what-is-the-annual-churn-rate-for-saas-and-how-do-you-conver">What is the annual churn rate for SaaS, and how do you convert monthly churn?</h2>
+<p>Annual churn equals 1 - (1 - monthly churn)^12. A 1% monthly rate becomes 11.4% a year, 3% becomes 30.6%, and 5% becomes 46%.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Monthly churn</th>
+<th>Annual churn (compounded)</th>
+<th>Monthly x 12 (wrong)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5%</td>
+<td>5.8%</td>
+<td>6%</td>
+</tr>
+<tr>
+<td>1%</td>
+<td>11.4%</td>
+<td>12%</td>
+</tr>
+<tr>
+<td>2%</td>
+<td>21.5%</td>
+<td>24%</td>
+</tr>
+<tr>
+<td>3%</td>
+<td>30.6%</td>
+<td>36%</td>
+</tr>
+<tr>
+<td>5%</td>
+<td>46%</td>
+<td>60%</td>
+</tr>
+<tr>
+<td>7%</td>
+<td>58.1%</td>
+<td>84%</td>
+</tr>
+<tr>
+<td>10%</td>
+<td>71.8%</td>
+<td>120%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Multiplying by 12 assumes each month you lose the same share of the original base. In reality each month’s churn applies to a smaller base. At 1% the error is small; at 10% it gives an impossible figure above 100%.</p>
+<p>The reverse formula is monthly = 1 - (1 - annual)^(1/12). So 3-5% annual churn equals about 0.25-0.43% a month. This is why under 1% monthly and 3-5% annual describe the same healthy B2B business, and why a source quoting 3-5% monthly for B2B SaaS describes a very different population.</p>
+<p>Billing period changes the picture. Userjot reports that monthly billing churns 2-3 times more than annual billing. On an annual book, churn concentrates at renewal: monthly numbers look calm for eleven months and then jump, so track renewal rate by cohort instead. The mechanics are in <a href="/en/blog/monthly-churn-rate/">monthly churn rate</a>, and you can check your own numbers with the <a href="/en/blog/churn-rate-calculator/">churn rate calculator</a>.</p>
+<h2 id="what-is-the-churn-rate-benchmark-for-b2b-vs-b2c-saas">What is the churn rate benchmark for B2B vs B2C SaaS?</h2>
+<p>B2B SaaS churn is usually lower, because contracts, integrations and team habits make switching expensive. B2C churns faster and loses more to failed payments: Churnkey puts involuntary churn at 24% of annual churn in B2C against 16% in B2B.</p>
+<p>Churnkey’s voluntary report shows annual voluntary churn of 38% for B2B and 39% for B2C, almost identical. That surprises people who expect B2B to be several times lower. Their sample is subscription businesses using a cancellation tool, mostly self-serve and card-paid, where B2B behaves a lot like B2C. Use any benchmark as a range and pick the source closest to how you sell.</p>
+<h3 id="why-do-consumer-subscriptions-churn-after-one-job-is-done">Why do consumer subscriptions churn after one job is done?</h3>
+<p>In B2C, churn is often set by the use case itself. I have seen this many times: a health check where people study their results for about three days and then forget the service; a hiking app where people pay once to download maps for one trip; an AI tool that cleans up your subscriptions, after which there is nothing left to do.</p>
+<p>The fix is to design a reason to return, or to accept the one-off model and make the economics work on the first purchase. For the health check, that meant a referral bonus at the moment of excitement and reminders when the data goes stale in six to twelve months. A similar service saw customers return once every year or so, which is rare enough to be forgotten; smaller follow-up checks at three months were the proposed answer. For app-specific numbers, see <a href="/en/blog/mobile-app-retention-rate/">mobile app retention rate</a>.</p>
+<h3 id="why-are-failed-payments-churn-too">Why are failed payments churn too?</h3>
+<p>A subscription that stopped charging is churn, even if the user never pressed cancel.</p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>A web tool for small teams and freelancers had around a hundred cards attached, but only about half of them were actually paying. The billing system retried failed charges for about two weeks and then stopped. The founder counted the rest as recoverable revenue, since none of them had unsubscribed. It turned out many users sign up with virtual cards that have a zero balance, precisely so the charge fails. We agreed to stop counting these subscriptions in revenue forecasts, measure only subscriptions that actually charged, and put the effort into real conversion to paid. A user who needs the product fixes their card on their own.</p>
+</div>
+<p>Dunning emails recover real customers with expired cards. They will not recover someone who never meant to pay.</p>
+<h2 id="why-do-the-benchmarks-on-the-web-contradict-each-other">Why do the benchmarks on the web contradict each other?</h2>
+<p>Because they measure different things on different samples. Most disagreements disappear once you check the metric, the period and who was in the dataset.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What differs</th>
+<th>How it shifts the number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logo vs revenue churn</td>
+<td>Revenue churn is lower when small accounts leave, higher when a large one leaves</td>
+</tr>
+<tr>
+<td>Gross vs net churn</td>
+<td>Net churn subtracts expansion and can go below zero</td>
+</tr>
+<tr>
+<td>Monthly vs annual</td>
+<td>1% monthly and 11.4% annual are the same business</td>
+</tr>
+<tr>
+<td>Company size mix</td>
+<td>Enterprise-heavy samples show 3-4% a year, self-serve samples 30% and more</td>
+</tr>
+<tr>
+<td>Voluntary vs total</td>
+<td>Churnkey reports voluntary churn separately; adding involuntary raises the total</td>
+</tr>
+<tr>
+<td>Data age and origin</td>
+<td>The Recurly sample is from 2018; Userjot names no source</td>
+</tr>
+</tbody>
+</table></div>
+<p>There is also survivorship bias. Benchmarks come from companies that use a billing or retention vendor, which means they already have paying customers, working payments and enough volume to appear in a dataset. Startups that lost everyone are not in it, and a vendor that sells churn tools naturally attracts companies worried about churn.</p>
+<p>None of this makes the data wrong. It describes a specific population. If a source does not say which churn, which period, how many companies and when, use it as a loose orientation only.</p>
+<h2 id="does-my-churn-rate-matter-if-i-have-10-50-customers">Does my churn rate matter if I have 10-50 customers?</h2>
+<p>Not as a percentage. At 11 customers, one lost account is 9% churn and two are 18%, so look at each customer individually and ask whether they reached a first useful result.</p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>A B2B tool for small project teams had about a dozen companies connected two months after launch, all on a free 30-day trial, and two or three had already left. The founder did not want to read anything into it until he had around 50 more companies, since the trend could be sampling noise. I agreed the percentages were meaningless at that size. But the qualitative picture was already clear: the users who logged in a couple of times and vanished never got a quick win, and some of the leavers were probably outside the target segment. We decided to stop waiting for a bigger sample, check by hand whether each new user reached the first result, and build a step-by-step guide to that result into the product.</p>
+</div>
+<p>A single large customer can also mask real retention. In a B2B HR product with about a dozen clients, the largest account grew its seats by roughly half. That is a genuine signal that the product solves someone’s pain, but one deal can outweigh everything else. Track expansion and module usage per account, and do not let one account become your retention story.</p>
+<p>Sometimes retention is simply not the problem. A content platform six months after launch had about two thirds of its registrations still active, and the founder wanted to work on retention. I would worry at around 10% active. With two thirds, the real question was how to monetize the audience already there.</p>
+<p>If nobody pays yet, month-two retention is tomorrow’s problem. A consumer AI bot for students had almost no payments, and the founder planned to track month-two retention. We moved the focus to conversion to paid first. Compare an AI service for creators that reached about 9% conversion and around a thousand paying users without knowing how many renewed: there, retention became the right next question. Conversion benchmarks are in <a href="/en/blog/saas-conversion-rate/">SaaS conversion rate</a>, and the retention formula is in <a href="/en/blog/customer-retention-rate/">customer retention rate</a>.</p>
+<p>My rule of thumb: treat churn as a percentage once a single lost account moves the rate by no more than a couple of points, which usually means 50 or more paying customers.</p>
+<h2 id="what-causes-high-churn-in-early-stage-saas-and-is-it-the-ben">What causes high churn in early-stage SaaS (and is it the benchmark gap you should fix)?</h2>
+<p>Early churn is usually activation failure: the user never reached value, so there was nothing to keep. Finding the step where people stop matters more than the gap to any benchmark.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What it usually is</th>
+<th>First fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Most users run only the demo project and leave</td>
+<td>The landing page promises results in minutes, real setup is harder</td>
+<td>Measure time to first win, split the first project into small steps</td>
+</tr>
+<tr>
+<td>Users connect data, open dashboards, never return</td>
+<td>A non-expert does not know what to look at</td>
+<td>Add recommendations and hints next to the main numbers</td>
+</tr>
+<tr>
+<td>Pilot ends and the client goes quiet</td>
+<td>Willingness to pay cooled after the value moment</td>
+<td>Shorten the pilot, make the offer right after value appears</td>
+</tr>
+<tr>
+<td>Executive likes the product, contract not renewed</td>
+<td>The buyer is not the user, the team never activated</td>
+<td>Activate end users before the renewal conversation</td>
+</tr>
+<tr>
+<td>Users drop sharply after day one</td>
+<td>No return triggers</td>
+<td>Reminders and weekly summaries tied to the user’s situation</td>
+</tr>
+</tbody>
+</table></div>
+<p>One B2B tool for technical teams collected several hundred registrations in five months without ads, yet retention was well under 1%. The founder blamed enterprise decision-makers and planned more cold outreach. The traffic was fine, since people came and signed up on their own. The leak was between signup and first action, and more traffic into that funnel would have been wasted.</p>
+<p>With a two-week pilot, the clients who went cold were the ones whose pilot overlapped with holidays. If value is visible by the second report, the offer should come then.</p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>An AI service for research and product teams sold a three-month paid implementation to three mid-sized companies. Revenue jumped quickly, and the founder believed the segment was working. About half of the executives used the product actively and liked it, but their teams never started, and the annual contract worth several times the pilot was not signed. The founder explained it as the clients needing to fix their internal processes first. What we saw was a buyer who was not the user: the clients paid for implementation, not for a result, and selling to the executive did not make the team adopt it. Adding a training partner channel was discussed but never tried, and the team returned to its earlier segment.</p>
+</div>
+<p>Founders often explain churn with outside causes: the business closed, the contractor changed, the client was not ready. Sometimes that is true. Check first whether there is a structural cause behind it, such as the person who pays not being the person who uses.</p>
+<p>The users who stay usually point to the real scenario. In a tool for small teams, two of eleven users were in the product every day, Saturdays included, because it replaced entering the same job in three separate systems. The calendar and other extras were barely used. Positioning around that one regular pain does more for retention than adding features.</p>
+<p>Return triggers belong in the product from day one. A language app saw 72% of new users start the first lesson, around 30% return the next day and about 7% after a week. Reminders tied to the user’s life situation were the first lever there. More on the first session in <a href="/en/blog/user-onboarding-best-practices/">user onboarding best practices</a>.</p>
+<h2 id="how-do-you-use-churn-benchmarks-to-decide-what-to-work-on">How do you use churn benchmarks to decide what to work on?</h2>
+<p>Compare your churn only with a benchmark from your segment, price band and billing period, then decide whether churn is your bottleneck at all. A blended average tells you very little.</p>
+<p>The decision rule I use:</p>
+<ol>
+<li>No paying customers, or conversion near zero: work on conversion to paid.</li>
+<li>Fewer than about 50 paying customers: read accounts one by one and ignore percentages.</li>
+<li>Enough customers and churn above your segment’s band: find the activation step where people stop and fix it.</li>
+<li>Churn within the band: work on acquisition and expansion, and check <a href="/en/blog/cac-payback-period/">CAC payback</a>.</li>
+</ol>
+<p>Judge feature requests by their effect on churn and expansion, not by how many people ask.</p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>An AI website builder had several thousand users and wanted to roughly double the base. The founder’s plan was to build what current customers requested: a proper database, catalogs and a cheaper plan for content sites. Customers were leaving, so closing their requests felt like the obvious move. My view was that a feature wanted by 5-10% of the base gives revenue growth in the tens of percent, around a fifth in this case, never multiples. Requests from current customers answer a retention and upsell question, which is worth answering, since those customers stay longer and pay more. Doubling the base needs a separate acquisition channel or a new niche. We split the roadmap by which metric each item moves: retention, upsell or acquisition.</p>
+</div>
+<p>People know their problem better than its solution, and their proposed fixes are often workarounds. Look for the pain behind the request and check whether it really stops them from using the product.</p>
+<p>Do not scale traffic while retention is weak. A self-help app earned under ten cents per user, with 30-day retention around 5-7%. Growing the audience did not fix that economics; the team had to rework onboarding and the paywall first. A digital goods marketplace kept about a fifth of a small, mostly one-off purchase, which is too little to pay for ads unless people come back.</p>
+<p>Finally, check that you are measuring at all. A web tool asked for email only when people saved or shared their work, so everyone who used it once and downloaded the result stayed anonymous. We set up step-by-step funnel metrics, starting with simple logs in the database, and moved the email request earlier. Cohorts are the next step: see <a href="/en/blog/cohort-analysis/">cohort analysis</a>.</p>
+<p>Benchmarks are useful as a sanity check once you know which ruler you are holding. Pick the one that matches your segment and billing, make sure you have enough paying customers for a percentage to mean something, and look for the moment users stop getting value before you try to close the gap.</p>
+    </div>
+    <section class="faq" id="faq">
+      <h2>FAQ</h2>
+      <div class="faq-item"><h3>What is the average churn rate for SaaS companies?</h3><p>There is no single average. Sources quoting B2B SaaS put annual churn around 3.8-7.5% depending on company size, while a Recurly 2018 sample cited by Paddle shows about 4.8% monthly churn across SaaS, which compounds to roughly 45% a year.</p></div>
+      <div class="faq-item"><h3>What is a good monthly churn rate for SaaS?</h3><p>Under 1% a month is good for mid-market and enterprise SaaS, and under 3% is good for small-business SaaS. Before product-market fit, up to 5% a month is usually treated as acceptable.</p></div>
+      <div class="faq-item"><h3>What is the annual churn rate for SaaS?</h3><p>Figures for B2B SaaS range from about 3.8% a year for enterprise to about 7.5% for small-business products. Self-serve subscription businesses often lose 30-45% of customers a year, so check which segment a benchmark describes.</p></div>
+      <div class="faq-item"><h3>How do you convert monthly churn to annual churn?</h3><p>Use annual churn = 1 - (1 - monthly churn)^12. A 1% monthly rate equals 11.4% a year, 2% equals 21.5%, 3% equals 30.6% and 5% equals 46%. Multiplying the monthly rate by 12 overstates annual churn.</p></div>
+      <div class="faq-item"><h3>Is B2B SaaS churn lower than B2C SaaS churn?</h3><p>Usually yes, because contracts and switching costs keep business customers longer. Churnkey data shows voluntary annual churn is close for self-serve B2B and B2C (38% and 39%), while B2C loses a larger share to failed payments (24% of churn against 16%).</p></div>
+    </section>
+    <aside class="cta">
+      <div>
+        <div class="cta-title">Growth stalled and you can't see why?</div>
+        <p>Free 30-minute diagnostic: we look at your metrics, find the bottleneck and give you a couple of ideas to try right away. What you do next is always your call.</p>
+      </div>
+      <a class="btn" href="https://calendly.com/v-s-golubev/marketfit14" target="_blank" rel="noopener" data-goal="consult">Book a free diagnostic</a>
+    </aside>
+    <section class="author-box">
+      <div class="author-name"><a href="https://www.linkedin.com/in/victor-golubev-7610a058/" rel="author">Victor Golubev</a></div>
+      <div class="author-role">Founder of getmarket.fit, product consultant</div>
+      <p>I help startups with first users find what blocks the next stage of growth: positioning, conversion, retention or monetization. Over two years I have worked with 50+ startups: SaaS, marketplaces, subscription apps, EdTech and AI products. Before that I led the test launch of new verticals at inDrive.</p>
+    </section>
+  </article>
+  <section class="related">
+    <h2>Read next</h2>
+    <div class="grid">      <article class="card">
+        <div class="kicker">Answer · Retention</div>
+        <h3><a href="/en/blog/good-churn-rate/">Good Churn Rate for SaaS: Benchmarks by Stage and Price</a></h3>
+        <p>A good churn rate for SaaS is about 3% of customers or less per month, roughly 31% a year. About 5% monthly, or 46% annually, is typical, and under 2% monthly is best-in-class for higher-priced B2B. Early-stage and low-price products run higher, so compare yourself against your stage and price.</p>
+      </article>      <article class="card">
+        <div class="kicker">Guide · Retention</div>
+        <h3><a href="/en/blog/monthly-churn-rate/">Monthly Churn Rate: Formula, Calculation, to Annual</a></h3>
+        <p>Monthly churn rate is the share of customers who were paying at the start of a month and stopped paying by its end. Divide the customers lost by the customers at the start and multiply by 100. To get annual churn, use 1 - (1 - monthly)^12, not monthly times 12. Below about 50 customers, the number is mostly noise.</p>
+      </article>      <article class="card">
+        <div class="kicker">Answer · Retention</div>
+        <h3><a href="/en/blog/churn-rate-calculator/">Churn Rate Calculator: Formula, Excel, Retention Rate</a></h3>
+        <p>To calculate churn rate, divide the customers you lost during a period by the customers you had at the start, then multiply by 100. For example, 10 lost out of 200 is 5%. Retention is 100% minus churn. To annualize monthly churn, use 1 minus (1 minus monthly churn) to the 12th power, so 5% monthly is about 46% a year.</p>
+      </article>      <article class="card">
+        <div class="kicker">Answer · Retention</div>
+        <h3><a href="/en/blog/customer-retention-rate/">Customer Retention Rate: Formula, Meaning, CRR Example</a></h3>
+        <p>Customer retention rate (CRR) is the share of customers you had at the start of a period who are still paying at the end. Formula: ((E - N) / S) × 100, where E is customers at the end, N is new customers gained and S is customers at the start. CRR equals 100% minus churn rate.</p>
+      </article>    </div>
+  </section>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>© 2026 getmarket.fit, product consulting for startups</div>
+    <nav aria-label="Footer links">
+      <a href="/en/">Home</a> · <a href="https://t.me/vsgol">Telegram</a> · <a href="https://www.linkedin.com/in/victor-golubev-7610a058/">LinkedIn</a>    </nav>
+  </div>
+</footer><script>
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var g=a.getAttribute('data-goal')||(a.href.indexOf('https://mcp.getmarket.fit/')===0?'mcp':null);if(!g)return;
+ym(114067698,'reachGoal',g);gtag('event',g,{page_path:location.pathname});});
+var sent=false;window.addEventListener('scroll',function(){if(sent)return;var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>0.75){sent=true;
+ym(114067698,'reachGoal','read75');gtag('event','read75');}},{passive:true});
+</script>
+<script>(function(){var L='victor-golubev-oo5q5w/diagnostika',U='https://cal.com/'+L,on=false;function load(){if(on)return;on=true;(function(C,A,I){var p=function(a,ar){a.q.push(ar)},d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal,ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===I){var api=function(){p(api,arguments)},ns=ar[1];api.q=api.q||[];if(typeof ns==="string"){cal.ns[ns]=cal.ns[ns]||api;p(cal.ns[ns],ar);p(cal,["initNamespace",ns])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");Cal("init","diag",{origin:"https://app.cal.com"});Cal.ns.diag("ui",{theme:"light",hideEventTypeDetails:false,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#415AFE","cal-brand-emphasis":"#2C41E8","cal-brand-text":"#FFFFFF","cal-text-emphasis":"#111214"}}});Cal.ns.diag("on",{action:"bookingSuccessfulV2",callback:function(){try{ym(114067698,'reachGoal','cal_booking')}catch(e){}}})}window.gmfBook=function(){load();Cal.ns.diag('modal',{calLink:L,config:{layout:'month_view'}})};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.href&&a.href.indexOf(U)===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();window.gmfBook()}});window.addEventListener('load',function(){setTimeout(load,1500)});})();</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.nav details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.nav details[open]').forEach(function(d){d.removeAttribute('open')})});</script>
+</body>
+</html>
