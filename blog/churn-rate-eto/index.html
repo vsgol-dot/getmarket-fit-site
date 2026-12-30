@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Churn rate это: что такое, формула и норма оттока</title>
+<meta name="description" content="Churn rate это доля клиентов, ушедших за период. Перевод, формула, связь с retention, нормы оттока и разбор из 50+ стартапов.">
+<link rel="canonical" href="https://getmarket.fit/blog/churn-rate-eto/"><meta property="og:site_name" content="getmarket.fit">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Churn rate это: что такое, формула и норма оттока">
+<meta property="og:description" content="Churn rate это доля клиентов, ушедших за период. Перевод, формула, связь с retention, нормы оттока и разбор из 50+ стартапов.">
+<meta property="og:url" content="https://getmarket.fit/blog/churn-rate-eto/"><meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:modified_time" content="2026-12-31">
+<meta property="article:author" content="https://getmarket.fit/about/victor-golubev/">
+<link rel="alternate" type="text/markdown" href="/blog/churn-rate-eto/index.md">
+<meta property="og:image" content="https://getmarket.fit/blog/img/churn-rate-eto.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="На старте отток мало что скажет, важнее, дошёл ли клиент до первой пользы"><meta name="yandex-verification" content="3e13cbe8ddd20a41"><link rel="preload" href="/blog/static/fonts/geologica-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/blog/static/fonts/literata-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/static/blog.css?v=abeadadbfe">
+<link rel="alternate" type="application/rss+xml" title="Блог getmarket.fit" href="/blog/feed.xml"><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://getmarket.fit/#org",
+   "name": "getmarket.fit",
+   "url": "https://getmarket.fit/",
+   "description": "Продуктовый консалтинг для стартапов с первой выручкой: находим, где теряются пользователи и платежи, и собираем план действий.",
+   "logo": "https://getmarket.fit/blog/static/logo.png",
+   "sameAs": [
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://getmarket.fit/about/victor-golubev/#person",
+   "name": "Виктор Голубев",
+   "jobTitle": "Основатель getmarket.fit, продуктовый консультант",
+   "url": "https://getmarket.fit/about/victor-golubev/",
+   "worksFor": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/victor-golubev-7610a058/",
+    "https://t.me/vsgol",
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Блог",
+     "item": "https://getmarket.fit/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Удержание (retention)",
+     "item": "https://getmarket.fit/blog/tema/retention/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Churn rate это: что такое, формула и норма оттока",
+     "item": "https://getmarket.fit/blog/churn-rate-eto/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://getmarket.fit/blog/churn-rate-eto/#article",
+   "mainEntityOfPage": "https://getmarket.fit/blog/churn-rate-eto/",
+   "url": "https://getmarket.fit/blog/churn-rate-eto/",
+   "headline": "Churn rate это: что такое, формула и норма оттока",
+   "description": "Churn rate это доля клиентов, ушедших за период. Перевод, формула, связь с retention, нормы оттока и разбор из 50+ стартапов.",
+   "abstract": "Churn rate, или коэффициент оттока, это доля клиентов, которые ушли за период, в процентах от числа клиентов на начало периода. Формула: ушедшие / клиенты на начало × 100%, новых клиентов в знаменатель не включают. Удержание равно 100% минус отток. Для SaaS ориентир 4-6% в месяц, но стартапу полезнее сравнивать собственные когорты между собой.",
+   "inLanguage": "ru-RU",
+   "datePublished": "2026-12-31",
+   "dateModified": "2026-12-31",
+   "author": {
+    "@id": "https://getmarket.fit/about/victor-golubev/#person"
+   },
+   "publisher": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "wordCount": 1782,
+   "image": "https://getmarket.fit/blog/img/churn-rate-eto.png",
+   "keywords": "churn rate это"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Как правильно перевести churn rate на русский?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Churn rate переводят как коэффициент оттока или уровень оттока. В разговоре чаще говорят просто отток клиентов."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Чем churn rate отличается от retention rate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Отток показывает долю ушедших клиентов, удержание показывает долю оставшихся за тот же период. Вместе они дают 100%, поэтому при оттоке 6% в месяц удержание равно 94%."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Какой churn rate считается хорошим для SaaS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "По данным Recurly, средний месячный отток в SaaS около 5,6%, а Unisender называет ориентир 4-6%. Для стартапа на первой выручке важнее, снижается ли отток от когорты к когорте."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Как посчитать churn rate по выручке (MRR churn)?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Сложите регулярную выручку, потерянную за месяц из-за отмен и понижения тарифов, разделите на MRR на начало месяца и умножьте на 100%. Это gross MRR churn, а если вычесть выручку от допродаж, получится net MRR churn."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Что такое пассивный (невольный) отток и как его снизить?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Это уход клиентов, у которых не прошёл платёж, хотя они не отменяли подписку. Его снижают повторными попытками списания и письмами с просьбой обновить карту, но в выручку стоит включать только реально оплаченные подписки."
+     }
+    }
+   ]
+  }
+ ]
+}</script><script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114067698,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DCLWKHR7FQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DCLWKHR7FQ');</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/"><span class="logo-get">get</span>marketfit</a>
+    <div class="nav">
+      <nav class="nav-links" aria-label="Разделы">
+        <a href="/blog/">Блог</a>
+        <details class="dd"><summary>Инструменты</summary>
+          <div class="menu"><a href="/instrumenty/kalkulyator-yunit-ekonomiki/">Калькулятор юнит-экономики</a><a href="/instrumenty/kalkulyator-tochki-bezubytochnosti/">Калькулятор безубыточности</a><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a><div class="sep"></div><a href="/normy/">Нормы метрик</a><a href="/instrumenty/">Все инструменты и шаблоны</a></div>
+        </details>
+      </nav>
+      <a class="btn btn-sm" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Экспресс-диагностика</a>
+      <details class="burger"><summary aria-label="Меню"><span></span></summary>
+        <div class="menu"><a class="menu-cta" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Экспресс-диагностика</a><a href="/blog/">Блог</a><div class="sep"></div><a href="/instrumenty/">Инструменты и шаблоны</a><a href="/normy/">Нормы метрик</a><a href="/instrumenty/audit-lendinga/">Бесплатный аудит лендинга</a></div>
+      </details>
+    </div>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Хлебные крошки">
+<a href="/blog/">Блог</a><span aria-hidden="true"> / </span><a href="/blog/tema/retention/">Удержание (retention)</a><span aria-hidden="true"> / </span><span aria-current="page">Churn rate это: что такое, формула и норма оттока</span></nav>
+
+  <article class="post">
+    <header class="post-head">
+      <div class="kicker">Ответ · <a href="/blog/tema/retention/">Удержание (retention)</a></div>
+      <h1>Churn rate это: что такое, формула и норма оттока</h1>
+      <div class="byline">
+        <a href="/about/victor-golubev/" rel="author">Виктор Голубев</a>
+        <span>· Опубликовано <time datetime="2026-12-31">31 декабря 2026</time></span>
+        <span>· 10 мин чтения</span>
+      </div>
+    </header>
+    <section class="tldr" aria-label="Коротко">
+      <div class="tldr-label">Коротко</div>
+      <p>Churn rate, или коэффициент оттока, это доля клиентов, которые ушли за период, в процентах от числа клиентов на начало периода. Формула: ушедшие / клиенты на начало × 100%, новых клиентов в знаменатель не включают. Удержание равно 100% минус отток. Для SaaS ориентир 4-6% в месяц, но стартапу полезнее сравнивать собственные когорты между собой.</p>
+    </section>
+<figure class="post-chart"><img src="/blog/img/churn-rate-eto.png" alt="На старте отток мало что скажет, важнее, дошёл ли клиент до первой пользы" width="1200" height="630" loading="eager"></figure>    <details class="toc" open>
+      <summary>Содержание</summary>
+      <ol><li><a href="#chto-takoe-churn-rate-prostymi-slovami">Что такое churn rate простыми словами?</a></li><li><a href="#kak-poschitat-churn-rate-formula-i-primer">Как посчитать churn rate: формула и пример?</a></li><li><a href="#kakie-byvayut-vidy-ottoka">Какие бывают виды оттока?</a></li><li><a href="#kakoy-churn-rate-schitaetsya-normalnym">Какой churn rate считается нормальным?</a></li><li><a href="#pochemu-klienty-uhodyat-i-chto-s-etim-delat">Почему клиенты уходят и что с этим делать?</a></li><li><a href="#kogda-schitat-churn-rate-rano-ili-bessmyslenno">Когда считать churn rate рано или бессмысленно?</a></li><li><a href="#s-chego-nachat-schitat-ottok-v-startape">С чего начать считать отток в стартапе?</a></li><li><a href="#faq">Частые вопросы</a></li></ol>
+    </details>
+    <div class="prose">
+      <h2 id="chto-takoe-churn-rate-prostymi-slovami">Что такое churn rate простыми словами?</h2>
+<p>Churn rate - это доля клиентов, которые за выбранный период перестали пользоваться продуктом или платить за него, выраженная в процентах. Если в начале месяца у вас было 100 платящих, а к концу пятеро отменили подписку, месячный отток равен 5%.</p>
+<p>На русский термин переводят как коэффициент оттока или уровень оттока. Глагол to churn буквально значит взбивать, перемешивать, а в бизнесе им называют уход клиентов. Метрику считают везде, где выручка повторяется: SaaS, подписки, мобильные приложения, сервисы с абонентской платой.</p>
+<p>Отток - обратная сторона удержания (retention). Если за месяц ушло 5% клиентов, удержалось 95%, то есть удержание = 100% - отток. Как считать и улучшать удержание, я подробно разбирал в статье <a href="/blog/retention/">Retention: что это, формулы, нормы и как улучшить</a>.</p>
+<p>Одна оговорка, которую я повторяю почти каждому основателю. Отток показывает, сколько людей ушло, но ничего не говорит о причинах. Чтобы их понять, нужны когорты и разговоры с ушедшими.</p>
+<h2 id="kak-poschitat-churn-rate-formula-i-primer">Как посчитать churn rate: формула и пример?</h2>
+<p>Базовая формула: отток = клиенты, ушедшие за период / клиенты на начало периода × 100%. Пример: на начало месяца у сервиса 5 000 платящих клиентов, за месяц ушло 300, значит churn rate = 300 / 5 000 × 100% = 6%.</p>
+<h3 id="gde-chasche-vsego-oshibayutsya-v-raschete">Где чаще всего ошибаются в расчёте?</h3>
+<p>Почти все ошибки сидят в знаменателе. Новых клиентов, пришедших в течение месяца, в него не включают, на это же обращает внимание Kokoc. Иначе быстрый рост маскирует уход старых клиентов, и отток выглядит ниже реального.</p>
+<p>Если число ушедших напрямую не видно, его можно вывести по формуле из глоссария Unisender: ушедшие = клиенты на начало + новые - клиенты на конец периода.</p>
+<p>Вторая частая ошибка - смешение периодов. Месячный отток нельзя сравнивать с квартальным, а ушедших за март нельзя делить на базу на 1 февраля. Начало, уходы и конец берутся внутри одного периода.</p>
+<p>Третья ошибка - размытое определение ухода. Для подписки это отмена или неоплата, для бесплатного продукта - отсутствие активности, например, 30 дней. Выберите правило один раз и не меняйте его от отчёта к отчёту.</p>
+<h3 id="kak-ottok-svyazan-so-srokom-zhizni-klienta-i-ltv">Как отток связан со сроком жизни клиента и LTV?</h3>
+<p>Средний срок жизни клиента = 1 / месячный отток, эту формулу приводит Kokoc. При оттоке 6% клиент в среднем остаётся около 1 / 0,06 ≈ 16-17 месяцев.</p>
+<p>Если умножить срок жизни на средний месячный доход с клиента, получится грубая оценка LTV. Прикинуть разные сценарии можно в <a href="/blog/kalkulyator-ltv/">калькуляторе LTV</a>.</p>
+<h3 id="chem-ottok-klientov-otlichaetsya-ot-ottoka-vyruchki">Чем отток клиентов отличается от оттока выручки?</h3>
+<p>Отток клиентов считает людей, отток выручки считает деньги. В B2B уход одного крупного клиента может стоить больше, чем уход десяти мелких, поэтому там смотрят обе метрики.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th>Что показывает</th>
+<th>Формула</th>
+<th>Когда особенно важна</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Отток клиентов (logo churn)</td>
+<td>Долю ушедших клиентов</td>
+<td>ушедшие / клиенты на начало × 100%</td>
+<td>B2C, одинаковый чек у всех</td>
+</tr>
+<tr>
+<td>Gross MRR churn</td>
+<td>Потерянную регулярную выручку</td>
+<td>(MRR от отмен + MRR от понижений тарифа) / MRR на начало × 100%</td>
+<td>B2B с разными тарифами</td>
+</tr>
+<tr>
+<td>Net MRR churn</td>
+<td>Потери за вычетом допродаж</td>
+<td>(потерянный MRR - MRR от расширений) / MRR на начало × 100%</td>
+<td>Клиенты растут внутри продукта</td>
+</tr>
+</tbody>
+</table></div>
+<p>Net MRR churn бывает отрицательным: допродажи текущим клиентам перекрывают потери. Пошаговые расчёты всех вариантов собраны в статье <a href="/blog/kak-poschitat-ottok-klientov/">Как посчитать отток клиентов: формулы churn rate</a>.</p>
+<h2 id="kakie-byvayut-vidy-ottoka">Какие бывают виды оттока?</h2>
+<p>Отток делят по двум признакам: принимал ли клиент решение уйти и почему он ушёл. От вида оттока зависит, что с ним делать.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Вид</th>
+<th>Что происходит</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Активный</td>
+<td>Клиент сам отменил подписку</td>
+<td>Не видит пользы, нашёл замену</td>
+</tr>
+<tr>
+<td>Пассивный (невольный)</td>
+<td>Платёж не прошёл, хотя клиент не отказывался</td>
+<td>Истекла карта, на карте нет денег</td>
+</tr>
+<tr>
+<td>Естественный</td>
+<td>Потребность исчезла</td>
+<td>Бизнес закрылся, задача решена</td>
+</tr>
+<tr>
+<td>Мотивированный</td>
+<td>Клиент ушёл из-за продукта или конкурента</td>
+<td>Цена, качество, удобнее у другого</td>
+</tr>
+<tr>
+<td>Скрытый</td>
+<td>Клиент числится, но не пользуется</td>
+<td>Зарегистрировался и пропал</td>
+</tr>
+</tbody>
+</table></div>
+<p>С пассивным оттоком обычно борются через повторные попытки списания и письма с просьбой обновить карту. Но тут легко переоценить потенциал.</p>
+<div class="admonition practice">
+<p class="admonition-title">Из практики getmarket.fit</p>
+<p>Веб-сервис для небольших команд на первой выручке: около сотни пользователей привязали карту, а реально платили примерно вдвое меньше. Система несколько раз пыталась списать деньги около двух недель и останавливалась. Основатель видел в неотписавшихся будущую выручку, ведь формально они никуда не ушли. На деле многие привязывали виртуальные карты с нулевым балансом, чтобы платёж заведомо не прошёл. Мы договорились не строить прогноз на таких подписках, считать только реально оплаченные и заниматься конверсией в оплату. Если человек пользуется продуктом, проблему с картой он решит сам.</p>
+</div>
+<p>Скрытый отток в ранних продуктах встречается чаще остальных. Я видел это десятки раз: B2B-сервис без рекламы собирает около 600 регистраций за несколько месяцев, а пользоваться продолжает меньше процента. Основатель ищет причины снаружи, в том, кто принимает решение у клиента, и планирует наращивать трафик.</p>
+<p>Но если люди сами приходят и регистрируются, трафик целевой. Воронка течёт между регистрацией и первым действием, и это вопрос <a href="/blog/aktivaciya-polzovatelej/">активации пользователей</a>. Лить больше трафика в такую воронку бессмысленно.</p>
+<h2 id="kakoy-churn-rate-schitaetsya-normalnym">Какой churn rate считается нормальным?</h2>
+<p>Для зрелого SaaS ориентир 4-6% в месяц. Для стартапа на первой выручке эти цифры почти ничего не говорят, полезнее сравнивать собственные когорты.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Источник</th>
+<th>Сегмент</th>
+<th>Месячный отток</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paddle (приводит Skillbox)</td>
+<td>Компании в среднем</td>
+<td>2-8%</td>
+</tr>
+<tr>
+<td>Paddle (приводит Skillbox)</td>
+<td>Стартапы</td>
+<td>до 24%</td>
+</tr>
+<tr>
+<td>Paddle (приводит Skillbox)</td>
+<td>Компании старше 10 лет</td>
+<td>2-4%</td>
+</tr>
+<tr>
+<td>Recurly (приводит Skillbox)</td>
+<td>SaaS в среднем</td>
+<td>5,57%</td>
+</tr>
+<tr>
+<td>Unisender</td>
+<td>SaaS</td>
+<td>4-6%</td>
+</tr>
+<tr>
+<td>Unisender</td>
+<td>Стартапы</td>
+<td>до 20%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Норма сильно зависит от модели. B2B с годовыми договорами и высоким чеком теряет меньше, недорогие B2C-подписки и приложения теряют больше. Возраст компании тоже важен: у молодых отток почти всегда выше.</p>
+<p>Поэтому для стартапа главный вопрос звучит иначе: снижается ли отток от когорты к когорте после ваших изменений. Как это смотреть, описано в статье про <a href="/blog/kogortnyj-analiz/">когортный анализ</a>.</p>
+<p>Пример из потребительского мобильного приложения с органическим трафиком: удержание около 30-40% на первый день, около 17% на четвёртый и 5-7% на тридцатый. Для такой ниши кривая типичная. Проблема была в другом: доход на пользователя составлял несколько центов, и рост аудитории экономику не спасал. Сначала пришлось переделывать онбординг и экран оплаты.</p>
+<h2 id="pochemu-klienty-uhodyat-i-chto-s-etim-delat">Почему клиенты уходят и что с этим делать?</h2>
+<p>Самая частая причина раннего оттока - человек не получил быструю победу и так и не начал пользоваться продуктом. Следом идут несовпадение обещаний с реальностью, разовая природа продукта и внешние обстоятельства клиента.</p>
+<div class="admonition practice">
+<p class="admonition-title">Из практики getmarket.fit</p>
+<p>B2B-сервис для технических команд: на главной обещан результат за пару минут, люди регистрируются, запускают демо-проект и уходят. Остаётся меньше процента. Основатель объяснял это тем, что пользователи ищут волшебную кнопку. Когда мы прошли путь сами, оказалось, что создать свой проект намного сложнее, чем обещает лендинг. У руководителя с кучей дел нет времени разбираться, а делегировать непонятное он не станет. Решили измерить время до первой пользы и разбить создание проекта на маленькие шаги, вплоть до доработки самого продукта.</p>
+</div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Причина</th>
+<th>Как распознать</th>
+<th>Что делать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Нет быстрой победы</td>
+<td>Заходят пару раз и пропадают</td>
+<td>Пошаговый онбординг до первого результата</td>
+</tr>
+<tr>
+<td>Лендинг обещает больше, чем даёт продукт</td>
+<td>Активируются единицы, жалуются на сложность</td>
+<td>Выровнять обещание или упростить первый шаг</td>
+</tr>
+<tr>
+<td>Продукт разовый по природе</td>
+<td>Задача решена, возвращаться незачем</td>
+<td>Напоминания, еженедельные итоги, повторная покупка со скидкой</td>
+</tr>
+<tr>
+<td>Решение принимал не тот человек</td>
+<td>Уходят при смене подрядчика</td>
+<td>Показывать ценность владельцу бизнеса напрямую</td>
+</tr>
+<tr>
+<td>Нет обратной связи</td>
+<td>Причины ухода неизвестны</td>
+<td>Спрашивать уходящих внутри продукта</td>
+</tr>
+</tbody>
+</table></div>
+<p>С разовыми продуктами особенно легко обмануться. Основатель сервиса для владельцев сайтов был уверен, что клиенты вернутся за повторной проверкой сами. Сам возврат не случится: нужны напоминания и механика повторной покупки. По его же расчётам, клиент, вернувшийся хотя бы раз, выгоднее примерно в полтора раза.</p>
+<p>Ещё одна ловушка - отвечать на отток фичами из запросов клиентов. Люди хорошо знают свою проблему, но предлагают решения, которые часто оказываются костылями. Я советую оценивать каждую доработку по влиянию на отток и деньги и смотреть на реальную боль за просьбой.</p>
+<p>Внешние причины тоже стоит разбирать. В сервисе с низким чеком клиенты уходили, когда закрывали бизнес или меняли подрядчика. Сервис покупал подрядчик, и владелец бизнеса просто не знал, что тот у него стоит. Это структурный риск модели, его снижают прямым контактом с тем, кто платит.</p>
+<h2 id="kogda-schitat-churn-rate-rano-ili-bessmyslenno">Когда считать churn rate рано или бессмысленно?</h2>
+<p>Считать отток рано, если клиентов меньше нескольких десятков, если ещё нет конверсии в оплату или если не определена активация. В этих случаях процент будет шумом, и полезнее смотреть на другие сигналы.</p>
+<div class="admonition practice">
+<p class="admonition-title">Из практики getmarket.fit</p>
+<p>B2B-сервис для малых проектных команд за пару месяцев подключил около 11 компаний, две-три ушли после пробного месяца. Основатель не считал отток, потому что выборка мала, и хотел дождаться ещё около 50 компаний. С тем, что статистика на десятке клиентов не работает, я согласился. Но ждать тоже не стоило: по каждой ушедшей компании видно, что люди заходили пару раз и не получили результата. Мы решили смотреть качественно, дошёл ли каждый новый клиент до первой пользы, и встроить в продукт пошаговый гайд к ней.</p>
+</div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ситуация</th>
+<th>Что смотреть вместо оттока</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Меньше 30-50 клиентов</td>
+<td>Дошёл ли каждый до первого результата, разговоры с ушедшими</td>
+</tr>
+<tr>
+<td>Почти нет оплат</td>
+<td>Конверсию в платящих</td>
+</tr>
+<tr>
+<td>Клиентов мало, но они растут</td>
+<td>Расширение использования внутри клиента</td>
+</tr>
+<tr>
+<td>Большая часть базы активна</td>
+<td>Монетизацию текущей аудитории</td>
+</tr>
+</tbody>
+</table></div>
+<p>В потребительском боте для школьников основатель собирался следить за удержанием второго месяца, хотя оплат почти не было. Удержание там было проблемой завтрашнего дня, сначала нужно было наладить переход в платящие.</p>
+<p>Косвенные признаки тоже работают. В HR-сервисе с дюжиной клиентов крупный заказчик вырос с 500 до 750 пользователей, и это хороший сигнал, что продукт решает реальную боль. Но одна крупная сделка на маленькой выборке перевешивает всё остальное, поэтому выводы делали осторожно.</p>
+<p>Бывает, что основатель тревожится зря. На контентной платформе из 3 тыс. регистраций около 2 тыс. оставались активными, потери порядка 30%. Для раннего продукта это неплохо. Тревожиться стоило бы, если бы активных было около 10%, а главной задачей оказалась монетизация.</p>
+<h2 id="s-chego-nachat-schitat-ottok-v-startape">С чего начать считать отток в стартапе?</h2>
+<p>Начните с определения активации и простой воронки до возврата, а общий процент оттока считайте потом. Так вы увидите, на каком шаге теряются люди.</p>
+<ol>
+<li>Определите активацию как первое ценное действие. Регистрация им не является: человек мог зайти и сразу уйти.</li>
+<li>Постройте воронку: регистрация, первое действие, возврат на следующий день, возврат через неделю.</li>
+<li>Зафиксируйте, что считается уходом, и считайте отток по когортам месяца регистрации.</li>
+<li>Для первой аналитики хватит логов в собственной базе, внешняя система не обязательна.</li>
+<li>Используйте сам продукт как канал вопросов: короткий опрос внутри интерфейса заменит десятки внешних интервью.</li>
+</ol>
+<div class="admonition practice">
+<p class="admonition-title">Из практики getmarket.fit</p>
+<p>Приложение для изучения языка, около тысячи регистраций в месяц. Основатель называл активацией регистрацию и смотрел на её рост. Когда разложили воронку, вышло так: первый урок начинают около 70%, заканчивают около 60%, на следующий день возвращаются около 30%, через неделю около 7%. Напоминания были отложены на потом, а основатель винил во всём качество уроков. В таких продуктах возврат во многом держится на уведомлениях, поэтому договорились считать активацией завершённый урок и настроить цепочку напоминаний, привязанных к жизненным ситуациям пользователя.</p>
+</div>
+<p>Churn rate - простая формула, но полезной она становится только при правильном знаменателе, понятном определении ухода и достаточной выборке. Для зрелого SaaS ориентиры Paddle и Recurly работают как точка отсчёта. Стартапу на первых десятках клиентов полезнее разобраться, доходит ли каждый до первой пользы, наладить конверсию в оплату и сравнивать свои когорты между собой.</p>
+    </div>
+    <section class="faq" id="faq">
+      <h2>Частые вопросы</h2>
+      <div class="faq-item"><h3>Как правильно перевести churn rate на русский?</h3><p>Churn rate переводят как коэффициент оттока или уровень оттока. В разговоре чаще говорят просто отток клиентов.</p></div>
+      <div class="faq-item"><h3>Чем churn rate отличается от retention rate?</h3><p>Отток показывает долю ушедших клиентов, удержание показывает долю оставшихся за тот же период. Вместе они дают 100%, поэтому при оттоке 6% в месяц удержание равно 94%.</p></div>
+      <div class="faq-item"><h3>Какой churn rate считается хорошим для SaaS?</h3><p>По данным Recurly, средний месячный отток в SaaS около 5,6%, а Unisender называет ориентир 4-6%. Для стартапа на первой выручке важнее, снижается ли отток от когорты к когорте.</p></div>
+      <div class="faq-item"><h3>Как посчитать churn rate по выручке (MRR churn)?</h3><p>Сложите регулярную выручку, потерянную за месяц из-за отмен и понижения тарифов, разделите на MRR на начало месяца и умножьте на 100%. Это gross MRR churn, а если вычесть выручку от допродаж, получится net MRR churn.</p></div>
+      <div class="faq-item"><h3>Что такое пассивный (невольный) отток и как его снизить?</h3><p>Это уход клиентов, у которых не прошёл платёж, хотя они не отменяли подписку. Его снижают повторными попытками списания и письмами с просьбой обновить карту, но в выручку стоит включать только реально оплаченные подписки.</p></div>
+    </section>
+    <aside class="cta">
+  <div>
+    <div class="cta-title">Не растёт и непонятно почему?</div>
+    <p>Бесплатно, 30 минут: обсуждаем ваши метрики, находим узкое место и сразу даём пару идей, что можно изменить. Решение о продолжении всегда ваше.</p>
+  </div>
+  <a class="btn" href="https://cal.com/victor-golubev-oo5q5w/diagnostika" target="_blank" rel="noopener" data-goal="consult">Записаться на экспресс-диагностику</a>
+</aside>
+
+    <section class="author-box">
+      <div class="author-name"><a href="/about/victor-golubev/" rel="author">Виктор Голубев</a></div>
+      <div class="author-role">Основатель getmarket.fit, продуктовый консультант</div>
+      <p>Помогаю стартапам с первыми пользователями понять, что мешает следующему этапу роста: позиционирование, конверсия, удержание или монетизация. За два года работал с 50+ стартапами: SaaS, маркетплейсы, подписочные сервисы, EdTech и ИИ-продукты.</p>
+    </section>
+  </article>
+  <section class="related">
+    <h2>Читать дальше</h2>
+    <div class="grid"><article class="card">
+  <div class="kicker">Ответ · Удержание (retention)</div>
+  <h3><a href="/blog/kak-poschitat-ottok-klientov/">Как посчитать отток клиентов: формулы churn rate</a></h3>
+  <p>Отток клиентов (churn rate) считают так: число клиентов, ушедших за период, делят на число клиентов на начало периода и умножают на 100%. Новых клиентов в расчёт не включают. Если из 100 клиентов за месяц ушли 20, отток равен 20%, даже если пришли 30 новых. Удержание равно 100% минус отток.</p>
+</article>
+<article class="card">
+  <div class="kicker">Гайд · Удержание (retention)</div>
+  <h3><a href="/blog/retention/">Retention: что это, формулы, нормы и как улучшить</a></h3>
+  <p>Retention (удержание) - доля клиентов или пользователей, которые остались с продуктом за период. Базовая формула: (клиенты на конец - новые за период) / клиенты на начало × 100. Удержание и отток при одном определении в сумме дают 100%. Мерить удержание имеет смысл, когда есть активация и оплаты. До этого низкий retention почти всегда говорит о проблеме первого опыта.</p>
+</article>
+<article class="card">
+  <div class="kicker">Ответ · Удержание (retention)</div>
+  <h3><a href="/blog/kogortnyj-analiz/">Когортный анализ: что это, как построить и читать retention</a></h3>
+  <p>Когортный анализ - это способ следить за группами пользователей, которые пришли в одно время или сделали одно действие, и смотреть, сколько из них остаётся через день, неделю, месяц. Он показывает то, что прячет среднее по базе: новые пользователи могут уходить быстрее старых. Считать когорту лучше от первого ценного действия, а не от регистрации.</p>
+</article>
+<article class="card">
+  <div class="kicker">Гайд · Активация и онбординг</div>
+  <h3><a href="/blog/aktivaciya-polzovatelej/">Активация пользователей: что это, aha-момент, формула</a></h3>
+  <p>Активация пользователей - это момент, когда новый человек впервые получает реальную пользу от продукта и совершает целевое действие, после которого он с большей вероятностью вернётся. Это не регистрация и не пройденный онбординг. Коэффициент активации - доля новых пользователей, выполнивших целевое действие за выбранное окно, например за 7 дней. Событие активации находят, сравнивая поведение удержавшихся и ушедших.</p>
+</article>
+</div>
+  </section>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>© 2026 getmarket.fit — продуктовый консалтинг для стартапов</div>
+    <nav aria-label="Ссылки в подвале">
+      <a href="/">Главная</a> · <a href="/blog/">Блог</a> · <a href="/about/produktovyj-konsultant/">Услуги</a> · <a href="/instrumenty/">Инструменты</a> · <a href="/normy/">Нормы метрик</a> · <a href="/about/victor-golubev/">Об авторе</a> · <a href="/blog/feed.xml">RSS</a> · <a href="/about/privacy/">Конфиденциальность</a>
+    </nav>
+  </div>
+</footer><script>
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var g=a.getAttribute('data-goal')||(a.href.indexOf('https://mcp.getmarket.fit/')===0?'mcp':null);if(!g)return;
+ym(114067698,'reachGoal',g);gtag('event',g,{page_path:location.pathname});});
+var sent=false;window.addEventListener('scroll',function(){if(sent)return;var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>0.75){sent=true;
+ym(114067698,'reachGoal','read75');gtag('event','read75');}},{passive:true});
+</script>
+<script>(function(){var L='victor-golubev-oo5q5w/diagnostika',U='https://cal.com/'+L,on=false;function load(){if(on)return;on=true;(function(C,A,I){var p=function(a,ar){a.q.push(ar)},d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal,ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===I){var api=function(){p(api,arguments)},ns=ar[1];api.q=api.q||[];if(typeof ns==="string"){cal.ns[ns]=cal.ns[ns]||api;p(cal.ns[ns],ar);p(cal,["initNamespace",ns])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");Cal("init","diag",{origin:"https://app.cal.com"});Cal.ns.diag("ui",{theme:"light",hideEventTypeDetails:false,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#415AFE","cal-brand-emphasis":"#2C41E8","cal-brand-text":"#FFFFFF","cal-text-emphasis":"#111214"}}});Cal.ns.diag("on",{action:"bookingSuccessfulV2",callback:function(){try{ym(114067698,'reachGoal','cal_booking')}catch(e){}}})}window.gmfBook=function(){load();Cal.ns.diag('modal',{calLink:L,config:{layout:'month_view'}})};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.href&&a.href.indexOf(U)===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();window.gmfBook()}});window.addEventListener('load',function(){setTimeout(load,1500)});})();</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.nav details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.nav details[open]').forEach(function(d){d.removeAttribute('open')})});</script>
+</body>
+</html>
