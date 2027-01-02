@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit Economics Template: Excel, Google Sheets, SaaS</title>
+<meta name="description" content="Unit economics template for Excel and Google Sheets: rows to fill, formulas for CAC, LTV, payback, free-user cost, plus a SaaS example and mistakes.">
+<link rel="canonical" href="https://getmarket.fit/en/blog/unit-economics-template/"><meta property="og:site_name" content="getmarket.fit">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Unit Economics Template: Excel, Google Sheets, SaaS">
+<meta property="og:description" content="Unit economics template for Excel and Google Sheets: rows to fill, formulas for CAC, LTV, payback, free-user cost, plus a SaaS example and mistakes.">
+<meta property="og:url" content="https://getmarket.fit/en/blog/unit-economics-template/"><meta name="twitter:card" content="summary">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:modified_time" content="2027-01-02">
+<link rel="alternate" type="text/markdown" href="/en/blog/unit-economics-template/index.md">
+<link rel="alternate" type="application/rss+xml" title="getmarket.fit blog" href="/en/blog/feed.xml">
+<meta name="yandex-verification" content="3e13cbe8ddd20a41"><link rel="preload" href="/blog/static/fonts/geologica-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/blog/static/fonts/literata-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/static/blog.css?v=abeadadbfe">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://getmarket.fit/#org",
+   "name": "getmarket.fit",
+   "url": "https://getmarket.fit/",
+   "description": "Продуктовый консалтинг для стартапов с первой выручкой: находим, где теряются пользователи и платежи, и собираем план действий.",
+   "logo": "https://getmarket.fit/blog/static/logo.png",
+   "sameAs": [
+    "https://t.me/marketfit14"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://getmarket.fit/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://getmarket.fit/en/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Unit Economics Template: Excel, Google Sheets, SaaS",
+     "item": "https://getmarket.fit/en/blog/unit-economics-template/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://getmarket.fit/en/blog/unit-economics-template/#article",
+   "mainEntityOfPage": "https://getmarket.fit/en/blog/unit-economics-template/",
+   "url": "https://getmarket.fit/en/blog/unit-economics-template/",
+   "headline": "Unit Economics Template: Excel, Google Sheets, SaaS",
+   "description": "Unit economics template for Excel and Google Sheets: rows to fill, formulas for CAC, LTV, payback, free-user cost, plus a SaaS example and mistakes.",
+   "abstract": "A unit economics template is a spreadsheet with an input block (price, gross margin, churn, CAC including salaries, free-to-paid conversion, cost per free user, variable cost per use) and an output block (LTV, LTV:CAC, payback, contribution). Fill it with marked assumptions, use a six-month lifetime first, and scale only if payback fits your cash.",
+   "inLanguage": "en",
+   "datePublished": "2027-01-02",
+   "dateModified": "2027-01-02",
+   "author": {
+    "@type": "Person",
+    "@id": "https://getmarket.fit/about/victor-golubev/#person",
+    "name": "Victor Golubev",
+    "jobTitle": "Founder of getmarket.fit, product consultant",
+    "sameAs": [
+     "https://www.linkedin.com/in/victor-golubev-7610a058/",
+     "https://t.me/vsgol",
+     "https://t.me/marketfit14"
+    ]
+   },
+   "publisher": {
+    "@id": "https://getmarket.fit/#org"
+   },
+   "wordCount": 2316,
+   "keywords": "unit economics template"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the best free unit economics template?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The best one is a sheet you build yourself in about an hour, because it shows every formula and lets you add rows that matter for your product, such as free users and usage costs. Public templates are a good starting point, but most cover only ARPU, churn, LTV and CAC."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a unit economics template for Google Sheets?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. SaasRise and Fuel Finance both offer Google Sheets versions, and the layout in this article can be copied into a blank Google Sheet or Excel file, since the formulas work the same in both."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What formulas should a SaaS unit economics model include?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "At minimum, contribution per customer per month, LTV as ARPA times gross margin divided by monthly churn, full CAC including salaries and free-user cost, LTV:CAC, and payback as CAC divided by monthly contribution. Early-stage products should also include cost per free user and variable cost per use."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a good LTV:CAC ratio?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Wise cites 3:1 as a solid benchmark, with anything below 1:1 meaning you lose money on each customer and above 5:1 possibly meaning you underinvest in growth. When cash is tight, payback in months matters more than the ratio."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I build a unit economics model with no customer data yet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Fill every input with an honest assumption, mark it as assumed, and use conservative values such as a six-month customer lifetime. Then replace assumptions with measured numbers as payments and cohorts accumulate, and treat the sheet as a living document."
+     }
+    }
+   ]
+  }
+ ]
+}</script><script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(114067698,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DCLWKHR7FQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DCLWKHR7FQ');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/en/"><span class="logo-get">get</span>marketfit</a>
+    <div class="nav">
+      <nav class="nav-links" aria-label="Sections">
+        <a href="/en/#cases">Cases</a>
+        <a href="/en/blog/">Blog</a>
+      </nav>
+      <a class="btn btn-sm" href="https://calendly.com/v-s-golubev/marketfit14" target="_blank" rel="noopener" data-goal="consult">Free diagnostic</a>
+    </div>
+  </div>
+</header><main id="main">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumbs">
+<a href="/en/">Home</a><span aria-hidden="true"> / </span><a href="/en/blog/">Blog</a><span aria-hidden="true"> / </span><span aria-current="page">Unit Economics Template: Excel, Google Sheets, SaaS</span>  </nav>
+  <article class="post">
+    <header class="post-head">
+      <div class="kicker">Answer · Monetization</div>
+      <h1>Unit Economics Template: Excel, Google Sheets, SaaS</h1>
+      <div class="byline">
+        <a href="https://www.linkedin.com/in/victor-golubev-7610a058/" rel="author">Victor Golubev</a>
+        <span>· Published <time datetime="2027-01-02">January 2, 2027</time></span>
+        <span>· 11 min read</span>
+      </div>
+    </header>
+    <section class="tldr" aria-label="Short answer">
+      <div class="tldr-label">Short answer</div>
+      <p>A unit economics template is a spreadsheet with an input block (price, gross margin, churn, CAC including salaries, free-to-paid conversion, cost per free user, variable cost per use) and an output block (LTV, LTV:CAC, payback, contribution). Fill it with marked assumptions, use a six-month lifetime first, and scale only if payback fits your cash.</p>
+    </section>
+    <details class="toc" open>
+      <summary>Contents</summary>
+      <ol><li><a href="#what-is-a-unit-economics-template-and-what-should-it-answer">What is a unit economics template and what should it answer?</a></li><li><a href="#what-rows-should-a-unit-economics-spreadsheet-have">What rows should a unit economics spreadsheet have?</a></li><li><a href="#how-do-you-add-free-users-and-trials-to-the-model">How do you add free users and trials to the model?</a></li><li><a href="#how-do-you-count-variable-costs-such-as-ai-tokens">How do you count variable costs such as AI tokens?</a></li><li><a href="#which-customer-lifetime-should-you-put-in-the-template">Which customer lifetime should you put in the template?</a></li><li><a href="#how-do-you-read-the-result-ltv-cac-payback-and-cash">How do you read the result: LTV:CAC, payback and cash?</a></li><li><a href="#what-to-change-when-the-numbers-do-not-work">What to change when the numbers do not work?</a></li><li><a href="#what-are-the-common-mistakes-when-filling-in-a-unit-economic">What are the common mistakes when filling in a unit economics template?</a></li><li><a href="#faq">FAQ</a></li></ol>
+    </details>
+    <div class="prose">
+      <h2 id="what-is-a-unit-economics-template-and-what-should-it-answer">What is a unit economics template and what should it answer?</h2>
+<p>A unit economics template is a spreadsheet that shows profit per unit, usually one paying customer, after the cost of acquiring and serving that customer. It answers one question: does a customer pay back what you spent to get them, and how fast.</p>
+<p>Everything else in the sheet exists to support that verdict. If your template produces ten metrics but you still cannot say whether to put more money into a channel, it is not doing its job.</p>
+<p>I ask founders to build this even in the first weeks after launch. Without it, you cannot tell how many months a customer needs to stay for acquisition to pay off, and channel tests turn into spending without a yardstick.</p>
+<p>Here is what the public templates offer today:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What you get</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wise</td>
+<td>An article with formulas for CAC and LTV, a 3:1 LTV:CAC benchmark and a recap table of metric, formula and purpose</td>
+<td>LTV is calculated as average purchase value × purchases × gross margin, which suits e-commerce better than subscriptions</td>
+</tr>
+<tr>
+<td>SaasRise</td>
+<td>A free copy-and-fill Google Sheet covering ARPU, churn, lifespan, LTV and CAC, according to its listing</td>
+<td>No rows for free users or usage costs</td>
+</tr>
+<tr>
+<td>Fuel Finance</td>
+<td>A Google Sheets or Excel template sent after an email form</td>
+<td>The landing page shows no formulas, inputs or benchmarks, so you see the logic only after download</td>
+</tr>
+</tbody>
+</table></div>
+<p>All three are reasonable starting points. The layout below adds the rows that usually decide the verdict at an early stage. For each formula in depth, see the <a href="/en/blog/unit-economics-calculator/">unit economics calculator</a>.</p>
+<h2 id="what-rows-should-a-unit-economics-spreadsheet-have">What rows should a unit economics spreadsheet have?</h2>
+<p>You need two blocks on one tab: inputs you type in and outputs calculated by formulas. Put labels in column A, values in column B and a status in column C, where status is either assumed or measured.</p>
+<p>I cannot attach a file to this post, so here is the layout to copy into a blank Google Sheet or Excel file. The example values show a small-business SaaS with a setup fee.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Input (column A)</th>
+<th>Example (column B)</th>
+<th>Status (column C)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>Monthly price per customer (ARPA)</td>
+<td>7,000</td>
+<td>measured</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Gross margin before usage costs</td>
+<td>85%</td>
+<td>assumed</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Variable cost per use</td>
+<td>20</td>
+<td>measured</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Uses per customer per month</td>
+<td>30</td>
+<td>assumed</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Monthly churn</td>
+<td>15%</td>
+<td>assumed</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Lifetime cap, months</td>
+<td>6</td>
+<td>assumed</td>
+</tr>
+<tr>
+<td>8</td>
+<td>One-off setup fee, net of setup cost</td>
+<td>30,000</td>
+<td>measured</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Paid acquisition per new customer</td>
+<td>10,000</td>
+<td>measured</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Salaries per new customer (sales, marketing, analyst)</td>
+<td>30,000</td>
+<td>assumed</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Free-to-paid conversion</td>
+<td>10%</td>
+<td>assumed</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Cost per free user</td>
+<td>300</td>
+<td>assumed</td>
+</tr>
+</tbody>
+</table></div>
+<p>The output block starts at row 14:</p>
+<pre><code>A14 Contribution per customer per month   B14 =B2*B3-B4*B5
+A15 Lifetime, months                      B15 =MIN(1/B6, B7)
+A16 Free-user cost per payer              B16 =B12/B11
+A17 Full CAC                              B17 =B9+B10+B16
+A18 LTV                                   B18 =B14*B15+B8
+A19 LTV:CAC                               B19 =B18/B17
+A20 Payback, months                       B20 =MAX(0,(B17-B8)/B14)
+A21 Verdict                               B21 =IF(AND(B19&gt;=3,B20&lt;=B15),&quot;scale&quot;,&quot;do not scale&quot;)
+</code></pre>
+<p>These formulas work the same in Excel and Google Sheets. Without usage costs and the lifetime cap, B18 reduces to the familiar LTV = ARPA × gross margin / churn, and B20 reduces to payback = CAC / (ARPA × margin).</p>
+<p>With the example values, contribution is 5,350 per month, full CAC is 43,000, LTV is about 62,000, payback is under three months and LTV:CAC is about 1.4. The setup fee makes payback look fast, while the ratio says this customer barely earns more than they cost. That combination is common, and the sheet exists to catch it.</p>
+<p>If you have no data yet, fill every cell with your best guess and mark it assumed. The status column shows which number to replace first once real payments arrive.</p>
+<h2 id="how-do-you-add-free-users-and-trials-to-the-model">How do you add free users and trials to the model?</h2>
+<p>Free users cost money, so spread that cost over the people who pay: cost per free user × free users ÷ paid users goes into CAC. In the template this is row 16, and at 10% conversion each payer carries the cost of ten free users.</p>
+<p>A free tier or trial is justified by the economics, not by goodwill toward the audience. Hosting, support and especially AI calls all have a price per user.</p>
+<p>In B2B I rarely see free-to-paid conversion above about 10% even in good cases. If free users have a real cost, such as tokens, the model may not close at that rate. See <a href="/en/blog/freemium-conversion-rate/">freemium conversion rate</a> for benchmarks.</p>
+<p>Limits belong in the model as a lever. A company whose whole need is covered by the free plan will never convert. Limit by actions, for example about 50 messages or 10-15 sessions per day, so the user can check that the product works but cannot run a real workflow on it. A storage cap that runs out after a year means you get paid after a year, if ever.</p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>An online platform for private tutors had a few hundred signups in its first months and a single paying customer. The founder explained it simply: the free tier was enough, so he planned to tighten limits and add paid-only features. He also had not counted what free users cost or what ad spend produced per payer. Limits mattered, but on their own they would not work: a user has to get a real result and invest time before hitting a limit makes them pay. We built the flow first (signup, first action, first real result, limit, payment), counted the cost per free user and conversion to paid, and only then picked limits and price.</p>
+</div>
+<h2 id="how-do-you-count-variable-costs-such-as-ai-tokens">How do you count variable costs such as AI tokens?</h2>
+<p>Put the cost per unit of usage in its own row and multiply it by usage per customer. A gross margin percentage hides this cost because it grows with activity, so your best customers become your most expensive ones.</p>
+<p>Typical units are per minute of recording processed, per token pack or per generation. On a flat plan in the tens of thousands per month with processing at around thirty per minute, margin disappears after roughly fifteen hours of recordings per month. Margin then holds only because of package limits.</p>
+<p>Test the model on your top 10% most active customers, not the average. If the heavy users push contribution below zero, either cap the package, sell top-ups or price by usage.</p>
+<p>Revenue that goes almost entirely to the technology vendor is not traction. It looks like growth on the dashboard and produces no profit.</p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>An AI app builder charged users for packs of tokens from a third-party model. There were payments and a few happy, active customers, each spending tens of thousands on tokens. The founder himself called it a false signal: almost all the money went to the model provider. Once usage cost went into the sheet as its own row, the margin was close to zero and fell further with every active customer. The founder paused that product and narrowed his focus.</p>
+</div>
+<h2 id="which-customer-lifetime-should-you-put-in-the-template">Which customer lifetime should you put in the template?</h2>
+<p>On the first pass, use about six months for small-business SaaS instead of twelve or more. Small businesses churn quickly, and annual contracts are normal mostly in classic B2B.</p>
+<p>If you have a monthly churn figure, the template uses 1 / churn capped by your assumption. To choose a realistic figure, check <a href="/en/blog/monthly-churn-rate/">monthly churn rate</a> and <a href="/en/blog/good-churn-rate/">good churn rate</a>. Once you have a few months of payments, replace the assumption with real retention from <a href="/en/blog/cohort-analysis/">cohort analysis</a>.</p>
+<p>Here is how the lifetime flips the verdict for a product with a setup fee of about 35k, a subscription of 6-8k per month and full acquisition cost of about 40k:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lifetime</th>
+<th>Revenue per customer</th>
+<th>Full acquisition cost</th>
+<th>Revenue : CAC</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 months</td>
+<td>about 75k</td>
+<td>about 40k</td>
+<td>about 1.9</td>
+<td>Below 3:1 even before margin</td>
+</tr>
+<tr>
+<td>12 months</td>
+<td>about 120k</td>
+<td>about 40k</td>
+<td>about 3.0</td>
+<td>Looks scalable on paper</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is a rough result on revenue, not margin, and that is enough for a first decision. Run this flip in your own sheet before showing anyone the twelve-month version.</p>
+<div class="admonition practice">
+<p class="admonition-title">From getmarket.fit practice</p>
+<p>An AI service for sales teams bought leads through paid ads, and the founder called every lead himself. He expected customers to stay a year or more and was raising money to scale that process. Ads alone cost a noticeable sum per customer, and adding the sales manager and analyst made full acquisition several times higher. Over a conservative six months, setup fee plus subscription came to only about twice the full acquisition cost, so the business would stay in the red for the whole growth period and need capital. We moved the plan to a six-month lifetime and focused on lowering acquisition cost: automated onboarding, self-serve, and managers only where a deal needs them.</p>
+</div>
+<h2 id="how-do-you-read-the-result-ltv-cac-payback-and-cash">How do you read the result: LTV:CAC, payback and cash?</h2>
+<p>Start with the ratio, then check payback against your cash. Wise cites 3:1 LTV:CAC as a solid benchmark, warns that below 1:1 you lose money on every customer and notes that above 5:1 you may be spending too cautiously.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>LTV:CAC</th>
+<th>Payback</th>
+<th>What it usually means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Below 1:1</td>
+<td>Longer than lifetime</td>
+<td>Each customer loses money, stop paid acquisition</td>
+</tr>
+<tr>
+<td>1:1 to 3:1</td>
+<td>Within lifetime</td>
+<td>Works, but little room for error; fix price or CAC first</td>
+</tr>
+<tr>
+<td>3:1 to 5:1</td>
+<td>Well within lifetime</td>
+<td>Scale the channels that hit this</td>
+</tr>
+<tr>
+<td>Above 5:1</td>
+<td>Very short</td>
+<td>Possibly underinvesting in growth (per Wise)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Payback matters more than the ratio when cash is tight. If acquisition costs around 10k and the customer returns only after six to twelve months, spending a couple of thousand each time, the money is frozen. At a hundred customers you put in roughly five times what comes back in the first round, and that is how startups end up in debt. See <a href="/en/blog/cac-payback-period/">CAC payback period</a> for benchmarks.</p>
+<p>For channels, turn the sheet around: compute the allowable cost of a paying customer and use it as the ceiling. One consumer AI service I worked with had a ceiling of a few hundred per payer, roughly the price of the first month, and its main paid channel ran just under it.</p>
+<p>Judge the channel mix by blended cost of a payer, including salaries of the people running each channel. Cheap organic traffic with low conversion can still pay off, and some channels can run at zero if others carry them.</p>
+<h2 id="what-to-change-when-the-numbers-do-not-work">What to change when the numbers do not work?</h2>
+<p>Pull the levers in this order: price, payment model, conversion, limits, channel. Each one changes a specific row in the sheet, so you can see the effect before you try it on customers.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lever</th>
+<th>Row it moves</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price</td>
+<td>ARPA</td>
+<td>Test on a share of traffic first</td>
+</tr>
+<tr>
+<td>Payment model</td>
+<td>Setup fee, payback</td>
+<td>Some customers dislike large upfront payments</td>
+</tr>
+<tr>
+<td>Conversion</td>
+<td>Free-user cost per payer</td>
+<td>Fix the flow before adding features</td>
+</tr>
+<tr>
+<td>Limits</td>
+<td>Free-user cost, usage cost</td>
+<td>Limits without a first result do not convert</td>
+</tr>
+<tr>
+<td>Channel</td>
+<td>Paid acquisition, salaries</td>
+<td>New channels need months to tune</td>
+</tr>
+</tbody>
+</table></div>
+<p>Annual prepay recovers acquisition at once, even if some customers leave after a year. For a setup fee that scares buyers, offer a choice: 35k entry plus 8k per month, or 11k per month with no entry fee. The two cost the customer about the same over a year, and the second removes the upfront barrier.</p>
+<p>Price response is not linear. I have seen a case where the price tripled and conversion did not drop. Still, change the paywall on a share of traffic only, because a small drop in conversion on large traffic costs a lot.</p>
+<p>A low price without fixing the model does not help. At a check of about 5k, customers who need manual onboarding cannot be served profitably, and expensive channels will never pay back.</p>
+<h2 id="what-are-the-common-mistakes-when-filling-in-a-unit-economic">What are the common mistakes when filling in a unit economics template?</h2>
+<p>Most mistakes inflate revenue or shrink cost. Here are the ones I see most often.</p>
+<h3 id="counting-inactive-subscriptions-as-revenue">Counting inactive subscriptions as revenue</h3>
+<p>One product had roughly twice as many attached cards as real payers. Many people use virtual cards with zero balance so the charge fails. Count only subscriptions that actually pay.</p>
+<h3 id="taking-price-from-competitors">Taking price from competitors</h3>
+<p>Setting price at about 70% of similar services says nothing about your economics. Price follows from cost per customer, cost of free users, conversion and what the customer compares you with.</p>
+<h3 id="ignoring-retention-in-one-time-use-products">Ignoring retention in one-time-use products</h3>
+<p>If the task is solved in one session, users leave after the first month. One-off money must cover acquisition on its own. A marketplace keeping around a hundred per order from a 20% commission cannot afford paid acquisition on single purchases.</p>
+<h3 id="assuming-the-client-s-saving-justifies-the-price">Assuming the client’s saving justifies the price</h3>
+<p>A client saving 15-20% of their spend may still refuse if implementation eats expensive specialist hours. Show hours per recommendation and the fact that the saving repeats monthly.</p>
+<h3 id="counting-only-ad-spend">Counting only ad spend</h3>
+<p>Add the salaries of the sales manager, the analyst and whoever runs the channels. In one case this took acquisition from about a quarter of full cost to the full figure, and it changed the verdict.</p>
+<p>A template is a living document. Build it in an hour on assumptions, mark what is guessed, run the six-month lifetime, and let the sheet tell you whether to scale before the bank account does.</p>
+    </div>
+    <section class="faq" id="faq">
+      <h2>FAQ</h2>
+      <div class="faq-item"><h3>What is the best free unit economics template?</h3><p>The best one is a sheet you build yourself in about an hour, because it shows every formula and lets you add rows that matter for your product, such as free users and usage costs. Public templates are a good starting point, but most cover only ARPU, churn, LTV and CAC.</p></div>
+      <div class="faq-item"><h3>Is there a unit economics template for Google Sheets?</h3><p>Yes. SaasRise and Fuel Finance both offer Google Sheets versions, and the layout in this article can be copied into a blank Google Sheet or Excel file, since the formulas work the same in both.</p></div>
+      <div class="faq-item"><h3>What formulas should a SaaS unit economics model include?</h3><p>At minimum, contribution per customer per month, LTV as ARPA times gross margin divided by monthly churn, full CAC including salaries and free-user cost, LTV:CAC, and payback as CAC divided by monthly contribution. Early-stage products should also include cost per free user and variable cost per use.</p></div>
+      <div class="faq-item"><h3>What is a good LTV:CAC ratio?</h3><p>Wise cites 3:1 as a solid benchmark, with anything below 1:1 meaning you lose money on each customer and above 5:1 possibly meaning you underinvest in growth. When cash is tight, payback in months matters more than the ratio.</p></div>
+      <div class="faq-item"><h3>How do I build a unit economics model with no customer data yet?</h3><p>Fill every input with an honest assumption, mark it as assumed, and use conservative values such as a six-month customer lifetime. Then replace assumptions with measured numbers as payments and cohorts accumulate, and treat the sheet as a living document.</p></div>
+    </section>
+    <aside class="cta">
+      <div>
+        <div class="cta-title">Growth stalled and you can't see why?</div>
+        <p>Free 30-minute diagnostic: we look at your metrics, find the bottleneck and give you a couple of ideas to try right away. What you do next is always your call.</p>
+      </div>
+      <a class="btn" href="https://calendly.com/v-s-golubev/marketfit14" target="_blank" rel="noopener" data-goal="consult">Book a free diagnostic</a>
+    </aside>
+    <section class="author-box">
+      <div class="author-name"><a href="https://www.linkedin.com/in/victor-golubev-7610a058/" rel="author">Victor Golubev</a></div>
+      <div class="author-role">Founder of getmarket.fit, product consultant</div>
+      <p>I help startups with first users find what blocks the next stage of growth: positioning, conversion, retention or monetization. Over two years I have worked with 50+ startups: SaaS, marketplaces, subscription apps, EdTech and AI products. Before that I led the test launch of new verticals at inDrive.</p>
+    </section>
+  </article>
+  <section class="related">
+    <h2>Read next</h2>
+    <div class="grid">      <article class="card">
+        <div class="kicker">Guide · Monetization</div>
+        <h3><a href="/en/blog/unit-economics-calculator/">Unit Economics Calculator: Formulas, Example, Excel</a></h3>
+        <p>Unit economics shows the profit or loss on one unit, usually one paying customer. Calculate CAC as sales and marketing spend, including channel salaries, divided by new payers. Calculate LTV as monthly contribution margin times a conservative lifetime. Then compare LTV:CAC and payback. Common benchmarks are 3:1 or better and payback within 12 months.</p>
+      </article>      <article class="card">
+        <div class="kicker">Answer · Monetization</div>
+        <h3><a href="/en/blog/cac-payback-period/">CAC Payback Period: Formula, Benchmarks for SaaS</a></h3>
+        <p>CAC payback period is the number of months of gross-margin revenue a customer must generate to repay what you spent acquiring them. The formula is CAC divided by monthly ARPA times gross margin. For B2B SaaS, the Aleph x Benchmarkit 2026 median is 16 months. Early startups with small-business customers should aim well under 12.</p>
+      </article>      <article class="card">
+        <div class="kicker">Guide · Monetization</div>
+        <h3><a href="/en/blog/saas-financial-model-template/">SaaS Financial Model Template: What to Include, Example</a></h3>
+        <p>A SaaS financial model template is a spreadsheet that turns traffic, conversion, price, churn and costs into monthly revenue, cash and runway. Early-stage founders need one sheet with about 10 inputs, each marked as measured or guessed, three scenarios and costed free users. Fuller templates from vendors such as Baremetrics and Aleph fit companies with months of actuals.</p>
+      </article>      <article class="card">
+        <div class="kicker">Guide · Retention</div>
+        <h3><a href="/en/blog/monthly-churn-rate/">Monthly Churn Rate: Formula, Calculation, to Annual</a></h3>
+        <p>Monthly churn rate is the share of customers who were paying at the start of a month and stopped paying by its end. Divide the customers lost by the customers at the start and multiply by 100. To get annual churn, use 1 - (1 - monthly)^12, not monthly times 12. Below about 50 customers, the number is mostly noise.</p>
+      </article>    </div>
+  </section>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>© 2027 getmarket.fit, product consulting for startups</div>
+    <nav aria-label="Footer links">
+      <a href="/en/">Home</a> · <a href="https://t.me/vsgol">Telegram</a> · <a href="https://www.linkedin.com/in/victor-golubev-7610a058/">LinkedIn</a>    </nav>
+  </div>
+</footer><script>
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var g=a.getAttribute('data-goal')||(a.href.indexOf('https://mcp.getmarket.fit/')===0?'mcp':null);if(!g)return;
+ym(114067698,'reachGoal',g);gtag('event',g,{page_path:location.pathname});});
+var sent=false;window.addEventListener('scroll',function(){if(sent)return;var h=document.documentElement;if((h.scrollTop+innerHeight)/h.scrollHeight>0.75){sent=true;
+ym(114067698,'reachGoal','read75');gtag('event','read75');}},{passive:true});
+</script>
+<script>(function(){var L='victor-golubev-oo5q5w/diagnostika',U='https://cal.com/'+L,on=false;function load(){if(on)return;on=true;(function(C,A,I){var p=function(a,ar){a.q.push(ar)},d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal,ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===I){var api=function(){p(api,arguments)},ns=ar[1];api.q=api.q||[];if(typeof ns==="string"){cal.ns[ns]=cal.ns[ns]||api;p(cal.ns[ns],ar);p(cal,["initNamespace",ns])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");Cal("init","diag",{origin:"https://app.cal.com"});Cal.ns.diag("ui",{theme:"light",hideEventTypeDetails:false,layout:"month_view",cssVarsPerTheme:{light:{"cal-brand":"#415AFE","cal-brand-emphasis":"#2C41E8","cal-brand-text":"#FFFFFF","cal-text-emphasis":"#111214"}}});Cal.ns.diag("on",{action:"bookingSuccessfulV2",callback:function(){try{ym(114067698,'reachGoal','cal_booking')}catch(e){}}})}window.gmfBook=function(){load();Cal.ns.diag('modal',{calLink:L,config:{layout:'month_view'}})};document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&a.href&&a.href.indexOf(U)===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();window.gmfBook()}});window.addEventListener('load',function(){setTimeout(load,1500)});})();</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('.nav details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.nav details[open]').forEach(function(d){d.removeAttribute('open')})});</script>
+</body>
+</html>
